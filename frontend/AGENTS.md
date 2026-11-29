@@ -29,6 +29,20 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
+## Package Manager
+
+This project uses **Bun** (not npm/yarn/pnpm) for dependency management and running scripts.
+
+```bash
+bun install              # Install dependencies
+bun run dev              # Start dev server
+bun run build            # Build for production
+bun run lint             # Run linter
+bun run test             # Run tests
+```
+
+**Important:** Always use `bun` commands, not `npm`. The project has `bun.lock` and `bunfig.toml` configured.
+
 ## Project Architecture Rules
 
 - **Centralized Services Layer.** All data reads and mutations must go through `src/services/` (`getApexLedgerService()` implementing `ApexLedgerService`) so the mock implementation can be swapped cleanly for an HTTP/Python backend without editing UI components.
