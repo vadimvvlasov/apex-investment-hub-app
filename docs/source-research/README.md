@@ -1,6 +1,6 @@
 # Source research — A0.1 Extract source rules
 
-**Task:** A0.1 (issue #2), extended by A0.1c (issue #7: YouTube captions and public script pages). **Type:** research. **Prepared:** 2026-11-30.
+**Task:** A0.1 (issue #2), extended by A0.1c (issue #7: YouTube captions and public script pages) and A0.1d (issue #12: PO spot-check applied, §2.1). **Type:** research. **Prepared:** 2026-11-30.
 
 This pack records what the 4PS sources actually say. It upgrades no rule status, sets no
 thresholds and closes no decision. Statuses here are **proposals** for the Product Owner
@@ -111,12 +111,49 @@ Public non-YouTube pages checked for leads only (PO answer Q4): listed as SRC-26
 - A qualitative rule may be proposed `SOURCE-CONFIRMED` when the caption text is unambiguous.
 - Every **number** taken from captions is marked `caption-unverified` and stays `SOURCE-PARTIAL` until the PO
   spot-checks it at the cited `mm:ss` (PO answer Q5). Spot-check verdicts come as a PR comment at G2 and feed #5;
-  statuses are not changed in this PR.
+  statuses are not changed in this PR. *(A0.1d: the verdict came on issue #7; applied per locator, see "PO spot-check
+  (Q5) result" below.)*
 - V1/V2 captions (SRC-12/SRC-13) are level 2 beside the PO notes SRC-03 (level 1). They never overwrite SRC-03;
   differences are DX rows. A caption segment becomes level 1 only after the PO confirms that segment.
 - SRC-14 is an interview uploaded by a third-party channel. Q1 covers "the official channel", so claims from SRC-14
   are capped at `SOURCE-PARTIAL` until the PO decides (§3 Q16).
 - Claims say "per captions"; nothing here says what a video "shows". On-screen charts and frames were not analysed.
+
+**PO spot-check (Q5) result (A0.1d, issue #12).** Authoritative input: PO verdict on issue #7,
+https://github.com/vadimvvlasov/apex-investment-hub-app/issues/7#issuecomment-7275911345 (2026-11-30): all 15 items
+OK (item 14 split into 14a = V1 and 14b = V2, so 16 locators). It supersedes the PR #8 comment "PO spot-check (Q5) —
+not performed at G2". The PR #8 LLM reply is not evidence. Verified locators (exactly these):
+
+| Item | Locator | Claim | Item | Locator | Claim |
+|---|---|---|---|---|---|
+| 1 | SRC-15 07:40 | SC-071 | 9 | SRC-14 04:48 | SC-061 |
+| 2 | SRC-17 20:47 | SC-083 | 10 | SRC-14 06:02 | SC-061 |
+| 3 | SRC-24 05:40 | SC-078 | 11 | SRC-14 07:15 | SC-058 |
+| 4 | SRC-24 05:45 | SC-078 | 12 | SRC-16 08:06 | SC-075 |
+| 5 | SRC-19 03:01 | SC-079 | 13 | SRC-22 10:05 | SC-069 |
+| 6 | SRC-15 05:13 | SC-068 | 14a | SRC-12 05:24 | SC-051 |
+| 7 | SRC-15 05:20 | SC-068 | 14b | SRC-13 02:46 | SC-053 |
+| 8 | SRC-15 07:59 | SC-072 | 15 | SRC-17 24:41 | SC-086 |
+
+- **`PO-spot-checked (Q5)`** replaces `caption-unverified` for a number at one of these 16 locators. It means the PO
+  heard the spoken words at that `mm:ss` and they match the caption. The marker is applied **per locator**, not per
+  claim: other quotes in the same row keep `caption-unverified`.
+- **Second round (`PO-spot-checked (Q5-r2, audio)`).** PO answer 5 on issue #12,
+  https://github.com/vadimvvlasov/apex-investment-hub-app/issues/12#issuecomment-7277349696 (2026-11-30), prepared from
+  the PO's local video copies and posted on the PO's behalf: method (a) audio, Whisper `small.en` ASR on the local
+  audio track (independent of YouTube ASR). It confirms SRC-17 19:11 (SC-081; spoken 19:09–19:19), 20:04 (SC-082;
+  20:05–20:24), 21:13 and 22:03 (SC-083; spoken 21:13 / 22:06) and 24:07 (SC-084; 23:58–24:13). Per PO answer 4, SRC-17
+  18:51 (audio, "the daily charts") and chart frames at 19:15 / 20:50 ("1D") make the SC-083 timeframe **Daily
+  (source-stated)**; this is not evidence for Q17 or DX-19. The second-round marker is kept distinct from the 15-item
+  check above.
+- **Every other caption number stays `caption-unverified`.** Explicitly not checked: SRC-15 07:53 ("greater than four",
+  SC-071; the local copy has no audio) and "1 million" at SRC-12 05:34 / SRC-13 02:48 (SC-051, SC-053).
+- The SRC-12 05:24 and SRC-13 02:46 segments are PO-confirmed and become `00` §0.3 **level 1** (rule above); SRC-03
+  is unchanged.
+- Status effects (proposals only, `claims.md` §1): SC-072, SC-075 and SC-079 are proposed SOURCE-CONFIRMED; every other
+  re-marked row stays SOURCE-PARTIAL with its remaining reason. The SRC-14 cap (Q16) and the attribution cap (Q17) still
+  apply. Readings of SC-068 / SC-078 / SC-079 follow PO answers 1–3 on issue #12 (source readings, not D-001 / D-002
+  values). No M-xxx or D-xxx status changes; no DX row or PO question is closed here.
 
 **Caption retrieval (captions only, no media).** Run once per video ID, 2026-11-30, `yt-dlp` 2026.03.17,
 in a scratch directory outside the repo:
@@ -140,6 +177,8 @@ paraphrase column is the reading of such errors; QA can check it at the `mm:ss`.
 
 **`caption-unverified`** marks any number taken from captions: homophone risk (15/50, 13/30, 14/40), numbers
 without units, and ranges. SMA periods that match a reached text source (SRC-06) are still marked.
+A0.1d: numbers at PO-verified locators carry `PO-spot-checked (Q5)` or `PO-spot-checked (Q5-r2, audio)` instead
+("PO spot-check (Q5) result" above).
 
 **Public script pages (PO answer Q4).** TradingView pages were fetched by HTTP GET without login; only the
 public description text was read. Attribution rule (issue #7 constraints): a page counts as the author's only if
@@ -156,7 +195,8 @@ Numbers below carry their source inline as `[SRC-xx locator, flag; SC-xxx]`. A n
 is marked `[spec, not a source]`. No value is proposed here; threshold selection belongs to #5 (A0.6).
 
 1. **ATR stop period (D-008, M-012).** SRC-08 uses ATR over 5 days "just as an example", with multipliers 2–4 `[SRC-08 "A Well Placed Initial Stoploss", example; SC-024]`. SRC-06 uses ATR over 7 days × 4 `[SRC-06 "Cut Losers Short", example; SC-025]`. Which source-referenced example(s) should the review preset cite? (DX-01)
-   - *A0.1c update:* more variants found, not merged: ATR 15 × 4 `[SRC-26 "How is the stoploss price produced?", rule, attribution unconfirmed; SC-102]`, "at least a 4X multiplier" with no period `[SRC-15 07:40, rule, caption-unverified; SC-071]`, and the daily timeframe `[SRC-18 03:26, rule; SC-087]`. See DX-19 and Q17.
+   - *A0.1c update:* more variants found, not merged: ATR 15 × 4 `[SRC-26 "How is the stoploss price produced?", rule, attribution unconfirmed; SC-102]`, "at least a 4X multiplier" with no period `[SRC-15 07:40, rule, PO-spot-checked (Q5); SC-071]`, and the daily timeframe `[SRC-18 03:26, rule; SC-087]`. See DX-19 and Q17.
+   - *A0.1d annotation:* SRC-15 07:40 ("4X") confirmed by the PO (item 1); 07:53 ("greater than four") not checked. Question unchanged.
 2. **Daily SMA50 exit (M-013, D-009).** No reached source states a Daily SMA50 breach exit. SRC-08 mentions an SMA stop without a period in the text, and SRC-06 says the 20sma helps time exits `[SRC-06 "Where I Enter…", example; SC-027]`. Is there a source for M-013 as written? Otherwise, should its status be reviewed? (DX-02)
    - *A0.1c update:* still no Daily SMA50 breach exit in the 14 videos. The 50 SMA is described as support/resistance `[SRC-21 08:19, rule, caption-unverified; SC-092]`; only a 100 SMA is named, as someone else's alternative `[SRC-18 05:24, example, caption-unverified; SC-088]`. A Donchian 20 low stop appears instead (Q12).
 3. **Sideways market = stand aside (D-012).** SRC-04 Step 1 and SRC-08 Step 3 say to stand aside from stocks in a sideways S&P 500. `00` §4.1 treats a sideways no-entry rule as APEX-PROPOSAL. Should it be recorded as source-based? No reached source defines how bull/bear/sideways is classified. Is a method expected from the PO, or is it an Apex decision? (DX-06)
@@ -171,9 +211,10 @@ is marked `[spec, not a source]`. No value is proposed here; threshold selection
    - never more than 2% per investment and 20% across all investments `[SRC-08 "Step 4 › Risk Management", rule; SC-038]`.
 
    Which of these map to `risk_per_leg_pct`, `max_campaign_risk_pct` and `max_portfolio_open_risk_pct`?
-   - *A0.1c update:* captions repeat 2% per position and 20% total exposure `[SRC-15 07:59, rule, caption-unverified; SC-072]` and 2% per trade `[SRC-18 00:21, SRC-23 01:43; SC-089]`. No new cap values.
+   - *A0.1c update:* captions repeat 2% per position and 20% total exposure `[SRC-15 07:59, rule, PO-spot-checked (Q5); SC-072]` and 2% per trade `[SRC-18 00:21, SRC-23 01:43; SC-089]`. No new cap values.
+   - *A0.1d annotation:* SRC-15 07:59 confirmed (item 8); SC-072 proposed SOURCE-CONFIRMED (same values as SC-038). The mapping question stays open.
 6. **Phase 4 confirmation event (D-004, D-003).** SRC-06 says a daily bull flag confirms the breakout and calls the bull flag "Phase 3". Entry is above the high of the breakout bar that confirmed the bull flag. Is the confirmed bull flag the Phase 4 confirmation event, or a separate entry setup after it? (SC-010, SC-021)
-   - *A0.1c update:* captions add a new all-time-high requirement for the Phase 3 → 4 move `[SRC-16 05:40, rule; SC-067]` and "wait for the second or the third breakout signal" `[SRC-17 19:11, rule, caption-unverified; SC-081]`. Question unchanged.
+   - *A0.1c update:* captions add a new all-time-high requirement for the Phase 3 → 4 move `[SRC-16 05:40, rule; SC-067]` and "wait for the second or the third breakout signal" `[SRC-17 19:11, rule, PO-spot-checked (Q5-r2, audio); SC-081]`. Question unchanged.
 7. **Add-on trigger (D-010, M-015).** SRC-05 triggers a new leg with a 1% risk allocation on a breakout above the previous leg's 1:1 risk-to-reward target level `[SRC-05 "How I Average Over 30%/Year…", rule; SC-030]`. SRC-06 uses subsequent bull flags in Phase 4. Is one canonical, or are both allowed? (DX-10)
    - *A0.1c update:* "once a stock moves say one to one risk to reward in your favor buy more" `[SRC-15 08:20, rule, caption-unverified; SC-073]` agrees with the SRC-05 trigger.
 8. **Scanner / universe filters: no canonical D-xxx covers this.** `00` §17 D-014 covers *fundamental* filters only, and no other `00` §17 ID covers technical scanner/universe filters.
@@ -182,7 +223,8 @@ is marked `[spec, not a source]`. No value is proposed here; threshold selection
    - SRC-08 lists new all-time highs and volume over 1 million `[SRC-08 "Step 2", rule; SC-046]`.
 
    (a) Should Apex's universe profile reproduce these filters? If so, which wording is canonical? (b) Should the technical scanner/universe filters go under an existing decision (for example a wider D-014), or under a new decision ID that the PO assigns? (DX-08, DX-09)
-   - *A0.1c update:* V1/V2 captions use the same MA wording, "above the 200 day moving average closing price" `[SRC-12 05:24, SRC-13 02:46, rule, caption-unverified; SC-051, SC-053]` (DX-24). New filter candidates: at least 10 years of history `[SRC-15 05:13, rule, caption-unverified; SC-068]`, 11-sector scan `[SRC-14 03:49; SC-060]`, earnings blackout (Q15). Funnel counts vary widely (DX-21).
+   - *A0.1c update:* V1/V2 captions use the same MA wording, "above the 200 day moving average closing price" `[SRC-12 05:24, SRC-13 02:46, rule, PO-spot-checked (Q5); SC-051, SC-053]` (DX-24). New filter candidates: at least 10 years of history `[SRC-15 05:13, rule, PO-spot-checked (Q5); SC-068]`, 11-sector scan `[SRC-14 03:49; SC-060]`, earnings blackout (Q15). Funnel counts vary widely (DX-21).
+   - *A0.1d annotation:* items 6, 7, 14a, 14b confirmed. PO answer 3 (issue #12): "at least 10 years of History" is a scan / universe filter (data-availability precondition, `00` §4.2), cross-referenced to D-001 only. "1 million" at SRC-12 05:34 / SRC-13 02:48 stays caption-unverified. (a) and (b) stay open.
 9. **Monthly "position vs prior-year high" (V1 §bullet 9).** It appears only in V1. Is it a required Monthly check or context only? (DX-11)
    - *A0.1c update:* no longer V1-only: price above last year's high = bullish bias, below last year's low = bearish, inside = stand aside `[SRC-21 07:03 / 07:09, rule; SC-091]`; same check in SRC-22 12:10 ("pyhl") and SRC-15 05:58. See DX-26.
 10. **Strong vs weak breakout (D-003).** SRC-06 says a strong breakout closes "near the high of the day". Should this be a breakout-quality criterion? The source gives no threshold. (SC-020)
@@ -192,12 +234,16 @@ is marked `[spec, not a source]`. No value is proposed here; threshold selection
 
 ### 3.1 New questions from A0.1c (issue #7)
 
-12. **Donchian 20 low stop (D-008, D-009, M-011).** The 2026 system video puts the initial stop at the Donchian 20 low and trails it, exiting on the second break `[SRC-17 20:47 / 24:07, rule, caption-unverified; SC-083, SC-084]`. Older videos use ATR for all stops `[SRC-23 03:59, rule; SC-087]`. Should Apex support a Donchian stop model, or is this out of scope? (DX-20)
-13. **Phase 1 history and Phase 2 minimum (D-001, D-002).** Captions give "a history of strong Trends over 5 to 10 years" and "typically 3 to 6 months as a minimum" `[SRC-24 05:40 / 05:45, rule, caption-unverified; SC-078]`, "at least 3 months" `[SRC-19 03:01, rule, caption-unverified; SC-079]` and "at least 10 years of History" as a scan filter `[SRC-15 05:13, rule, caption-unverified; SC-068]`. After the spot-check, should these go to #5 as candidate defaults? (DX-25)
-14. **Entry variants (D-007, M-009).** Pullback retest then next breakout `[SRC-15 07:19, rule; SC-070]`; second or third breakout signal and a buy stop "a few points" above the bar high `[SRC-17 19:11 / 20:04, rule, caption-unverified; SC-081, SC-082]`; 200-day SMA reset `[SRC-19 04:05, rule, caption-unverified; SC-093]`; Donchian 20 close signal with a %-of-range offset `[SRC-26, rule, attribution unconfirmed; SC-101]`. Which belong in D-007, and is a pullback entry in MVP scope? (DX-22)
-15. **Earnings blackout (no canonical D-xxx covers this).** "We don't invest in any stock within 14 days of its earning report" `[SRC-16 08:06, rule, caption-unverified; SC-075]`. Should Apex warn or block near earnings? It would need an earnings-date source (D-015). (DX-29)
+12. **Donchian 20 low stop (D-008, D-009, M-011).** The 2026 system video puts the initial stop at the Donchian 20 low and trails it, exiting on the second break `[SRC-17 20:47, rule, PO-spot-checked (Q5); SRC-17 24:07, rule, PO-spot-checked (Q5-r2, audio); SC-083, SC-084]`. Older videos use ATR for all stops `[SRC-23 03:59, rule; SC-087]`. Should Apex support a Donchian stop model, or is this out of scope? (DX-20)
+   - *A0.1d annotation:* 20:47 confirmed (item 2); 21:13 / 22:03 / 24:07 confirmed by audio (second round); SC-083 timeframe = Daily (source-stated, SRC-17 18:51). Question unchanged.
+13. **Phase 1 history and Phase 2 minimum (D-001, D-002).** Captions give "a history of strong Trends over 5 to 10 years" and "typically 3 to 6 months as a minimum" `[SRC-24 05:40 / 05:45, rule, PO-spot-checked (Q5); SC-078]`, "at least 3 months" `[SRC-19 03:01, rule, PO-spot-checked (Q5); SC-079]` and "at least 10 years of History" as a scan filter `[SRC-15 05:13, rule, PO-spot-checked (Q5); SC-068]`. After the spot-check, should these go to #5 as candidate defaults? (DX-25)
+   - *A0.1d annotation:* all four locators confirmed (items 3–6). PO answers 1–3 (issue #12): 5–10 years = Phase 1 evaluation window (D-001 input); "3 to 6 months as a minimum" = Phase 2 duration (D-002) with a 3-month source minimum, consistent with SC-079 (proposed SOURCE-CONFIRMED); ≥10 years = scan filter. Source readings only: D-001 / D-002 stay OPEN; the #5 / #9 candidate question stays open.
+14. **Entry variants (D-007, M-009).** Pullback retest then next breakout `[SRC-15 07:19, rule; SC-070]`; second or third breakout signal and a buy stop "a few points" above the bar high `[SRC-17 19:11 / 20:04, rule, PO-spot-checked (Q5-r2, audio); SC-081, SC-082]`; 200-day SMA reset `[SRC-19 04:05, rule, caption-unverified; SC-093]`; Donchian 20 close signal with a %-of-range offset `[SRC-26, rule, attribution unconfirmed; SC-101]`. Which belong in D-007, and is a pullback entry in MVP scope? (DX-22)
+15. **Earnings blackout (no canonical D-xxx covers this).** "We don't invest in any stock within 14 days of its earning report" `[SRC-16 08:06, rule, PO-spot-checked (Q5); SC-075]`. Should Apex warn or block near earnings? It would need an earnings-date source (D-015). (DX-29)
+   - *A0.1d annotation:* "14" confirmed (item 12); SC-075 proposed SOURCE-CONFIRMED for the stated rule. Warn vs block stays open; no D-xxx is created.
 16. **Level of SRC-14 (interview on a third-party channel).** PO answer Q1 covers captions from the author's official channel. SRC-14 is the author speaking on another channel ("Karen Newton - Business and Wealth Strategy"). Should it count as level 2 like SRC-12…SRC-25? Until then its claims (SC-057, SC-058, SC-060, SC-061, SC-062, SC-100) are capped at SOURCE-PARTIAL.
 17. **Attribution of the TradingView scripts.** SRC-26…SRC-28 are published by TradingView user `Sublime_Trading`, whose profile links the `sublime_trading` X account that sublimetrading.io also links. No direct link from the site or a video was found. Can the PO confirm they are the author's? If yes, SC-101…SC-103 (Donchian 20 close signal, ATR 15 × 4, Trend Strength Filter) become level 2 text sources. (DX-19, DX-22, DX-28)
 18. **Regime method and trend filter (D-012).** Four candidate methods (Q3 update) and two descriptions of the proprietary trend filter: Bollinger SD 1 / SD 2 zones `[SRC-27, rule, attribution unconfirmed; SC-103]` vs "price is above the 200 week simple moving average" `[SRC-25 02:16, rule, caption-unverified; SC-065]`. Which, if any, should D-012 use? Is a breadth measure in scope? (DX-27, DX-28)
-19. **V1/V2 captions vs PO notes (SRC-03).** Both captions say "above the 200 day moving average closing price" `[SRC-12 05:24, SRC-13 02:46, rule, caption-unverified; SC-051, SC-053]`, while SRC-03 records "close above" (V1) and "above" (V2). Does the PO confirm the caption wording at those `mm:ss`? SRC-03 stays unchanged until then. (DX-24)
+19. **V1/V2 captions vs PO notes (SRC-03).** Both captions say "above the 200 day moving average closing price" `[SRC-12 05:24, SRC-13 02:46, rule, PO-spot-checked (Q5); SC-051, SC-053]`, while SRC-03 records "close above" (V1) and "above" (V2). Does the PO confirm the caption wording at those `mm:ss`? SRC-03 stays unchanged until then. (DX-24)
+   - *A0.1d annotation:* caption wording confirmed by PO at SRC-12 05:24 / SRC-13 02:46; PO to close DX-24. SRC-03 is unchanged.
 

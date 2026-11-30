@@ -8,6 +8,10 @@
 Сверить два видео, Stock Market Blueprint и публичные материалы; записать timestamps, quotes/paraphrases, правила, расхождения и степень подтверждения.  
 *Acceptance:* все P0 методические решения имеют source reference и status.
 
+**A0.1d — Apply PO spot-check (Q5) to caption-derived claims**  
+Применить PO spot-check (Q5, вердикт в issue #7) и PO answers (issue #12) к research pack A0.1c в `docs/source-research/` и к labels в `docs/parameter-research/protocol.md` (issue #12).  
+*Acceptance:* verified caption numbers re-marked per locator; no M-xxx/D-xxx status changed; Q16/Q17 stay open; D-001/D-002 stay OPEN (D-001 reading of items 3–4 and 6 recorded only as a source reading, per PO answers on issue #12).
+
 **A0.2 — Resolve Phase 1–4 criteria**  
 Определить measurable criteria для Phase 1 history, Phase 2 base, Phase 3 breakout, Phase 4 confirmation.  
 *Acceptance:* нет неразрешённых MUST-порогов в автоматическом rule engine.
