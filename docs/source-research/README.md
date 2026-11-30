@@ -49,14 +49,29 @@ spec drafter's summaries in `00`/`01`, and anything else not listed above.
 
 ## 3. PO questions raised by this research
 
-1. **ATR stop period (D-008, M-012).** SRC-08 uses ATR over 5 days "just as an example" with multipliers 2–4. SRC-06 uses ATR over 7 days × 4. Which source-referenced example(s) should the review preset cite? (No value is proposed here; selection is A0.6 / #5.)
-2. **Daily SMA50 exit (M-013, D-009).** No reached source states a Daily SMA50 breach exit. SRC-08 mentions an SMA stop without a period in the text, and SRC-06 says the 20sma helps time exits. Is there a source for M-013 as written? Otherwise, should its status be reviewed?
-3. **Sideways market = stand aside (D-012).** SRC-04 Step 1 and SRC-08 Step 3 say to stand aside from stocks in a sideways S&P 500. `00` §4.1 treats a sideways no-entry rule as APEX-PROPOSAL. Should it be recorded as source-based? No reached source defines how bull/bear/sideways is classified. Is a method expected from the PO, or is it an Apex decision?
-4. **Short side (D-013, M-016).** SRC-04 Step 1 and SRC-08 say the author shorts the weakest stocks in a bear market, and V2 §bullet 7 mentions bear alignment. `00` §2.3 says shorts are not part of the original 4PS. Which framing should the spec use? Does short stay out of MVP?
-5. **Risk caps (D-010, D-011, M-014).** The sources give several limits that are not the same thing: risk per position 0.5–2%, per day 2–6%, max risk allocation 10–20% (SRC-05); 1% per added leg and never more than 1% per stock across legs (SRC-05); typically 1–2% (SRC-06); typically 2% or less (SRC-07, SRC-10); never more than 2% per investment and 20% across all investments (SRC-08). Which of these map to `risk_per_leg_pct`, `max_campaign_risk_pct` and `max_portfolio_open_risk_pct`?
-6. **Phase 4 confirmation event (D-004, D-003).** SRC-06 says a daily bull flag confirms the breakout and calls the bull flag "Phase 3". Entry is above the high of the breakout bar that confirmed the bull flag. Is the confirmed bull flag the Phase 4 confirmation event, or a separate entry setup after it?
-7. **Add-on trigger (D-010, M-015).** SRC-05 triggers a new 1% leg on a breakout above the previous leg's 1:1 target level. SRC-06 uses subsequent bull flags in Phase 4. Is one canonical, or are both allowed?
-8. **Scanner / universe (D-014).** V1 §bullet 4 and V2 §bullet 4 list paid-scanner filters (outperforming S&P 500, above 200-day MA, volume around 1M and rising, breakout to highs). They differ on candidate list size (50–200 vs 200–300) and wording ("> 1M" vs "~1M"; "close above" vs "above"). SRC-08 lists new all-time highs and volume over 1 million. Should Apex's universe profile reproduce these filters? If so, which wording is canonical?
-9. **Monthly "position vs prior-year high" (V1 §bullet 9).** It appears only in V1. Is it a required Monthly check or context only?
-10. **Strong vs weak breakout (D-003).** SRC-06 says a strong breakout closes "near the high of the day". Should this be a breakout-quality criterion? The source gives no threshold.
+Numbers below carry their source inline as `[SRC-xx locator, flag; SC-xxx]`. A number from the spec
+is marked `[spec, not a source]`. No value is proposed here; threshold selection belongs to #5 (A0.6).
+
+1. **ATR stop period (D-008, M-012).** SRC-08 uses ATR over 5 days "just as an example", with multipliers 2–4 `[SRC-08 "A Well Placed Initial Stoploss", example; SC-024]`. SRC-06 uses ATR over 7 days × 4 `[SRC-06 "Cut Losers Short", example; SC-025]`. Which source-referenced example(s) should the review preset cite? (DX-01)
+2. **Daily SMA50 exit (M-013, D-009).** No reached source states a Daily SMA50 breach exit. SRC-08 mentions an SMA stop without a period in the text, and SRC-06 says the 20sma helps time exits `[SRC-06 "Where I Enter…", rule; SC-027]`. Is there a source for M-013 as written? Otherwise, should its status be reviewed? (DX-02)
+3. **Sideways market = stand aside (D-012).** SRC-04 Step 1 and SRC-08 Step 3 say to stand aside from stocks in a sideways S&P 500. `00` §4.1 treats a sideways no-entry rule as APEX-PROPOSAL. Should it be recorded as source-based? No reached source defines how bull/bear/sideways is classified. Is a method expected from the PO, or is it an Apex decision? (DX-06)
+4. **Short side (D-013, M-016).** SRC-04 Step 1 and SRC-08 say the author shorts the weakest stocks in a bear market, and V2 §bullet 7 mentions bear alignment. `00` §2.3 says shorts are not part of the original 4PS. Separately, `00` §3.3 rates mirrored short rules AMBIGUOUS / APEX-EXTENSION, while `01` M-016 rates them SOURCE-PARTIAL. Which framing and which status should the spec use? Does short stay out of MVP? (DX-05)
+5. **Risk caps (D-010, D-011, M-014).** The sources give several limits that are not the same thing (DX-04):
+   - risk per position 0.5%–2%, per day 2%–6%, max risk allocation 10%–20% `[SRC-05 "My Risk Management Framework", rule; SC-033]`;
+   - a 1% risk allocation per leg, and never more than 1% per stock across legs `[SRC-05 "How I Average Over 30%/Year…", rule; SC-035]`;
+   - typically 1%–2% `[SRC-06 "Cut Losers Short", example; SC-036]`;
+   - typically 2% or less `[SRC-07 "Part 2", rule; SC-037]` and `[SRC-10 FAQ "How risky is investing?", rule; SC-039]`;
+   - never more than 2% per investment and 20% across all investments `[SRC-08 "Step 4 › Risk Management", rule; SC-038]`.
+
+   Which of these map to `risk_per_leg_pct`, `max_campaign_risk_pct` and `max_portfolio_open_risk_pct`?
+6. **Phase 4 confirmation event (D-004, D-003).** SRC-06 says a daily bull flag confirms the breakout and calls the bull flag "Phase 3". Entry is above the high of the breakout bar that confirmed the bull flag. Is the confirmed bull flag the Phase 4 confirmation event, or a separate entry setup after it? (SC-010, SC-021)
+7. **Add-on trigger (D-010, M-015).** SRC-05 triggers a new leg with a 1% risk allocation on a breakout above the previous leg's 1:1 risk-to-reward target level `[SRC-05 "How I Average Over 30%/Year…", rule; SC-030]`. SRC-06 uses subsequent bull flags in Phase 4. Is one canonical, or are both allowed? (DX-10)
+8. **Scanner / universe filters: no canonical D-xxx covers this.** `00` §17 D-014 covers *fundamental* filters only, and no other `00` §17 ID covers technical scanner/universe filters.
+   - V1 lists ~20,000 stocks → 50–200 candidates, with "volume > 1M" and "close above 200-day MA" `[SRC-03 V1 §bullet 4, rule (filters) / example (counts); SC-044]`.
+   - V2 lists ~20,000 → 200–300, with "volume ~1M" and "above 200-day MA" `[SRC-03 V2 §bullet 4, rule (filters) / example (counts); SC-045]`.
+   - SRC-08 lists new all-time highs and volume over 1 million `[SRC-08 "Step 2", rule; SC-046]`.
+
+   (a) Should Apex's universe profile reproduce these filters? If so, which wording is canonical? (b) Should the technical scanner/universe filters go under an existing decision (for example a wider D-014), or under a new decision ID that the PO assigns? (DX-08, DX-09)
+9. **Monthly "position vs prior-year high" (V1 §bullet 9).** It appears only in V1. Is it a required Monthly check or context only? (DX-11)
+10. **Strong vs weak breakout (D-003).** SRC-06 says a strong breakout closes "near the high of the day". Should this be a breakout-quality criterion? The source gives no threshold. (SC-020)
 11. **Image content.** Charts and screenshots in SRC-05…SRC-09 were not analysed. Should a follow-up review them (for example the SMA stop period in SRC-08)?
