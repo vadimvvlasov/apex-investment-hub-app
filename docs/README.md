@@ -14,7 +14,7 @@
 
 ## Как использовать
 
-1. Начать с `06-DECISIONS-TEMPLATE.md` и закрыть D-001–D-012, сверив предоставленные видео и Stock Market Blueprint.
+1. Начать с `06-DECISIONS-TEMPLATE.md` и закрыть D-001–D-016, сверив предоставленные видео и Stock Market Blueprint.
 2. Зафиксировать утверждённую версию правил в `01-METHODOLOGY-RULEBOOK.md`.
 3. Принять архитектурные решения по data provider, backend и deployment.
 4. Реализовывать backlog строго по EPIC и dependency order.

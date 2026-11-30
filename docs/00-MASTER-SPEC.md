@@ -830,7 +830,9 @@ No Live-data trade-intent workflow until methodology rules, data freshness, risk
 | D-015 | Market data vendor | Abstracted provider | Markets, budget, terms, historical depth, real-time needs |
 | D-016 | Multi-user cloud | Not assumed for MVP | Single-user local-first or authenticated hosted product? |
 
-A decision is closed only when its answer, rationale, source, owner and effective strategy version are written into `DECISIONS.md`.
+Summary only. The canonical journal is `06-DECISIONS-TEMPLATE.md` (the `DECISIONS.md` referred to in this document); IDs here and there are identical.
+
+A decision is closed only when its answer, rationale, source, owner and effective strategy version are written into `06-DECISIONS-TEMPLATE.md`.
 
 ---
 
