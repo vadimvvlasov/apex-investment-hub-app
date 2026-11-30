@@ -358,7 +358,10 @@ class Engine:
         t = pd.DataFrame({"tk": tkk, "leg": leg[sel].astype(np.int64), "ep": ep[sel], "fill": fillp[sel],
                           "st0": st0[sel], "xp": xp[sel], "xpx": xpx[sel], "rsn": rsn[sel].astype(np.int64),
                           "camp": camp[sel], "sb": sb[sel], "mae_r": mae[sel], "mfe_r": mfe[sel]})
-        t = t.sort_values(["ep", "tk", "leg"], kind="stable").reset_index(drop=True)
+        # same-day ties: fixed pseudo-random ticker priority (sha1 of the symbol), not alphabetical order
+        prio = np.array([int(hashlib.sha1(x.encode()).hexdigest()[:8], 16) for x in p.tickers])
+        t["prio"] = prio[t["tk"].to_numpy()]
+        t = t.sort_values(["ep", "prio", "leg"], kind="stable").drop(columns="prio").reset_index(drop=True)
         n_camp = ctx.p.n * sim.MAXE
         res = {}
         _tr = time.time()
@@ -388,7 +391,9 @@ class Engine:
         isstop = tr["rsn"].isin([1, 2]).to_numpy()
         risk_per_sh = (tr["fill"] - tr["st0"]).to_numpy()
         tr["stop_slip_r"] = np.where(isstop, (stop_in - tr["xpx"].to_numpy()) / risk_per_sh, np.nan)
-        tr["gap"] = isstop & (tr["xpx"].to_numpy() < stop_in - 1e-12)
+        below = isstop & (tr["xpx"].to_numpy() < stop_in - 1e-12)
+        tr["fills_below_stop"] = below
+        tr["gap"] = below & (tr["rsn"].to_numpy() == 1)  # true intraday gap fill: open already below the stop
         trig = (p.H[tr["tk"], tr["sb"].clip(lower=0)] +
                 c["offset"] * (p.H[tr["tk"], tr["sb"].clip(lower=0)] - p.L[tr["tk"], tr["sb"].clip(lower=0)]))
         tr["entry_slip_bps"] = np.where((tr["leg"] == 0) & (c["fill"] == "stop"), (tr["fill"] / trig - 1) * 1e4, np.nan)

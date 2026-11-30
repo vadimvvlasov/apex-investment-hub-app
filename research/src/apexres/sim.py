@@ -115,7 +115,7 @@ def simulate_all(O, H, L, C, elig, chk, sig, flagbrk, gate, atr, sma50, dlow, wk
             b = brk_pos[k, e]
             if b < 0:
                 break
-            end = min(inval_pos[k, e], T - 1)
+            end = min(inval_pos[k, e] - 1, T - 1)  # signals stop at the bar before the invalidating close
             cnt = 0
             flag_seen = False
             t = b + 1
