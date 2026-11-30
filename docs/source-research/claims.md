@@ -156,7 +156,7 @@ not make the statement an Apex rule.
 | M-003 Phase 2 = sideways base | SOURCE-CONFIRMED | SC-003, SC-004, SC-005; A0.1c: SC-078, SC-079, SC-080 | SOURCE-CONFIRMED | A0.1 duration not found. A0.1c: "3 to 6 months as a minimum" (SC-078) and "at least 3 months" (SC-079), caption-unverified: DX-25 |
 | M-004 Phase 3 = breakout from base | SOURCE-CONFIRMED | SC-006, SC-010, SC-022; A0.1c: SC-067, SC-076, SC-081, SC-101 | SOURCE-CONFIRMED | Wording differences: DX-03. A0.1c: new-ATH requirement (SC-067); 2nd/3rd signal (SC-081); Donchian 20 close signal (SC-101): DX-22 |
 | M-005 Phase 4 = confirmed new trend | SOURCE-CONFIRMED | SC-008, SC-009, SC-010; A0.1c: SC-067, SC-086 | SOURCE-CONFIRMED | Confirmation event AMBIGUOUS (SC-010). Trend length examples: DX-23 |
-| M-006 No entry on unconfirmed Phase 3 | SOURCE-CONFIRMED | SC-007; A0.1c: SC-070, SC-081 | SOURCE-CONFIRMED | A0.1c: fake breakout = Phase 3 back into Phase 2 (SRC-15 07:29, in SC-070) |
+| M-006 No entry on unconfirmed Phase 3 | SOURCE-CONFIRMED | SC-007; A0.1c: SC-070, SC-081 | SOURCE-CONFIRMED | A0.1c: fake breakout = Phase 3 back into Phase 2 (SRC-15 07:31, in SC-070) |
 | M-007 Weekly above SMA50 and SMA200 | SOURCE-CONFIRMED | SC-014; A0.1c: SC-055, SC-092 | SOURCE-CONFIRMED | Caption periods match SRC-06 (caption-unverified) |
 | M-008 Daily above SMA20/50/200 | SOURCE-CONFIRMED | SC-015; A0.1c: SC-092 | SOURCE-CONFIRMED | Notes omit SMA20: DX-07. A0.1c: SRC-21 and SRC-22 name the daily 20 SMA (closes DX-07 as an omission) |
 | M-009 Entry above high of bar confirming Phase 4 | SOURCE-CONFIRMED | SC-021; A0.1c: SC-070, SC-082, SC-093, SC-101 | SOURCE-CONFIRMED | A0.1c: offset "a few points" (SC-082) / % of bar range (SC-101); pullback-retest and 200 SMA reset entries: DX-22 |
