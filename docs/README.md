@@ -12,6 +12,13 @@
 - `05-IMPLEMENTATION-BACKLOG.md` — EPICs, tasks и verifier checklist.
 - `06-DECISIONS-TEMPLATE.md` — журнал открытых решений для владельца продукта.
 
+## Процесс разработки
+
+- `process.md` — Graph Engineering: роли, граф, гейты, labels, одна задача = одна чистая сессия.
+- `team/` — инструкции ролей: `pm.md`, `software-engineer.md`, `qa-engineer.md`, `product-owner.md`.
+- `task-template.md` — шаблон groomed issue.
+- `07-CLAUDE-CODE-PLAYBOOK.md` — установка, порядок EPIC, запреты.
+
 ## Как использовать
 
 1. Начать с `06-DECISIONS-TEMPLATE.md` и закрыть D-001–D-012, сверив предоставленные видео и Stock Market Blueprint.
