@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Task** | A0.6 — Parameter research protocol (issue #5). Experiments: A0.6b (issue #9), out of scope here. |
-| **Status** | `APEX-PROPOSAL / draft for PO`. Protocol version `pr-0.2` (draft; QA notes on `pr-0.1` addressed, §9). |
+| **Status** | `APEX-PROPOSAL / draft for PO`. Protocol version `pr-0.3` (draft; `pr-0.3` = A0.1d spot-check labels only, §9). |
 | **Prepared** | 2026-11-30 |
 | **Binding input** | PO answers Q1–Q4 at G1 (issue #5 comment "PO answers to grooming questions (G1)"). |
 
@@ -37,6 +37,8 @@ D-013 `no`; chart-image analysis (source-research Q11).
 |---|---|
 | `[SC-xxx]`, `[DX-xx]` | Value taken from `docs/source-research/claims.md` / `discrepancies.md`. The claim's flag (`rule` / `example`) and caveats carry over. |
 | `caption-unverified` | Number from YouTube auto-captions; stays SOURCE-PARTIAL until the PO spot-checks it (source-research README §2.1). |
+| `PO-spot-checked (Q5)` | Caption number at one of the 16 locators the PO verified (issue #7 PO verdict, 2026-11-30; source-research README §2.1 "PO spot-check (Q5) result"). Applied per locator. It changes no grid value. |
+| `PO-spot-checked (Q5-r2, audio)` | Caption number at an SRC-17 locator confirmed in the second-round audio check (issue #12 PO answer 5; source-research README §2.1). Applied per locator. It changes no grid value. |
 | `attribution unconfirmed` | From TradingView pages SRC-26…SRC-28 (source-research README §3 Q17). |
 | `APEX-PROPOSAL (no source value)` | Exploratory value proposed by this protocol. No source gives a number for this parameter. Allowed by PO answer Q4 with the constraints in §1.1. |
 | `APEX-PROPOSAL (research proxy)` | An algorithmic stand-in for an assisted/manual MVP rule (Phase 1, Phase 2, Bull Flag). Research-only; **not a rule definition** and never a candidate rule engine (`00` §3.5, §3.9). |
@@ -57,9 +59,15 @@ D-013 `no`; chart-image analysis (source-research Q11).
 
 Caption values SC-068, SC-078, SC-079 (Phase 1 history 5–10 years / ≥10 years; Phase 2 "≥3" / "3–6 months as a
 minimum") enter **only as cited search-space candidates, never as defaults**. They are a weak source
-(auto-captions, `caption-unverified`) and internally inconsistent (DX-25: "at least 3 months" vs "typically 3 to
+(auto-captions; `caption-unverified` in `pr-0.2`, `PO-spot-checked (Q5)` since `pr-0.3`) and, in the `pr-0.2` reading, internally inconsistent (DX-25: "at least 3 months" vs "typically 3 to
 6 months as a minimum"). If the PO spot-check (source-research README §2.1) changes a caption number, the grid
 is updated by a protocol version bump before #9 runs.
+
+*A0.1d annotation (`pr-0.3`):* all of these figures are now `PO-spot-checked (Q5)` (issue #7 verdict items 3–6); no
+number changed, so the grid is unchanged. Source readings per PO answers 1–3 on issue #12: 5–10 years = window over
+which Phase 1 trend history is judged (D-001 input); ≥10 years = scan / universe filter (D-001 cross-reference only);
+Phase 2 source minimum = 3 months, so SC-078 and SC-079 are consistent (DX-25 Phase 2 part) and SC-079 is proposed
+SOURCE-CONFIRMED (claims.md §1). They remain cited search-space candidates, never defaults; D-001 / D-002 stay OPEN.
 
 ### 1.3 Source-confirmed values are not searched
 
@@ -116,7 +124,7 @@ close before the base. The proxy defines nothing in the product; Phase 1 stays a
 
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
-| Minimum price history before decision date (years) | 5 `[SC-078, rule, caption-unverified]`; 10 `[SC-068 (scan filter), SC-078, rule, caption-unverified]` | 2 | Cited candidates only (Q3). Note (claims.md §4): these are *history length*, not necessarily prior-trend duration. DX-25. |
+| Minimum price history before decision date (years) | 5 `[SC-078, rule, PO-spot-checked (Q5)]`; 10 `[SC-068 (scan filter), SC-078, rule, PO-spot-checked (Q5)]` | 2 | Cited candidates only (Q3). Note (claims.md §4): these are *history length*, not necessarily prior-trend duration. DX-25. A0.1d: per PO answers 1 and 3 (issue #12), 5–10 years is the Phase 1 evaluation window and ≥10 years a scan filter; values unchanged. |
 | Phase 1 minimum move (% from segment low close to high close) | 25, 50, 100 — `APEX-PROPOSAL (no source value)` | 3 | Roughly doubling steps from moderate to strong. The author's examples (85%, ~80%, 362% — SC-002, `example`) are **not** used to set values (SC-002: "Do not derive a threshold from them"). |
 | Phase 1 minimum duration (completed Monthly bars) | 6, 12, 24 — `APEX-PROPOSAL (no source value)` | 3 | Half-year / year / two years; log-spaced so the plateau check (§5.3) has comparable steps. No source gives a trend-duration minimum (claims.md §4). |
 | Phase 1 maximum drawdown inside segment (% from running peak close) | 20, 35, 50 — `APEX-PROPOSAL (no source value)` | 3 | Even steps from a tight to a loose trend; "tolerated drawdown" is unresolved in `01` §6 with no source value. |
@@ -130,7 +138,7 @@ high-to-low range (`max(high) / min(low) − 1`) stays at or below the width lim
 
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
-| Minimum base duration (completed Monthly bars) | 3 `[SC-079 "at least 3 months", rule, caption-unverified; SC-078 lower bound]`; 6 `[SC-078 "3 to 6 months as a minimum", upper bound, rule, caption-unverified]`; 12 — `APEX-PROPOSAL (no source value)` | 3 | 3 and 6 are the two inconsistent caption figures (DX-25), kept separate (Q3). 12 tests the qualitative claim "the longer the consolidation the bigger the breakout" (SC-005, SC-080, `example`; no value). Base examples 8 / 10 months / 13 years (SC-004, `example`) are not used as values. `00` §3.3 / §3.6 "3–6 months" is `[spec, not a source]` (DX-16). |
+| Minimum base duration (completed Monthly bars) | 3 `[SC-079 "at least 3 months", rule, PO-spot-checked (Q5), SOURCE-CONFIRMED proposal (A0.1d); SC-078 lower bound]`; 6 `[SC-078 "3 to 6 months as a minimum", upper bound, rule, PO-spot-checked (Q5)]`; 12 — `APEX-PROPOSAL (no source value)` | 3 | 3 and 6 are the two inconsistent caption figures (DX-25), kept separate (Q3). *A0.1d:* PO answer 2 (issue #12) reads them as consistent: the source minimum is 3 and 6 is the upper end of the typical minimum, not a hard floor. Grid and the §3.12 reference value are unchanged; flagged as an input for #9 grooming. 12 tests the qualitative claim "the longer the consolidation the bigger the breakout" (SC-005, SC-080, `example`; no value). Base examples 8 / 10 months / 13 years (SC-004, `example`) are not used as values. `00` §3.3 / §3.6 "3–6 months" is `[spec, not a source]` (DX-16). |
 | Maximum base width (%) | 20, 35, 50 — `APEX-PROPOSAL (no source value)` | 3 | Even steps from tight to wide. No source gives a width (claims.md §4). |
 | Number of boundary tests / shape | — | 0 | **Not researchable until PO supplies a range.** No source value, and `00` §3.6 keeps it "if the algorithm is approved". |
 
@@ -142,7 +150,7 @@ Monthly breakout above `base_high` of a qualifying base (§3.2), evaluated on co
 |---|---|---|---|
 | Breakout price basis | `close` above `base_high`; `high` above `base_high` | 2 (categorical) | `close`: daily breakouts are close-based in the source `[SC-022, rule]`, but SC-022 is about daily entries; on Monthly it is `APEX-PROPOSAL (research reading)`. `high`: `APEX-PROPOSAL (no source value)`, included as the contrast case. |
 | Breakout buffer above `base_high` (%) | 0, 1, 3 — `APEX-PROPOSAL (no source value)` | 3 | 0 = no buffer; 1 and 3 test whether small and moderate buffers filter fake breakouts. `00` §3.7: buffer not published. |
-| Number of consecutive Monthly closes above level | 1, 2, 3 — `APEX-PROPOSAL (no source value)` | 3 | Not published for Monthly (claims.md §4). SC-081 "second or third breakout signal" (`caption-unverified`) is about daily signals and is used in §3.4, not here. |
+| Number of consecutive Monthly closes above level | 1, 2, 3 — `APEX-PROPOSAL (no source value)` | 3 | Not published for Monthly (claims.md §4). SC-081 "second or third breakout signal" (`PO-spot-checked (Q5-r2, audio)`) is about daily signals and is used in §3.4, not here. |
 | Volume confirmation: breakout-month volume / mean of prior 6 Monthly volumes | off, 1.0, 1.5 — `APEX-PROPOSAL (no source value)` | 3 | No source gives a breakout-volume rule; the "volume increasing" items (SC-044, SC-051, SC-053) are scanner filters. `off` included. Volume only where valid for the instrument (`00` §3.7). |
 | New all-time high required at breakout | off; on `[SC-067, rule]` | 2 (categorical) | SC-067: Phase 3 → 4 "needs to be hitting new record highs" (SOURCE-CONFIRMED qualitative). Whether it is part of the Phase 3/4 definition is open (D-003, D-004). |
 | Breakout bar strength: close location `(close − low) / (high − low)` minimum | off, 0.5, 0.75 — `APEX-PROPOSAL (no source value)` | 3 | SC-020 / SC-076 (`rule`): a strong breakout closes "near the high"; no threshold. 0.5 = upper half, 0.75 = upper quarter. |
@@ -154,7 +162,7 @@ Monthly breakout above `base_high` of a qualifying base (§3.2), evaluated on co
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
 | Phase 4 confirmation event (candidate definitions, compared by outcome only) | **A**: Monthly breakout (§3.3) + completed Weekly/Daily SMA checklist (M-007, M-008; SC-013…SC-015) + a Daily bull flag that confirms the breakout `[SC-010, AMBIGUOUS; SC-021]`; **B**: Monthly breakout + completed Weekly/Daily SMA checklist; bull flag treated only as a separate `EntrySetup` (`00` §3.9) | 2 (categorical) | The two readings of SC-010 / DX-03 (source-research README §3 Q6). The backtest compares outcomes; it does not decide which is the 4PS definition (D-004 is a PO definition). |
-| Daily breakout signal count before entry | 1 — `APEX-PROPOSAL (no source value)` (first signal; M-009 does not specify a count); 2, 3 `[SC-081, rule, caption-unverified]` | 3 | SC-081: "wait for the second or the third breakout signal". What a "signal" is: DX-22 (a); research uses a Daily close above the prior 20-day high as the signal, `APEX-PROPOSAL (research proxy)`, form per SC-101 `[attribution unconfirmed]`. |
+| Daily breakout signal count before entry | 1 — `APEX-PROPOSAL (no source value)` (first signal; M-009 does not specify a count); 2, 3 `[SC-081, rule, PO-spot-checked (Q5-r2, audio)]` | 3 | SC-081: "wait for the second or the third breakout signal". What a "signal" is: DX-22 (a); research uses a Daily close above the prior 20-day high as the signal, `APEX-PROPOSAL (research proxy)`, form per SC-101 `[attribution unconfirmed]`. |
 | Entry offset above breakout-bar high (fraction of the breakout bar's high − low range) | 0 `[SC-021, rule]`; 0.1, 0.25 — `APEX-PROPOSAL (no source value)` | 3 | Offset form "% of the range of the breakout bar" `[SC-101, rule, attribution unconfirmed]`, value not stated; "a few points" `[SC-082, rule]` has no unit. |
 | Fill model | stop order at trigger, filled at `max(trigger, open)` on the next bar(s) (gap-aware); next-bar open after a Daily close above trigger — both `APEX-PROPOSAL (no source value)` | 2 (categorical) | `00` §12.1 requires a configurable entry fill; both avoid same-close fills (§6). |
 | Trigger expiry (Daily bars after setup confirmation) | 5, 10, 20 — `APEX-PROPOSAL (no source value)` | 3 | One week / two weeks / one month of sessions. No source gives an expiry (D-007). |
@@ -191,7 +199,7 @@ grid around them is exploratory.
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
 | ATR period (Daily bars) | 5 `[SC-024]`, 7 `[SC-025]`, 15 `[SC-102, attribution unconfirmed]` | 3 | Cited values only; no other period is added. |
-| ATR multiplier | 2, 3, 4 `[SC-024 range]`; 4 also `[SC-025, SC-102, SC-071 "at least a 4X", caption-unverified]`; 5, 6 — `APEX-PROPOSAL (no source value)` | 5 | 5 and 6 explore SC-071 "regularly … greater than four" (`caption-unverified`), which gives no value. Period × multiplier combinations that are not one of S-1…S-3 are `APEX-PROPOSAL (no source value)` as combinations. |
+| ATR multiplier | 2, 3, 4 `[SC-024 range]`; 4 also `[SC-025, SC-102, SC-071 "at least a 4X", PO-spot-checked (Q5)]`; 5, 6 — `APEX-PROPOSAL (no source value)` | 5 | 5 and 6 explore SC-071 "regularly … greater than four" (SRC-15 07:53, `caption-unverified`; not in the spot-check), which gives no value. Period × multiplier combinations that are not one of S-1…S-3 are `APEX-PROPOSAL (no source value)` as combinations. |
 | ATR timeframe | Daily `[SC-087, rule; SC-102]` | 1 (fixed) | Weekly ATR: not researchable until PO supplies a range (no source). |
 | ATR smoothing method | Wilder; simple mean of true range — `APEX-PROPOSAL (no source value)` | 2 (categorical) | `02` §5 requires the method be stated; sources do not state it. |
 | Initial stop reference | entry fill price `[SC-024 "distance from entry point", example]` | 1 (fixed) | |
@@ -204,9 +212,9 @@ grid around them is exploratory.
 
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
-| Exit model | (1) ATR trail only `[SC-026]`; (2) Daily SMA50 breach only `[M-013 as written; source questioned, DX-02 — no reached source]`; (3) Donchian 20-day low trail `[SC-083, SC-084, rule, caption-unverified; DX-20]`; (4) first of ATR trail or SMA50 breach; (5) first of ATR trail or Donchian 20 low | 5 (categorical) | (4) and (5) are combinations: `APEX-PROPOSAL (no source value)` (each component is cited; the combination is not). The 100 SMA and Donchian 55 (SC-088) are named in the source only as other people's methods (`example`, "not a rule") and are not searched. |
+| Exit model | (1) ATR trail only `[SC-026]`; (2) Daily SMA50 breach only `[M-013 as written; source questioned, DX-02 — no reached source]`; (3) Donchian 20-day low trail `[SC-083, SC-084, rule, PO-spot-checked (Q5) at SRC-17 20:47 and PO-spot-checked (Q5-r2, audio) at 21:13 / 22:03 / 24:07; Daily timeframe source-stated; DX-20]`; (4) first of ATR trail or SMA50 breach; (5) first of ATR trail or Donchian 20 low | 5 (categorical) | (4) and (5) are combinations: `APEX-PROPOSAL (no source value)` (each component is cited; the combination is not). The 100 SMA and Donchian 55 (SC-088) are named in the source only as other people's methods (`example`, "not a rule") and are not searched. |
 | SMA50 breach: consecutive Daily closes below SMA50 | 1, 2, 3 — `APEX-PROPOSAL (no source value)` | 3 | Applies to models (2), (4). |
-| Donchian period (Daily bars) | 20 `[SC-083, caption-unverified]` | 1 (fixed) | |
+| Donchian period (Daily bars) | 20 `[SC-083, PO-spot-checked (Q5)]` | 1 (fixed) | A0.1d: Daily bars are source-stated (SC-083; SRC-17 18:51). |
 | Donchian breaks before exit | 1 — `APEX-PROPOSAL (no source value)`; 2 `[SC-084, rule]` | 2 | Applies to models (3), (5). What counts as a break: Daily close below the channel low, `APEX-PROPOSAL (no source value)` (SC-084 leaves it open). |
 | ATR component in (1), (4), (5) | the five source presets S-1a…S-3 (§3.6) | 5 | Exit block reuses source presets only, not the exploratory cross grid. |
 | `STRUCTURE_SUPPORT` / key-level tightening | — | 0 | **Not researchable until PO supplies a definition** (SC-029 no source; SC-074, SC-090 "key levels" undefined). |
@@ -220,7 +228,7 @@ AMBIGUOUS (DX-04) — the grid tests the cited values in each field without deci
 |---|---|---|---|
 | `risk_per_leg_pct` | 0.5 `[SC-033, rule]`; 1 `[SC-035, rule; SC-036, example]`; 2 `[SC-033, SC-037, SC-038, SC-039, rule]` | 3 | Endpoints and the 1% leg figure, kept separate. |
 | `max_campaign_risk_pct` (per stock, all legs) | 1 `[SC-035 "never … more than 1% per stock", rule]`; 2 `[SC-038 "2% per investment", rule — mapping AMBIGUOUS, DX-04]` | 2 | Combinations with `risk_per_leg_pct` > `max_campaign_risk_pct` are invalid and skipped. |
-| `max_portfolio_open_risk_pct` | 10 `[SC-033 "max risk allocation 10%–20%", rule]`; 20 `[SC-033; SC-038 "20% across all investments", rule; SC-072, caption-unverified]` | 2 | Whether "max risk allocation" equals "20% across all investments" is open (DX-04). |
+| `max_portfolio_open_risk_pct` | 10 `[SC-033 "max risk allocation 10%–20%", rule]`; 20 `[SC-033; SC-038 "20% across all investments", rule; SC-072, PO-spot-checked (Q5)]` | 2 | Whether "max risk allocation" equals "20% across all investments" is open (DX-04). |
 | New risk opened per day, max (`daily_loss_limit_pct` reading) | 2, 6 `[SC-033 "Risk per day: 2% to 6%", rule]`; 4 — `APEX-PROPOSAL (no source value)`, interior point of the cited range | 3 | The meaning of "risk per day" (new risk vs loss limit) is AMBIGUOUS; research reads it as a cap on new risk opened per day, `APEX-PROPOSAL (research reading)`. |
 | Add-on trigger | none (control, `APEX-PROPOSAL (no source value)`); breakout above the previous leg's 1:1 R target level `[SC-030, rule; SC-073, caption-unverified]`; subsequent bull flag in Phase 4 `[SC-031, rule]` | 3 (categorical) | DX-10: two triggers, possibly compatible; tested separately. |
 | Add-on leg risk | 1% `[SC-030, SC-035, rule]` | 1 (fixed) | |
@@ -298,7 +306,7 @@ is right. **Selection rule (`APEX-PROPOSAL`)**, applied in this order; the rule 
 | C | definition B (N); signal count 1 (N); offset 0 `[SC-021]` (S, also N); fill: stop order, gap-aware (K: the more conservative of two uncited fills — it never fills below the trigger); expiry 10 (M) |
 | F | pole 10 bars (M), gain 10 % (M), retracement 50 % (M), flag 10 bars (M), volume off (N) — `APEX-PROPOSAL (no source value)`; used where definition A or the bull-flag add-on trigger needs a flag |
 | S | ATR(7) (M of 5 / 7 / 15) × 4 (M of 2…6) = source preset S-2 `[SC-025, example]`; Wilder (K: the conventional ATR definition, `APEX-PROPOSAL (no source value)`); daily cadence (K: same timeframe as the Daily ATR, SC-087); highest close (K) and Daily close trigger (K): both use the completed-bar close basis of all checks (`00` §3.2, DX-17) |
-| X | ATR trail only `[SC-026, rule]` (K: the only cited exit model from a reached source without a caption or attribution flag; SMA50 has no reached source, DX-02; Donchian is `caption-unverified`) |
+| X | ATR trail only `[SC-026, rule]` (K: the only cited exit model from a reached source without a caption or attribution flag; SMA50 has no reached source, DX-02; Donchian was `caption-unverified` in `pr-0.2`). *A0.1d annotation: basis superseded by A0.1d check; revisit in #9.* The Donchian locators are now PO-spot-checked (SC-083, SC-084); the choice itself is unchanged in `pr-0.3`. |
 | R | leg 1 % `[SC-035]` (M of 0.5 / 1 / 2); campaign 2 % `[SC-038, mapping AMBIGUOUS]` (M, 2-point grid 1 / 2 → upper); portfolio 20 % `[SC-033, SC-038]` (M, 2-point grid 10 / 20 → upper); daily new risk 4 % (M of 2 / 4 / 6; interior point, `APEX-PROPOSAL (no source value)`); add-on none (N) |
 | G | regime method none (N); pyHL off (N) |
 | D | split- and dividend-adjusted (K: the only mode in which dividends enter P&L, §5.5) |
@@ -317,7 +325,8 @@ derivation rules in §4.5 if it cannot.
 - **Point-in-time eligibility on each decision date** (computed only from data up to that date):
   minimum price history per §3.1; average daily volume over 1 million `[SC-046, SC-051, SC-053, rule;
   averaging window 50 Daily bars = APEX-PROPOSAL (no source value)]`; price above the Daily SMA200
-  `[SC-051, SC-053, rule, caption-unverified]`. These scanner filters have no canonical D-xxx
+  `[SC-051, SC-053, rule, PO-spot-checked (Q5) at SRC-12 05:24 / SRC-13 02:46]`; the "1 million" at SRC-12 05:34 /
+  SRC-13 02:48 stays `caption-unverified` (SC-046 is the text source for it). These scanner filters have no canonical D-xxx
   (source-research README §3 Q8); they build the research universe only.
 - **Benchmarks:** (1) S&P 500 total-return index or the closest available proxy, recorded in the manifest;
   (2) equal-weight buy-and-hold of U0 (same survivorship bias as the strategy, so the *difference* is less biased
@@ -564,6 +573,10 @@ All counts go into the manifest and the report.
 3. Approve universe U0 and benchmarks (§4.1).
 4. Spot-check the caption numbers used as candidates (SC-068, SC-078, SC-079, SC-071, SC-081, SC-083) — any change
    updates the grid by a protocol version bump.
+   *A0.1d (`pr-0.3`):* done. SC-068, SC-078, SC-079, SC-071 (07:40) and SC-083 (20:47) are `PO-spot-checked (Q5)`
+   (issue #7 verdict). SC-081 was not in the 15-item spot-check list; it, SC-083 21:13 / 22:03 and SC-084 were
+   confirmed in the second-round audio check, `PO-spot-checked (Q5-r2, audio)` (issue #12 PO answer 5).
+   No number changed, so no grid value changed. SC-071 07:53 ("greater than four") stays `caption-unverified`.
 5. Record D-017 in `06-DECISIONS-TEMPLATE.md` (follow-up; not done here).
 6. Optional: PO confirmation of SRC-26 attribution (source-research README §3 Q17) changes the label on ATR 15 × 4
    (S-3) and the % of range entry offset form only; it does not change the grid.
@@ -574,3 +587,4 @@ All counts go into the manifest and the report.
 |---|---|---|
 | `pr-0.1` | 2026-11-30 | Initial draft for PO review (A0.6, issue #5). |
 | `pr-0.2` | 2026-11-30 | QA notes 1–5 on PR #10: §3.12 selection rule restated (N / S / M / K) and applied to every value (P2 duration 3 → 6, ATR(5) → ATR(7) = preset S-2, daily new risk 6 → 4, campaign 1 → 2, ATH on → off); §3.11 budget adds blocks K (cost sensitivity, 22) and H (reproducibility re-run, 1) and corrects block D to 11, total 761 → 785 (cap 800 unchanged, counted in runs); §3.9 research-proxy definition of "bearish" per timeframe for SC-065; §3.3 explicit retest-rule row (not researchable until PO supplies a range); bare `APEX-PROPOSAL` on single values replaced by a qualified label, legend in §1. No threshold accepted, no M-xxx upgraded, no D-xxx closed. |
+| `pr-0.3` | 2026-11-30 | A0.1d (issue #12): labels only; grid, budget, windows and reference configuration unchanged. Caption labels re-marked per locator to `PO-spot-checked (Q5)` (issue #7 PO verdict) or `PO-spot-checked (Q5-r2, audio)` (issue #12 PO answer 5) in §1 legend, §1.2, §3.1, §3.2, §3.3, §3.4, §3.6, §3.7, §3.8, §4.1; §3.2 SC-079 SOURCE-CONFIRMED proposal noted; §3.12 row X annotated "basis superseded by A0.1d check; revisit in #9"; §8 item 4 note. No threshold accepted, no M-xxx upgraded, no D-xxx closed. |
