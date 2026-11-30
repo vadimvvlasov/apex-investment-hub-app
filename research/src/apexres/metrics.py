@@ -75,6 +75,7 @@ def portfolio_metrics(eq, dates, a, b, trades: pd.DataFrame, bench: dict, heat=N
             turnover_per_year=float(trades["notional"].sum() / w.mean() / yrs),
             leg0_pnl=float(trades.loc[trades["leg"] == 0, "pnl"].sum()),
             addon_pnl=float(trades.loc[trades["leg"] == 1, "pnl"].sum()),
+            ex_top1_expectancy_r=_ex_top(trades, 1), ex_top5_expectancy_r=_ex_top(trades, 5),
             top5_instrument_pnl_share=_top_share(trades, 5), top10pct_trade_pnl_share=_top_trade_share(trades))
     else:
         out["n_trades"] = int(len(trades))
@@ -91,6 +92,13 @@ def portfolio_metrics(eq, dates, a, b, trades: pd.DataFrame, bench: dict, heat=N
                             "corr": float(np.corrcoef(r, br)[0, 1]), "bench_max_dd": _dd(bw)[0],
                             "relative_max_dd": float(mdd - _dd(bw)[0])}
     return out
+
+
+def _ex_top(trades, k):
+    """Trade-level expectancy (R) with the k instruments of highest total P&L removed (not a re-simulation)."""
+    by = trades.groupby("tk")["pnl"].sum().sort_values(ascending=False)
+    rest = trades[~trades["tk"].isin(by.head(k).index)]
+    return float(rest["r_mult"].mean()) if len(rest) >= MIN_EVENTS else INSUFFICIENT
 
 
 def _top_share(trades, k):

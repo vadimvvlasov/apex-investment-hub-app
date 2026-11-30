@@ -236,9 +236,17 @@ class Engine:
         }
 
     # ------------------------------------------------------------------ events
+    @staticmethod
+    def _fold_windows(folds):
+        """dev, validation folds, and the expanding train window before each fold (walk-forward, §4.3)."""
+        w = {"dev": (DEV_START, DEV_END)}
+        for i, (a, b) in enumerate(folds):
+            w[f"fold{i + 1}"] = (pd.Timestamp(a), pd.Timestamp(b))
+            w[f"train{i + 1}"] = (DEV_START, pd.Timestamp(a) - pd.Timedelta(days=1))
+        return w
+
     def _windows_m(self, ctx):
-        return {"dev": (DEV_START, DEV_END),
-                **{f"fold{i + 1}": (pd.Timestamp(a), pd.Timestamp(b)) for i, (a, b) in enumerate(MONTHLY_FOLDS)}}
+        return self._fold_windows(MONTHLY_FOLDS)
 
     def _events(self, ctx: Ctx, c, kind, spec) -> dict:
         p, mo = ctx.p, ctx.mo
@@ -296,8 +304,7 @@ class Engine:
                 "label": LABEL}
 
     def _windows_d(self, ctx):
-        return {"dev": (DEV_START, DEV_END),
-                **{f"fold{i + 1}": (pd.Timestamp(a), pd.Timestamp(b)) for i, (a, b) in enumerate(DAILY_FOLDS)}}
+        return self._fold_windows(DAILY_FOLDS)
 
     @staticmethod
     def _month_h(mo, js, dec):
