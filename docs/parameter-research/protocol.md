@@ -283,3 +283,271 @@ one exists, otherwise the middle grid point. Choosing it says nothing about whic
 | R | leg 1 % `[SC-035]`; campaign 1 % `[SC-035]`; portfolio 20 % `[SC-038]`; daily new risk 6 % `[SC-033]`; add-on none |
 | G | none |
 | D | split- and dividend-adjusted |
+
+## 4. Windows and validation design
+
+**Everything in this section is `APEX-PROPOSAL — PO approval required before any run`.** Dates assume the data
+option in §7 can deliver them; #9 records the actual coverage in the run manifest (§6.2) and applies the
+derivation rules in §4.5 if it cannot.
+
+### 4.1 Research universe and benchmark
+
+- **Universe U0:** US common stocks that are current constituents of the S&P 500 and S&P MidCap 400 on the
+  snapshot date (constituent list source and date recorded in the manifest). This is **survivorship-biased** by
+  construction (§7); results are labelled "optimistic, survivorship-biased".
+- **Point-in-time eligibility on each decision date** (computed only from data up to that date):
+  minimum price history per §3.1; average daily volume over 1 million `[SC-046, SC-051, SC-053, rule;
+  averaging window 50 Daily bars = APEX-PROPOSAL (no source value)]`; price above the Daily SMA200
+  `[SC-051, SC-053, rule, caption-unverified]`. These scanner filters have no canonical D-xxx
+  (source-research README §3 Q8); they build the research universe only.
+- **Benchmarks:** (1) S&P 500 total-return index or the closest available proxy, recorded in the manifest;
+  (2) equal-weight buy-and-hold of U0 (same survivorship bias as the strategy, so the *difference* is less biased
+  than the absolute return).
+- Instruments and benchmark use the same exchange calendar; holidays are not missing bars (`02` §5).
+
+### 4.2 Periods
+
+| Period | Dates (proposal) | Use |
+|---|---|---|
+| Warm-up | data start (target 1990-01 or earlier) → 1999-12 | Indicator and history warm-up only (SMA200 Daily ≈ 10 months, SMA200 Weekly ≈ 4 years, Phase 1 history up to 10 years `[SC-068]`). No signals are scored. Instruments without enough history simply become eligible later (§3.1). |
+| Development | 2000-01 → 2017-12 | All grid evaluation (§3.11) and walk-forward folds (§4.3). Covers the 2000–02 and 2008–09 bear markets and the 2010s bull market. |
+| Out-of-sample hold-out | 2018-01 → last completed month before the snapshot date | Touched **once**, after the PO freezes a shortlist of ≤ 10 configurations from development results. Includes 2018 Q4, 2020 and 2022 drawdowns. Never used for selection; if it is opened early, it is burned and reported as such. |
+
+### 4.3 Train / validation / out-of-sample / walk-forward
+
+- **Daily-level blocks (C, F, S, X, R, G, D):** walk-forward inside the development period with an **expanding
+  train window** from 2000-01 and **2-year validation windows**: 2008–09, 2010–11, 2012–13, 2014–15, 2016–17
+  (5 folds). In each fold, "train" = all development data before the validation window; the configuration ranked
+  best on train is recorded and its validation result is reported. The concatenated validation results are the
+  walk-forward (out-of-fold) result.
+- **Monthly-level blocks (P1 × P2, B):** Monthly events are too few for 2-year folds (§4.4). Use **3 folds with
+  4-year validation windows**: 2006–09, 2010–13, 2014–17, expanding train from 2000-01; plus a
+  **cross-sectional split** (instruments assigned to two halves by a fixed hash of the instrument id) reported
+  alongside.
+- **Purge / embargo:** an event belongs to the window of its decision timestamp. A train-window trade still open
+  at the train end is marked to market at the train end for selection, and its later bars are not used for
+  selection. Embargo = no train event may have its decision timestamp inside the validation window.
+- **Out-of-sample:** §4.2. Reported once, with the same metrics, for the frozen shortlist.
+- **Frozen parameters:** each run uses one immutable parameter set and protocol version (`01` §7, `04` §4); no
+  parameter changes during or after a run.
+
+### 4.4 Monthly-timeframe sample-size limits
+
+The 4PS phases live on Monthly bars. One instrument has only about 12 Monthly bars a year (~216 in the
+development period), and typically few complete Phase 2 → Phase 3 sequences. Therefore:
+
+1. **Pool across instruments; never tune per instrument.** The unit of analysis for Monthly blocks is the event
+   (base, breakout, failed breakout), pooled across U0.
+2. **Minimum sample rule (`APEX-PROPOSAL`):** a metric is reported for a configuration × window only if it has
+   **≥ 30 events**; otherwise the cell is reported as `insufficient sample`, never as pass or zero. Event counts
+   are reported for every cell.
+3. **Uncertainty:** 95 % intervals by bootstrap resampling **by instrument** (all events of one instrument kept
+   together), so one stock with many events cannot dominate.
+4. **Overlap:** events from the same instrument whose base windows overlap are counted once (first qualifying
+   event), so a long base does not create many correlated events.
+5. **Longer folds** for Monthly blocks (§4.3) and the cross-sectional split as a second check.
+6. **Golden-fixture link:** Monthly examples named in sources (APH, Gold, Cocoa — SC-002, SC-004) are not
+   outcome evidence; they may become golden fixtures only after real data is loaded and dated (`00` §12.3).
+
+### 4.5 Rules for deriving dates when data differs
+
+If the data option cannot reach 1990: warm-up = first 10 years of available data; development = from the end
+of warm-up to 7 years before the snapshot; hold-out = the last 7 years; validation windows split the development
+period into folds of equal length (2 years Daily, 4 years Monthly), latest fold ending at the development end.
+If the development period is shorter than 12 years, Monthly blocks are reported as exploratory only.
+
+## 5. Metrics and robustness
+
+### 5.1 Two evaluation levels
+
+- **Event study** (blocks P1 × P2, B, F): for each detected event, forward returns at 3, 6, 12 months
+  (Monthly blocks) or 20, 60 Daily bars (F) from the next tradable price, Phase 3 → Phase 2 failure rate, MFE and
+  MAE over the horizon, event count, hit rate vs benchmark. No sizing, no portfolio.
+- **Trade / portfolio simulation** (blocks C, S, X, R, G, D): event-driven replay (`00` §12.1) with sizing per
+  `00` §9.2 and the reference risk caps unless the block varies them.
+
+### 5.2 Reported metrics (`00` §12.2)
+
+Every portfolio run reports, net of costs and also gross:
+
+| Group | Metrics |
+|---|---|
+| Return | CAGR, total return, volatility, Sharpe and Sortino (risk-free rate and annualisation stated) |
+| Risk | max drawdown and its duration, worst month, portfolio open risk (heat) over time |
+| Trade | expectancy (in R and %), profit factor, win/loss distribution, average win / loss, holding period distribution |
+| Excursion | MAE / MFE per trade (in R and %) |
+| Execution | stop slippage (fill vs stop level, in R and bps), entry slippage, count of gap fills |
+| Exposure / activity | exposure (% of time and % of capital invested), turnover, number of trades, number of concurrent positions |
+| Campaign | campaign vs leg contribution (P&L of initial legs vs add-on legs) |
+| Benchmark-relative | excess CAGR vs both benchmarks (§4.1), beta, correlation, relative max drawdown |
+| Sample | number of events / trades / instruments, `insufficient sample` cells, number of configurations evaluated |
+
+Pre-registered **primary objective** (`APEX-PROPOSAL`): net expectancy in R per trade for trade blocks, and
+CAGR / max drawdown (net) for portfolio blocks; for event blocks, median 12-month forward excess return vs
+benchmark (1). Every other metric is reported, not optimised.
+
+### 5.3 Robust plateau vs single best point
+
+All cut-offs here are `APEX-PROPOSAL`.
+
+- **Neighbourhood:** configurations one grid step away in exactly one numeric parameter (categorical switches
+  are not neighbours).
+- **Plateau:** a configuration is *robust* if (a) its primary objective is within **20 % (relative) or within
+  its 95 % bootstrap interval** of the block's best, (b) at least **75 % of its neighbours** also meet (a), and
+  (c) its primary objective has the same sign in **at least 4 of 5** Daily folds (2 of 3 Monthly folds).
+- **Isolated peak:** the best configuration that fails (b) or (c) is flagged `isolated peak` and is not offered to
+  the PO as a candidate value; its plateau neighbours are offered instead, if any.
+- Report a heat map per pair of numeric parameters for every block, so the PO sees plateau shape, not a number.
+
+### 5.4 Instability, concentration, multiple testing
+
+- **Parameter instability:** Spearman rank correlation of configuration rankings between consecutive folds;
+  flag `unstable` if < **0.3**. Also flag when the train-best configuration of a fold ranks below the median in
+  its validation window.
+- **Return concentration:** share of net P&L from the top 5 instruments and from the top 10 % of trades; flag
+  `concentrated` if the top 5 instruments give > **50 %** of net P&L. Report results with the top 1 and top 5
+  instruments removed.
+- **Regime dependence:** report results split by benchmark regime (bull / bear by S&P 500 vs Weekly SMA200,
+  SC-063) as a diagnostic only.
+- **Multiple testing:** every result carries the number of configurations evaluated in its block and in total;
+  no result is described as proof of an edge (`00` §12.2). #9 may add a deflated-Sharpe style adjustment and
+  must say which.
+
+### 5.5 Costs, spread, slippage, corporate actions (cost model `cm-0.1`, `APEX-PROPOSAL`)
+
+Versioned: the cost-model id is in every manifest; a change makes a new id.
+
+| Item | `cm-0.1` value | Sensitivity runs |
+|---|---|---|
+| Commission | 0.05 % of notional per side (`APEX-PROPOSAL (no source value)`) | 0 and 2× |
+| Half-spread | 5 bps per side | 2× |
+| Entry slippage | 10 bps beyond trigger / open | 2× |
+| Stop slippage | fill at `min(stop, open)` on gaps, then 10 bps further | 2× |
+| Borrow / short costs | not applicable (long only; D-013 `no`) | — |
+| Corporate actions | signals and indicators on one adjustment mode per run (§3.10); splits applied to price and volume consistently (`02` §4); dividends: included in P&L only in the split- and dividend-adjusted mode; price-return only otherwise, and labelled so | both modes on the reference and shortlist (block D) |
+| Delisting / mergers | not present in U0 (survivorship, §7); stated in every report | — |
+
+Sensitivity: the reference configuration and the final shortlist are re-run at 0× and 2× costs; a plateau that
+disappears at 2× costs is flagged `cost-sensitive`.
+
+## 6. Backtest integrity
+
+### 6.1 Checklist
+
+| `04` §2 / `02` item | Protocol rule |
+|---|---|
+| No future bar access (`04` §2 Backtest) | Event-driven replay: at decision time t the strategy sees only bars with `bar_end ≤ t`. Indicators, bases, universe filters and regime are computed from that slice. Automated check in #9: re-run on data truncated at t gives the same decision. |
+| No same-close fill (`04` §2 Backtest; `00` §12.1) | A signal known only after a bar's close fills no earlier than the next bar (open or stop trigger, §3.4); never at the close that produced it. |
+| Completed-bar-only indicators (`02` §5; `00` §3.2) | Monthly / Weekly / Daily indicators and checks use completed bars only; the current partial Monthly / Weekly bar is never used. SMA(N) is `null` before N valid bars; SMA200 needs 200 bars (`02` §5). |
+| No mixing of raw and adjusted series (`02` §4–5; D-006) | One adjustment mode per run for all OHLC, volume and indicators; the mode is in the manifest; a run that finds mixed inputs fails. Raw prices are never combined with adjusted indicators. |
+| Point-in-time fundamentals (`04` §2 Backtest) | No fundamentals are used (D-014 `no`). Any later use requires publication timestamps. |
+| Delisted stocks and historical universe membership (`04` §2 Backtest) | Not available in the proposed free data (§7). U0 is current constituents → survivorship-biased; every report says "optimistic, survivorship-biased" and judges robustness, not absolute returns (PO answer Q1). Option B in §7 would remove this limit. |
+| Costs and slippage documented and versioned (`04` §2 Backtest, §4) | Cost model `cm-0.1` (§5.5), id in the manifest. |
+| Identical snapshot → identical output (`04` §2 Backtest; Gate 7) | Data snapshot is frozen and hashed; code version, parameters and seed in the manifest; #9 re-runs at least the reference configuration twice and compares output hashes. Any randomness (bootstrap) uses the manifest seed. |
+| Missing / stale / invalid bars (`04` §2 Data) | Data-quality report per snapshot (§7.3). A bar with status other than `valid` makes every dependent indicator / check `unknown`; `unknown` never passes and produces no signal (`01` §4). Counts are reported. |
+| Calendar alignment (`02` §5) | Instrument and benchmark aligned on the exchange calendar; holidays are not missing bars. |
+| Strategy profile / parameters frozen per run (`00` §12.1; `01` §7) | Parameter set and protocol version are immutable for a run. |
+| No synthetic data as history (`AGENTS.md`; `04` §3) | Synthetic series may test the sandbox code only and are labelled synthetic; never reported as results. |
+| No mock fallback (`02` §6) | A data fetch failure stops the snapshot build; it is never filled with mock or interpolated data. |
+
+### 6.2 Run manifest
+
+Every run writes a manifest next to its results. Required fields:
+
+| Field | Content |
+|---|---|
+| `run_id` | unique id (ULID) |
+| `protocol_version` | e.g. `pr-0.1`; plus the PO approval reference (issue/PR comment) |
+| `strategy_profile_version` | research profile id the parameter set belongs to (research-only, never a product profile) |
+| `block`, `parameter_set` | block id (§3.11) and the full parameter dict, including fixed values |
+| `data_snapshot_id`, `data_snapshot_hash` | id and sha256 of the frozen dataset (all files) |
+| `data_provider`, `provider_version` | source and library / API version used to fetch |
+| `adjustment_mode` | `split` or `split+dividend` (§3.10) |
+| `as_of` | snapshot fetch timestamp (UTC) and last completed bar per timeframe |
+| `universe_id` | U0 definition, constituent list source and date |
+| `benchmarks` | benchmark ids |
+| `periods` | warm-up, development, folds, hold-out dates actually used |
+| `cost_model_id` | e.g. `cm-0.1` |
+| `code_version` | git commit of the sandbox code, dirty flag |
+| `environment` | Python version and `uv.lock` hash |
+| `seed` | random seed for bootstrap / any randomness |
+| `data_quality` | counts of `missing`, `stale`, `invalid`, `revised` bars; excluded instruments |
+| `label` | `RESEARCH — optimistic, survivorship-biased; not product data` |
+| `output_hash` | hash of the result files (for the reproducibility check) |
+
+## 7. Data and sandbox options brief (D-017)
+
+PO answer Q1 already chose the research data source and environment at G1: **local `research/` uv sandbox with
+free data (yfinance or similar)**, recorded as **new decision D-017 "Research data source & environment"**,
+separate from D-015 (production vendor). This brief keeps the options and caveats for the record and states the
+mandatory caveats. D-017 is **not** written into `06-DECISIONS-TEMPLATE.md` by this task (issue #5 allows only
+`docs/parameter-research/**` and the `05` entries); recording it is a follow-up for the PO / a decision task.
+
+Facts about specific providers below are caveats **to verify in #9** at snapshot time; this task did no new
+source research.
+
+| | **Option A — local `research/` uv sandbox + free data (e.g. yfinance)** — `APEX-PROPOSAL`; PO-selected at G1 (D-017) | Option B — local sandbox + paid survivorship-free research dataset (vendor TBD) | Option C — wait for EPIC C / D / J (production data, SMA/ATR engines, replay) |
+|---|---|---|---|
+| Licensing | Unofficial access to a free web data source; personal research only; never shown, stored or exported as product data (PO answer Q1). Terms to be checked in #9. | Paid licence; terms for personal research and derived results to be checked. | Governed by D-015 and K10.1 licensing review. |
+| Survivorship / delisting | **No delisted names**, no historical index membership → survivorship bias; results "optimistic, survivorship-biased"; judge parameter robustness, not absolute returns (PO answer Q1). | Can include delisted names and historical membership (if the vendor provides them) → closer to `04` §2 Backtest. | Depends on the D-015 vendor (J9.3). |
+| History depth | Typically decades of Daily bars for long-listed US stocks; varies per name; recorded per instrument. | Vendor-dependent. | Vendor-dependent. |
+| Adjustment | Provider-computed split / dividend adjustment, recomputed retroactively when new actions occur → snapshot must be frozen; adjustment mode chosen per run (§3.10). | Usually explicit raw + adjustment factors. | C2.4 corporate-action model. |
+| Data quality | Occasional bad / missing bars and revisions; quality report required (§7.3). | Usually better; still checked. | C2.5 quality service. |
+| Reproducibility | Only via a frozen, hashed local snapshot; re-fetching later gives different data. | Frozen snapshot; vendor versioning helps. | C2.6 point-in-time snapshots. |
+| Effort / timing | Small; can start right after this protocol is approved. | Small + procurement. | Blocks parameter evidence until late in the backlog (J9.x is at the end). |
+| Impact on D-015 | None; D-015 stays about the production vendor. | Could inform D-015 evaluation, but is a separate choice. | Requires D-015 first. |
+
+**Mandatory rules for Option A (PO answer Q1, `02` §4, `07` §8):**
+
+- Sandbox code in `research/` is **throwaway**: never imported into `domain/` or any production code; no
+  production module imports from `research/`.
+- All research data and results are labelled **research-only** (`RESEARCH` mode, `00` §13.1), with
+  source/provider id, instrument id, bar end, ingestion timestamp, timeframe, adjustment mode, quality status and
+  provenance (`02` §4). They are never canonical and never presented as product or real-time data.
+- No mock or synthetic data presented as history; no mock fallback on fetch failure.
+- Every report carries "optimistic, survivorship-biased".
+
+### 7.1 Research data requirements (any option)
+
+source/provider id; instrument id and symbol; timeframe (`1d`, `1w`, `1mo` — Weekly and Monthly built from Daily
+by the sandbox with the exchange calendar, or fetched, stated in the manifest); bar start/end and exchange
+timezone; OHLCV; adjustment mode; as-of snapshot timestamp; quality status per bar (`valid`, `provisional`,
+`stale`, `missing`, `revised`, `invalid`); research-only label.
+
+### 7.2 Option C note
+
+Option C stays available as a later re-run: once EPIC C/D/J exist, #9's frozen configurations can be re-run on
+production-grade, point-in-time data to check that the research conclusions survive (Gate 7, `04` §5).
+
+### 7.3 Missing / stale / invalid research data
+
+Before any run, the snapshot gets a quality report. Checks (all thresholds `APEX-PROPOSAL`):
+
+- **missing:** expected exchange session without a bar;
+- **stale:** unchanged OHLC and zero volume for ≥ 5 consecutive sessions;
+- **invalid:** non-positive price, `high < low`, open/close outside [low, high], negative volume;
+- **suspect jump:** close-to-close move > 50 % not explained by a recorded split → `invalid` until reviewed;
+- **duplicate / out-of-order** bars;
+- **revised:** a bar that differs between two fetches of the same snapshot build.
+
+Any non-`valid` bar makes dependent indicators and checks `unknown`, which **never counts as pass** (`01` §4,
+`04` §2 Data). Instruments with more than 1 % non-`valid` bars in the development period are excluded and listed.
+All counts go into the manifest and the report.
+
+## 8. Open items for the PO before #9 runs
+
+1. Approve or edit the search space (§3), the budget (§3.11) and the reference configuration (§3.12).
+2. Approve windows and folds (§4), the minimum-sample rule (§4.4), robustness cut-offs (§5.3–5.4) and cost model
+   `cm-0.1` (§5.5).
+3. Approve universe U0 and benchmarks (§4.1).
+4. Spot-check the caption numbers used as candidates (SC-068, SC-078, SC-079, SC-071, SC-081, SC-083) — any change
+   updates the grid by a protocol version bump.
+5. Record D-017 in `06-DECISIONS-TEMPLATE.md` (follow-up; not done here).
+6. Optional: PO confirmation of SRC-26 attribution (source-research README §3 Q17) changes the label on ATR 15 × 4
+   (S-3) and the % of range entry offset form only; it does not change the grid.
+
+## 9. Change log
+
+| Version | Date | Change |
+|---|---|---|
+| `pr-0.1` | 2026-11-30 | Initial draft for PO review (A0.6, issue #5). |
