@@ -1,0 +1,136 @@
+# Apex V2 — Implementation Backlog
+
+Работа ведётся небольшими задачами. Один task — один изолированный проверяемый результат. Coding agent не начинает зависимый task до прохождения acceptance criteria предыдущего.
+
+## EPIC A — Methodology Freeze
+
+**A0.1 — Extract source rules**  
+Сверить два видео, Stock Market Blueprint и публичные материалы; записать timestamps, quotes/paraphrases, правила, расхождения и степень подтверждения.  
+*Acceptance:* все P0 методические решения имеют source reference и status.
+
+**A0.2 — Resolve Phase 1–4 criteria**  
+Определить measurable criteria для Phase 1 history, Phase 2 base, Phase 3 breakout, Phase 4 confirmation.  
+*Acceptance:* нет неразрешённых MUST-порогов в автоматическом rule engine.
+
+**A0.3 — Resolve entry/Bull Flag rules**  
+Формализовать pole/flag, pullback, duration, breakout bar, trigger, expiry and failed setup.  
+*Acceptance:* позитивные/негативные fixtures вручную утверждены.
+
+**A0.4 — Resolve risk and exit profiles**  
+Зафиксировать risk-per-leg/campaign/portfolio, initial stop, trailing stop, SMA50 exit and support exception.  
+*Acceptance:* одна выбранная paper profile и отдельные альтернативы; все версии immutable.
+
+**A0.5 — Resolve long/short scope**  
+Зафиксировать long baseline и решить судьбу short mirrored profile.  
+*Acceptance:* short выключен по умолчанию, если отдельный профиль не утверждён.
+
+## EPIC B — Product & Architecture Foundation
+
+**B1.1 — Create V2 workspace and CI** — новая ветка/repository; V1 history preserved.  
+**B1.2 — Define domain package boundaries** — pure domain; no React imports.  
+**B1.3 — Define API schemas and error codes** — runtime validation.  
+**B1.4 — Add Strategy Profile registry/versioning** — immutable versions.  
+**B1.5 — Add append-only audit event model** — actor, timestamp, entity, before/after reference, reason.
+
+## EPIC C — Data Foundation
+
+**C2.1 — Instrument master** — canonical ids, symbols, exchanges, status.  
+**C2.2 — Provider interface + one provider adapter** — licensing review first.  
+**C2.3 — OHLCV ingestion** — Daily/Weekly/Monthly normalized bars.  
+**C2.4 — Corporate actions and adjustment model** — split/dividend support.  
+**C2.5 — Data freshness/quality service** — stale/missing/revised.  
+**C2.6 — Historical data backfill and point-in-time snapshots** — reproducible as-of datasets.  
+**C2.7 — Remove mock fallback from provider errors** — fail closed and surface error.
+
+## EPIC D — Indicators & Market Regime
+
+**D3.1 — SMA engine** — exact N observations; test 20/50/200.  
+**D3.2 — ATR engine** — formula and smoothing versioned.  
+**D3.3 — Return/RS engine** — benchmark, period and weighting profile.  
+**D3.4 — Market regime domain model** — independent from stock phases.  
+**D3.5 — Regime evidence and manual override** — audit event.
+
+## EPIC E — 4PS Engine
+
+**E4.1 — PhaseCycle model and repository** — multiple cycles per instrument.  
+**E4.2 — PhaseAssessment and evidence contract** — pass/fail/unknown/manual.  
+**E4.3 — Phase 1 assisted assessment** — performance range and review UI/API.  
+**E4.4 — Phase 2 base tools** — bounds, duration and annotations.  
+**E4.5 — Phase 3 breakout events** — watch / failed / pending confirmation.  
+**E4.6 — Phase 4 confirmation rules** — only approved rule version.  
+**E4.7 — Cycle reset and historical state transitions** — no destructive overwrites.  
+**E4.8 — Manual review/override workflow** — reason mandatory.  
+**E4.9 — Golden fixtures for all phase transitions** — verifier sign-off.
+
+## EPIC F — Screener & Research
+
+**F5.1 — Universe configuration** — active/delisted, exchanges and asset types.  
+**F5.2 — Eligibility filter pipeline** — every exclusion has reason.  
+**F5.3 — Fundamental data adapter and point-in-time snapshots**.  
+**F5.4 — RS ranking profiles** — explainable weights and periods.  
+**F5.5 — Real funnel metrics** — derived from actual results, never hardcoded counts.  
+**F5.6 — Candidate review state / tags / notes** — separate from computed phase.
+
+## EPIC G — Entry Setup
+
+**G6.1 — Multi-timeframe checklist** — Monthly/Weekly/Daily.  
+**G6.2 — Bull Flag assisted annotation model** — geometry evidence.  
+**G6.3 — Setup review and invalidation events**.  
+**G6.4 — Entry trigger preview** — reference confirming bar, expiry, gap and slippage policy.  
+**G6.5 — Block entry without Phase 4** — enforce in domain/application service.
+
+## EPIC H — Risk & Portfolio
+
+**H7.1 — Risk preview calculator** — shares, notional, dollar risk, percentage risk.  
+**H7.2 — Portfolio risk aggregation** — per leg, campaign, sector and portfolio.  
+**H7.3 — PositionCampaign and PositionLeg model** — distinct lifecycle.  
+**H7.4 — Add-on preview and guardrails** — winners only, approved trigger, risk caps.  
+**H7.5 — Stop model interfaces** — ATR / SMA50 / support.  
+**H7.6 — Stop history and alert events**.  
+**H7.7 — Partial/full exit and realized P&L** — immutable journal.  
+**H7.8 — Paper fills and slippage simulation**.
+
+## EPIC I — UX/UI
+
+**I8.1 — Design tokens and app shell refresh**.  
+**I8.2 — Overview with data health and review queue**.  
+**I8.3 — Screener with phase-aware filters**.  
+**I8.4 — Candidate Workspace Monthly-first**.  
+**I8.5 — Weekly/Daily evidence panel**.  
+**I8.6 — Entry Setup review panel**.  
+**I8.7 — Risk Preview confirmation flow**.  
+**I8.8 — Campaign portfolio view**.  
+**I8.9 — Journal timeline**.  
+**I8.10 — Data Health and Settings**.  
+**I8.11 — Responsive/accessibility review**.
+
+## EPIC J — Backtest & Paper
+
+**J9.1 — Event-driven replay engine**.  
+**J9.2 — Costs, slippage and corporate action model**.  
+**J9.3 — Historical universe / delisted handling**.  
+**J9.4 — Walk-forward runner**.  
+**J9.5 — Performance report and benchmark comparison**.  
+**J9.6 — Paper portfolio isolation**.  
+**J9.7 — Reproducibility and no-lookahead verification**.
+
+## EPIC K — Release Readiness
+
+**K10.1 — Provider licensing review**.  
+**K10.2 — Security/secret handling review**.  
+**K10.3 — Observability and provider health alerts**.  
+**K10.4 — Backup/export/import and recovery**.  
+**K10.5 — User documentation and methodology help**.  
+**K10.6 — Release gate review**.
+
+## Verifier checklist for every task
+
+- Task ID and exact spec section referenced.
+- No unapproved trading assumption introduced.
+- Domain logic is not duplicated in UI.
+- Data provenance and timestamps preserved.
+- Tests include boundary, missing, stale and invalid input.
+- Error and empty states are understandable.
+- Existing V1 behavior was not silently migrated as canonical production data.
+- Build, lint, test and relevant e2e scenarios pass.
+- Reviewer records pass/fail and evidence.
