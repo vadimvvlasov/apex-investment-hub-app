@@ -1,0 +1,31 @@
+[project]
+name = "apexres"
+version = "0.0.1"
+description = "THROWAWAY research sandbox (A0.6b, D-017). Never import from domain/ or production code."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "yfinance",
+  "lxml",
+  "requests",
+  "numba",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/apexres"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110

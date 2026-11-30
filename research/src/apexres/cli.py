@@ -1,0 +1,100 @@
+"""CLI: python -m apexres.cli <fetch|freeze|verify|...>"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import sys
+from importlib.metadata import version
+
+import pandas as pd
+
+from . import fetch, snapshot, universe
+from .paths import BUILDS, SNAPSHOTS
+
+
+def cmd_fetch(a) -> int:
+    BUILDS.mkdir(parents=True, exist_ok=True)
+    bdir = BUILDS / a.build
+    bdir.mkdir(exist_ok=True)
+    upath = bdir / "universe.json"
+    if upath.exists():
+        u = json.loads(upath.read_text())
+    else:
+        u = universe.fetch_universe()
+        universe.save_universe(u, upath)
+    print(f"U0: {len(u['tickers'])} tickers", flush=True)
+    bench_dir = bdir / "benchmarks"
+    bench_dir.mkdir(exist_ok=True)
+    res = fetch.build(list(universe.BENCHMARKS.values()), bdir / "_bench", suffix="")
+    for name, sym in universe.BENCHMARKS.items():
+        src = bdir / "_bench" / "bars" / f"{sym}.parquet"
+        if src.exists():
+            pd.read_parquet(src).to_parquet(bench_dir / f"{name}.parquet")
+    print("benchmarks failed:", res["failed"], flush=True)
+    syms = u["tickers"][: a.limit] if a.limit else u["tickers"]
+    try:
+        res = fetch.build(syms, bdir, pause=a.pause)
+    except fetch.RateLimitStop as e:
+        print("STOPPED:", e, flush=True)
+        return 2
+    print(f"ok={len(res['ok'])} failed={len(res['failed'])}", flush=True)
+    return 0
+
+
+def cmd_second_pass(a) -> int:
+    bdir = BUILDS / a.build
+    u = json.loads((bdir / "universe.json").read_text())
+    syms = u["tickers"][: a.limit] if a.limit else u["tickers"]
+    try:
+        res = fetch.build(syms, bdir, suffix="_2", pause=a.pause)
+    except fetch.RateLimitStop as e:
+        print("STOPPED:", e, flush=True)
+        return 2
+    print(f"pass2 ok={len(res['ok'])} failed={len(res['failed'])}", flush=True)
+    return 0
+
+
+def cmd_freeze(a) -> int:
+    bdir = BUILDS / a.build
+    u = json.loads((bdir / "universe.json").read_text())
+    revised = snapshot.revised_counts(bdir) if a.with_revised else None
+    SNAPSHOTS.mkdir(parents=True, exist_ok=True)
+    out = snapshot.freeze(bdir, u, bench_dir=bdir / "benchmarks", provider_version=f"yfinance {version('yfinance')}",
+                          revised=revised)
+    print("frozen:", out)
+    return 0
+
+
+def cmd_verify(a) -> int:
+    snapshot.verify(SNAPSHOTS / a.snapshot)
+    print("hash OK")
+    return 0
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(dest="cmd", required=True)
+    f = sub.add_parser("fetch")
+    f.add_argument("--build", required=True)
+    f.add_argument("--limit", type=int)
+    f.add_argument("--pause", type=float, default=0.2)
+    f.set_defaults(fn=cmd_fetch)
+    s2 = sub.add_parser("second-pass")
+    s2.add_argument("--build", required=True)
+    s2.add_argument("--limit", type=int)
+    s2.add_argument("--pause", type=float, default=0.2)
+    s2.set_defaults(fn=cmd_second_pass)
+    z = sub.add_parser("freeze")
+    z.add_argument("--build", required=True)
+    z.add_argument("--with-revised", action="store_true")
+    z.set_defaults(fn=cmd_freeze)
+    v = sub.add_parser("verify")
+    v.add_argument("--snapshot", required=True)
+    v.set_defaults(fn=cmd_verify)
+    a = p.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
