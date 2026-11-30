@@ -277,7 +277,7 @@ one exists, otherwise the middle grid point. Choosing it says nothing about whic
 | P2 | duration 3 `[SC-079]`; width 35 % (`APEX-PROPOSAL`) |
 | B | `close`; buffer 0; 1 close; volume off; ATH on `[SC-067]`; strength off; invalidation below `base_high` `[SC-007]` |
 | C | definition B; signal count 1; offset 0 `[SC-021]`; stop-order gap-aware fill; expiry 10 |
-| F | pole 10 bars, gain 10 %, retracement 50 %, flag 10 bars, volume off (used only where definition A needs a flag) |
+| F | pole 10 bars, gain 10 %, retracement 50 %, flag 10 bars, volume off — `APEX-PROPOSAL`; used where definition A or the bull-flag add-on trigger needs a flag |
 | S | preset S-1c ATR(5) × 4 `[SC-024 range]`; Wilder; daily cadence; highest close; Daily close trigger |
 | X | ATR trail only `[SC-026]` |
 | R | leg 1 % `[SC-035]`; campaign 1 % `[SC-035]`; portfolio 20 % `[SC-038]`; daily new risk 6 % `[SC-033]`; add-on none |
@@ -361,7 +361,7 @@ If the development period is shorter than 12 years, Monthly blocks are reported 
 ### 5.1 Two evaluation levels
 
 - **Event study** (blocks P1 × P2, B, F): for each detected event, forward returns at 3, 6, 12 months
-  (Monthly blocks) or 20, 60 Daily bars (F) from the next tradable price, Phase 3 → Phase 2 failure rate, MFE and
+  (Monthly blocks) or 20, 60 Daily bars (F) — horizons `APEX-PROPOSAL (no source value)` — from the next tradable price, Phase 3 → Phase 2 failure rate, MFE and
   MAE over the horizon, event count, hit rate vs benchmark. No sizing, no portfolio.
 - **Trade / portfolio simulation** (blocks C, S, X, R, G, D): event-driven replay (`00` §12.1) with sizing per
   `00` §9.2 and the reference risk caps unless the block varies them.
@@ -400,6 +400,8 @@ All cut-offs here are `APEX-PROPOSAL`.
 - Report a heat map per pair of numeric parameters for every block, so the PO sees plateau shape, not a number.
 
 ### 5.4 Instability, concentration, multiple testing
+
+All cut-offs here are `APEX-PROPOSAL`.
 
 - **Parameter instability:** Spearman rank correlation of configuration rankings between consecutive folds;
   flag `unstable` if < **0.3**. Also flag when the train-best configuration of a fold ranks below the median in
