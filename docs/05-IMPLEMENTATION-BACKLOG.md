@@ -24,6 +24,14 @@
 Зафиксировать long baseline и решить судьбу short mirrored profile.  
 *Acceptance:* short выключен по умолчанию, если отдельный профиль не утверждён.
 
+**A0.6 — Parameter research protocol**  
+До любого backtest зафиксировать search space (SC-xxx / APEX-PROPOSAL), windows, metrics, anti-overfit и integrity rules, data/sandbox options для открытых параметров D-001…D-012 (`docs/parameter-research/protocol.md`, issue #5).  
+*Acceptance:* protocol утверждён PO до запуска A0.6b; ни один threshold не принят, ни один M-xxx/D-xxx не изменён.
+
+**A0.6b — Run parameter research experiments**  
+Запустить эксперименты по утверждённому A0.6 protocol в research-only sandbox (issue #9).  
+*Acceptance:* результаты с run manifest, plateau/instability/concentration flags переданы PO как APEX-PROPOSAL evidence; defaults задаются только отдельными решениями PO.
+
 ## EPIC B — Product & Architecture Foundation
 
 **B1.1 — Create V2 workspace and CI** — новая ветка/repository; V1 history preserved.  
