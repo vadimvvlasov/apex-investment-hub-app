@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import json
 import sys
 from importlib.metadata import version
@@ -72,6 +71,24 @@ def cmd_verify(a) -> int:
     return 0
 
 
+def cmd_bench(a) -> int:
+    """Benchmark ONE cold reference run (full timing incl. panel load and cache builds) and project <= 800."""
+    import time
+
+    from . import config
+    from .runner import Engine
+
+    eng = Engine(SNAPSHOTS / a.snapshot)
+    spec = config.block_ref()[0]
+    t = time.time()
+    res = eng.run(spec)
+    wall = time.time() - t
+    out = {"snapshot": a.snapshot, "run_wall_seconds_cold": round(wall, 2), "stage_seconds": {k: round(v, 2) for k, v in eng.timings.items()},
+           "output_hash": res["manifest"]["output_hash"], "panel": {"tickers": eng.context(spec["params"]["mode"]).p.n}}
+    print(json.dumps(out, indent=1))
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -92,6 +109,9 @@ def main(argv=None) -> int:
     v = sub.add_parser("verify")
     v.add_argument("--snapshot", required=True)
     v.set_defaults(fn=cmd_verify)
+    b = sub.add_parser("bench")
+    b.add_argument("--snapshot", required=True)
+    b.set_defaults(fn=cmd_bench)
     a = p.parse_args(argv)
     return a.fn(a)
 

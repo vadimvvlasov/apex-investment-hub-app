@@ -71,6 +71,7 @@ def classify(raw: pd.DataFrame, calendar: pd.DatetimeIndex) -> tuple[pd.DataFram
         bad &= present.to_numpy()
         # suspect jump: |close/prev close - 1| > 50 %, not explained by a recorded split
         prev = np.r_[np.nan, c[:-1]]
+        prev[np.r_[False, bad[:-1]]] = np.nan  # a bar after an invalid bar has no reliable reference
         jump = np.abs(c / prev - 1) > JUMP
     splits = df["stock_splits"].fillna(0).to_numpy(float)
     explained = (splits != 0) | np.r_[False, splits[:-1] != 0]

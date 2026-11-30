@@ -29,3 +29,7 @@ pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E741", "E731", "E501", "E702", "E701"]

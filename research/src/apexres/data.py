@@ -156,10 +156,15 @@ def resample(p: Panel, freq: str, as_of: pd.Timestamp | None = None) -> Bars:
     ends = np.r_[starts[1:] - 1, len(codes) - 1]
     keep = np.array([u.end_time.normalize() <= as_of for u in uniq])
     starts, ends, uniq = starts[keep], ends[keep], uniq[keep]
-    return Bars(freq=freq, O=p.O[:, starts], C=p.C[:, ends],
-                H=np.maximum.reduceat(p.H, starts, axis=1)[:, : len(starts)],
-                L=np.minimum.reduceat(p.L, starts, axis=1)[:, : len(starts)],
-                V=np.add.reduceat(p.V, starts, axis=1)[:, : len(starts)],
+    all_starts = np.flatnonzero(np.r_[True, codes[1:] != codes[:-1]])
+    unknown = np.add.reduceat(np.isnan(p.C) | np.isnan(p.H) | np.isnan(p.L) | np.isnan(p.O), all_starts, axis=1)
+    unknown = (unknown > 0)[:, keep]  # any unknown session -> the whole bar is unknown (never filled)
+    def mask(x):
+        return np.where(unknown, np.nan, x)
+    return Bars(freq=freq, O=mask(p.O[:, starts]), C=mask(p.C[:, ends]),
+                H=mask(np.maximum.reduceat(p.H, all_starts, axis=1)[:, keep]),
+                L=mask(np.minimum.reduceat(p.L, all_starts, axis=1)[:, keep]),
+                V=mask(np.add.reduceat(p.V, all_starts, axis=1)[:, keep]),
                 end_pos=ends, start_pos=starts, end_dates=p.dates[ends], periods=uniq)
 
 

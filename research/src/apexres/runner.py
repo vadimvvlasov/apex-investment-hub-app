@@ -3,7 +3,7 @@
 Only the development period (2000-01 .. 2017-12) is ever loaded; hold-out data is not in memory."""
 from __future__ import annotations
 
-import datetime as dt
+import contextlib
 import hashlib
 import json
 import os
@@ -18,7 +18,7 @@ import pandas as pd
 from . import COST_MODEL_ID, LABEL, PROTOCOL_VERSION, config, daily, monthly, portfolio, sim
 from . import indicators as ind
 from . import metrics as mt
-from .data import DEV_END, DEV_START, MixedModeError, Panel, load_panel, resample, to_daily
+from .data import DEV_END, DEV_START, Panel, load_panel, resample
 from .paths import ROOT
 
 SEED = 20261130
@@ -177,6 +177,13 @@ class Engine:
         self.manifest = json.loads((self.snapshot_dir / "manifest.json").read_text())
         self.quality = json.loads((self.snapshot_dir / "quality_report.json").read_text())
         self.evaluated: dict[str, int] = {}
+        self.timings: dict[str, float] = {}
+
+    @contextlib.contextmanager
+    def stage(self, name):
+        t = time.time()
+        yield
+        self.timings[name] = self.timings.get(name, 0.0) + time.time() - t
 
     def context(self, mode: str) -> Ctx:
         if mode not in self.ctx:
@@ -186,7 +193,8 @@ class Engine:
     # ------------------------------------------------------------------ run
     def run(self, spec: dict, keep_trades: bool = True) -> dict:
         c = spec["params"]
-        ctx = self.context(c["mode"])
+        with self.stage("load_panel"):
+            ctx = self.context(c["mode"])
         ctx.p.assert_mode(c["mode"])  # mixed inputs -> MixedModeError
         t_start = time.time()
         k = config.kind(spec["block"])
@@ -339,8 +347,10 @@ class Engine:
 
     def _portfolio(self, ctx: Ctx, c):
         p = ctx.p
-        s = self.signals(ctx, c)
-        out = self._simulate(ctx, c, s)
+        with self.stage("signals"):
+            s = self.signals(ctx, c)
+        with self.stage("simulate"):
+            out = self._simulate(ctx, c, s)
         leg, ep, fillp, st0, xp, xpx, rsn, mae, mfe, camp, sb, paths, ntr = out
         sel = leg >= 0
         tkk, slot = np.nonzero(sel)
@@ -351,6 +361,7 @@ class Engine:
         t = t.sort_values(["ep", "tk", "leg"], kind="stable").reset_index(drop=True)
         n_camp = ctx.p.n * sim.MAXE
         res = {}
+        _tr = time.time()
         for name, cm in (("net", float(c["cost_mult"])), ("gross", 0.0)):
             if name == "gross" and cm == float(c["cost_mult"]):
                 res["gross"] = res["net"]
@@ -361,6 +372,7 @@ class Engine:
                 t["xpx"].to_numpy(float), t["rsn"].to_numpy(np.int64), t["camp"].to_numpy(np.int64), paths, p.C,
                 ctx.t0, c["leg_risk"] / 100.0, c["camp_risk"] / 100.0, c["port_risk"] / 100.0, c["daily_risk"] / 100.0,
                 0.01, cm, n_camp)
+        self.timings["replay"] = self.timings.get("replay", 0.0) + time.time() - _tr
         eq, heat, inv_, nop, acc, shares, epx, xnet, pnl, rsk, skip_caps, skip_cash = res["net"]
         tr = t[acc].copy()
         tr["shares"], tr["epx"], tr["xnet"], tr["pnl"], tr["risk"] = (shares[acc], epx[acc], xnet[acc], pnl[acc],

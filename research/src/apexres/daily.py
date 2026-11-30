@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import numba as nb
 import numpy as np
-import pandas as pd
 
 from .data import Bars, Panel, resample, to_daily
-from .indicators import rmax, rmin, shift, sma
+from .indicators import rmax, shift, sma
 
 ADV_MIN = 1_000_000.0  # SC-046 text source; averaging window 50 bars = APEX-PROPOSAL (§4.1)
 ADV_WINDOW = 50
