@@ -20,8 +20,8 @@ Access date for every row: **2026-11-30**.
 
 | ID | Title | URL / repo path | Type | Access result | How accessed / reason |
 |---|---|---|---|---|---|
-| SRC-01 | V1 — Sublime Trading, "This 2-Step Process Finds Stocks That Climb 80%+" (published 2025-06-26) | https://www.youtube.com/watch?v=z_C6g7Rncdk | video-notes | PARTIAL | Content accessed **only via the PO notes file SRC-03**. The video was not watched. HTTP fetch of the YouTube page returned metadata only (title and publish date match the notes), behind a consent page; no transcript or captions were retrieved. No timecodes exist. |
-| SRC-02 | V2 — Sublime Trading, "This 2-Step Process Finds Stocks That Climb 80%+" (published 2024-07-26) | https://www.youtube.com/watch?v=sYS9NHEi_Ok&list=PLjrCxtESqNv-ds3mcdCrW6QZwTkCV56OZ | video-notes | PARTIAL | Same as SRC-01: content accessed only via SRC-03; video not watched; page metadata only; no transcript; no timecodes. |
+| SRC-01 | V1 — Sublime Trading, "This 2-Step Process Finds Stocks That Climb 80%+" (published 2025-06-26) | https://www.youtube.com/watch?v=z_C6g7Rncdk | video-notes | PARTIAL | Content accessed **only via the PO notes file SRC-03**. The video was not watched. HTTP fetch of the YouTube page returned metadata only (title and publish date match the notes), behind a consent page; no transcript or captions were retrieved. No timecodes exist. *A0.1c: captions were later retrieved as SRC-12.* |
+| SRC-02 | V2 — Sublime Trading, "This 2-Step Process Finds Stocks That Climb 80%+" (published 2024-07-26) | https://www.youtube.com/watch?v=sYS9NHEi_Ok&list=PLjrCxtESqNv-ds3mcdCrW6QZwTkCV56OZ | video-notes | PARTIAL | Same as SRC-01: content accessed only via SRC-03; video not watched; page metadata only; no transcript; no timecodes. *A0.1c: captions were later retrieved as SRC-13.* |
 | SRC-03 | PO notes on V1 and V2 (PO-confirmed summary, not a verbatim transcript) | `docs/source-research/sources/video-notes-po.md` (copy of https://github.com/vadimvvlasov/apex-investment-hub-app/issues/3#issuecomment-7269784511) | video-notes | REACHED | Fetched with `gh api …/issues/comments/7269784511`; copied verbatim. `00` §0.3 level 1. Locators: `V1 §bullet N`, `V2 §bullet N`, `V1 §summary`, `V2 §summary`, `§differences`. |
 | SRC-04 | The Ultimate Stock Market Blueprint (complete, 2 pages, per PO) | `docs/The Stock Market Blueprint.pdf` | pdf | REACHED | Text extracted with `pdftotext -layout`. Page 1: title, introduction, list of three steps. Page 2: Step 1–3 detail. Images (if any) not analysed. |
 | SRC-05 | Zaheer Anwari, "The Risk Management Rules Behind My 30% Annual Stock Market Returns" (Substack, 2025-10-13) | https://sublimetrading.substack.com/p/the-risk-management-rules-behind | article | REACHED | HTTP GET, HTML converted to text. Full article text available without login. Chart screenshots not analysed (text only). |
@@ -95,11 +95,13 @@ Public non-YouTube pages checked for leads only (PO answer Q4): listed as SRC-26
   Only text was read. Charts and screenshots in the articles were not analysed.
 - Video content comes only from SRC-03 (PO notes). Nothing about the videos goes beyond the notes.
   No video claim has a timestamp; none exist.
+  *(A0.1 baseline. Superseded by §2.1 for SRC-12 and later: caption claims carry `mm:ss`.)*
 - Quotes from third-party material are 25 words or fewer.
 - Each numeric value in `claims.md` carries its source locator and a `rule` / `example` flag.
   Values that differ between sources are listed separately in `discrepancies.md`, not merged.
 - `SOURCE-CONFIRMED` is proposed only when the locator points to a `REACHED` source (SRC-03…SRC-10).
   Video claims cite SRC-03 (the reached notes file), with locator `V1/V2 §bullet N`.
+  *(A0.1 baseline. Superseded by §2.1 for SRC-12 and later, which sets its own status caps.)*
 - The status column is a proposal. `01` §2 and `00` §3.3 are unchanged.
 
 ### 2.1 A0.1c method (issue #7): video captions and public script pages
