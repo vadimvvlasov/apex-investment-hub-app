@@ -829,6 +829,7 @@ No Live-data trade-intent workflow until methodology rules, data freshness, risk
 | D-014 | Fundamental filters | Optional profiles, not 4PS definition | Which fundamental rules are mandatory for Apex universe? |
 | D-015 | Market data vendor | Abstracted provider | Markets, budget, terms, historical depth, real-time needs |
 | D-016 | Multi-user cloud | Not assumed for MVP | Single-user local-first or authenticated hosted product? |
+| D-017 | Research data source & environment | ACCEPTED — see `06-DECISIONS-TEMPLATE.md` (local `research/` uv sandbox, yfinance or similar free data; research-only) | — (decided 2026-11-30) |
 
 Summary only. The canonical journal is `06-DECISIONS-TEMPLATE.md` (the `DECISIONS.md` referred to in this document); IDs here and there are identical.
 

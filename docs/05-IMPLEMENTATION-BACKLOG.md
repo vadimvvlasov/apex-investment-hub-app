@@ -32,6 +32,10 @@
 Запустить эксперименты по утверждённому A0.6 protocol в research-only sandbox (issue #9).  
 *Acceptance:* результаты с run manifest, plateau/instability/concentration flags переданы PO как APEX-PROPOSAL evidence; defaults задаются только отдельными решениями PO.
 
+**A0.7 — Record D-017 research data source & environment**  
+Записать решение PO (G1 #5, Q1) как D-017 в `06-DECISIONS-TEMPLATE.md` и строку в `00` §17; D-015 остаётся OPEN (issue #11).  
+*Acceptance:* D-017 записан как ACCEPTED со всеми обязательными caveats согласно issue #11; статусы других D-xxx/M-xxx не изменены.
+
 ## EPIC B — Product & Architecture Foundation
 
 **B1.1 — Create V2 workspace and CI** — новая ветка/repository; V1 history preserved.  

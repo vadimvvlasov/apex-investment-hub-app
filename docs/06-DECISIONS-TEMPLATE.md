@@ -1,9 +1,9 @@
 # Apex V2 — Methodology & Architecture Decisions
 
 **Canonical decision journal** (the `DECISIONS.md` referenced in `00-MASTER-SPEC.md`).
-IDs D-001…D-016 match the summary table in `00-MASTER-SPEC.md` §17; this file is the source of truth.
+IDs D-001…D-017 match the summary table in `00-MASTER-SPEC.md` §17; this file is the source of truth.
 
-Использовать этот журнал для закрытия всех AMBIGUOUS / SOURCE-PARTIAL вопросов. Не удалять старые записи: supersede новой записью. Новые решения получают следующий свободный ID (D-017+), номера не переиспользуются.
+Использовать этот журнал для закрытия всех AMBIGUOUS / SOURCE-PARTIAL вопросов. Не удалять старые записи: supersede новой записью. Новые решения получают следующий свободный ID (D-018+), номера не переиспользуются.
 
 ## Decision template
 
@@ -97,11 +97,28 @@ IDs D-001…D-016 match the summary table in `00-MASTER-SPEC.md` §17; this file
 - Status: OPEN
 - Current position: abstracted provider interface.
 - Exact decision: market coverage, historical depth, real-time need, licensing terms, budget.
+- Research (non-product) data source is decided separately in D-017.
 
 ### D-016 — Deployment and user model
 - Status: OPEN
 - Current position: multi-user cloud not assumed for MVP.
 - Exact decision: single-user local-first or authenticated hosted product; local/cloud.
+
+### D-017 — Research data source & environment
+- Status: ACCEPTED
+- Owner: Product Owner
+- Date: 2026-11-30
+- Applies from Strategy Profile version: n/a — research-only environment; not part of any Strategy Profile.
+- Source references: PO answers at G1 of #5, Q1 — https://github.com/vadimvvlasov/apex-investment-hub-app/issues/5#issuecomment-7274513366 (2026-11-30); `docs/parameter-research/protocol.md` §7 (Data and sandbox options brief, Option A); `02-ARCHITECTURE-AND-DATA.md` §4 (Data contracts).
+- Exact decision: Use a local `research/` sandbox (uv + yfinance or similar free data); do not wait for EPIC C/D/J (J9.x is at the end of the backlog). No single vendor is fixed ("or similar"). This decision is separate from D-015: D-015 stays about the production vendor (licensing, real-time, budget). Mandatory caveats (PO answer Q1):
+  - (a) Survivorship bias: free data has no delisted names → survivorship bias; results are labelled "optimistic, survivorship-biased"; judge parameter robustness, not absolute returns.
+  - (b) Licensing: personal research only, never shown as product data.
+  - (c) Sandbox code is throwaway, never imported into `domain/` or production code.
+  - (d) All data is labelled research-only (`02` §4 provenance fields; `RESEARCH` mode, `00` §13.1).
+- Rationale (PO answer Q1; `protocol.md` §7): research does not wait for EPIC C/D/J, because J9.x is at the end of the backlog; D-015 is kept separate because it is about the production vendor (licensing, real-time, budget).
+- Alternatives considered: `protocol.md` §7 Option B — local sandbox + paid survivorship-free research dataset (vendor TBD); Option C — wait for EPIC C/D/J (production data, SMA/ATR engines, replay).
+- Impact on domain model/API/UI: none. Research data and code never enter the product (no import from `research/`, never shown as product data); no mock fallback.
+- Required golden fixtures: none (no product rule changes).
 
 ## ID history
 
