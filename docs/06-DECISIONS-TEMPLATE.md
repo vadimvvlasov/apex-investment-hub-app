@@ -3,7 +3,7 @@
 **Canonical decision journal** (the `DECISIONS.md` referenced in `00-MASTER-SPEC.md`).
 IDs D-001…D-017 match the summary table in `00-MASTER-SPEC.md` §17; this file is the source of truth.
 
-Использовать этот журнал для закрытия всех AMBIGUOUS / SOURCE-PARTIAL вопросов. Не удалять старые записи: supersede новой записью. Новые решения получают следующий свободный ID (D-017+), номера не переиспользуются.
+Использовать этот журнал для закрытия всех AMBIGUOUS / SOURCE-PARTIAL вопросов. Не удалять старые записи: supersede новой записью. Новые решения получают следующий свободный ID (D-018+), номера не переиспользуются.
 
 ## Decision template
 
