@@ -34,6 +34,34 @@ Access date for every row: **2026-11-30**.
 Not used as a source: the V1 Lovable app `../apex-investment-hub/` (code and mock data), the
 spec drafter's summaries in `00`/`01`, and anything else not listed above.
 
+## 1a. A0.1c video selection (issue #7)
+
+Fixed before caption extraction started. Cap (PO answer Q3, issue #7): 4 mandatory + up to 10 extra.
+Candidates came from `yt-dlp --flat-playlist` on `https://www.youtube.com/@SublimeTrading/videos`
+(411 entries, 2026-11-30). Extra videos were picked only where the title, description or chapter list
+matches an open A0.1 gap or lead. No whole-channel sweep. Metadata (title, publish date, availability,
+caption kind) is from `yt-dlp --dump-json --skip-download`, 2026-11-30.
+"auto" = YouTube machine captions; no video in this list has manual (channel-uploaded) English captions.
+
+| SRC | Video ID | URL | Title (per metadata) | Published | Availability | Captions | Target gap / DX / lead |
+|---|---|---|---|---|---|---|---|
+| SRC-12 | `z_C6g7Rncdk` | https://www.youtube.com/watch?v=z_C6g7Rncdk | This 2-Step Process Finds Stocks That Climb 80%+ (V1) | 2025-06-26 | public | auto | Mandatory. V1 vs SRC-03 notes; DX-08, DX-09, DX-11; L7, L14 |
+| SRC-13 | `sYS9NHEi_Ok` | https://www.youtube.com/watch?v=sYS9NHEi_Ok | This 2-Step Process Finds Stocks That Climb 80%+ (V2) | 2024-07-26 | public | auto | Mandatory. V2 vs SRC-03 notes; DX-08, DX-09, DX-14; L7, L14 |
+| SRC-14 | `VAjOXTfIxgo` | https://www.youtube.com/watch?v=VAjOXTfIxgo | Zaheer Anwari Sublime Trading | 2023-10-03 | public | auto | Mandatory (named in L2, L7, L12). **Uploaded by a third-party channel** ("Karen Newton - Business and Wealth Strategy"), an interview with the author; see §2 |
+| SRC-15 | `-K7Cwl0TmH8` | https://www.youtube.com/watch?v=-K7Cwl0TmH8 | My Full Guide To Finding Top Stocks In 2025 | 2025-01-14 | public | auto | Mandatory. Chapters "Scanner Program", "Risk Allocation": funnel counts (DX-08), scanner filters (DX-09); L7, L8, L10, L14 |
+| SRC-16 | `JqVn43p9Ce4` | https://www.youtube.com/watch?v=JqVn43p9Ce4 | How I Scan 1,000s of Stocks to Find 3–5 Winners (Weekly Routine) | 2026-05-14 | public | auto | Funnel counts (DX-08), scanner volume / history filters; L7, L8, L14, L20 |
+| SRC-17 | `U4CxpfBa9MU` | https://www.youtube.com/watch?v=U4CxpfBa9MU | I Generate 30% Profit Per Year In The Stock Market — Here's My System | 2026-07-01 | public | auto | Whole-system walk-through: ATR period/multiplier (DX-01), risk caps (DX-04), add-ons (DX-10), holding period (DX-18); L4, L10, L11, L16, L19 |
+| SRC-18 | `iSleEChjSpE` | https://www.youtube.com/watch?v=iSleEChjSpE | Mentoring Mondays - Stoploss | 2019-04-15 | public | auto | Chapters "The Formula", "Moving Averages": ATR period/multiplier (DX-01), SMA exit (DX-02); L4, L16 |
+| SRC-19 | `qjRBpDp1BXI` | https://www.youtube.com/watch?v=qjRBpDp1BXI | How I Found the Most Profitable Stocks After Analyzing 50,000! | 2025-03-11 | public | auto | Chapters "Identifying breakout stocks", "Developing an exit strategy", "Managing risk with stops": breakout definition (D-003), SMA50 exit (DX-02), Phase 1/2 durations; L6, L9, L18 |
+| SRC-20 | `IPBl9eQQ-H8` | https://www.youtube.com/watch?v=IPBl9eQQ-H8 | How To Protect Your Stocks Portfolio In A Market Correction | 2025-03-21 | public | auto | Market top / trailing stops hit, rebalance, breadth, regime (DX-06); L12, L15, L17, L23 |
+| SRC-21 | `BPoz5GzB6oM` | https://www.youtube.com/watch?v=BPoz5GzB6oM | How We Invest With Multiple Timeframes | 2021-05-23 | public | auto | Chapters "Monthly Time Frame", "The Logic behind the 200 Simple Moving Average": SMA periods per timeframe; L2, L3, L20 |
+| SRC-22 | `2zKnLWziOHk` | https://www.youtube.com/watch?v=2zKnLWziOHk | My Investing Routine | 2022-07-01 | public | auto | Chapters "Scanning Criteria", "History of Performance": scanner filters (DX-09), Phase 1 history length; L8, L9 |
+| SRC-23 | `08DPmTlySjk` | https://www.youtube.com/watch?v=08DPmTlySjk | Trade Management System - Mentoring Mondays Analysis | 2019-04-22 | public | auto | Chapter "Mastering trade management": trailing stop / exit hierarchy (DX-02), add-ons (DX-10); L11, L16 |
+| SRC-24 | `TypA0_FrZYA` | https://www.youtube.com/watch?v=TypA0_FrZYA | I Found The Fastest Way To Spot Stocks That Climb 80% | 2025-03-04 | public | auto | 4PS phase identification: Phase 1/2 durations (DX-16, D-001, D-002); L9 |
+| SRC-25 | `2B0iJ2tlz94` | https://www.youtube.com/watch?v=2B0iJ2tlz94 | I Would Stop Investing In Stocks If This Happens | 2025-04-15 | public | auto | Market regime / stand-aside condition (DX-06, D-012), S&P 500 barometer, breadth; L15, L17 |
+
+Public non-YouTube pages checked for leads only (PO answer Q4): listed as SRC-26+ in §1 when used.
+
 ## 2. Method and evidence rules applied
 
 - PDF: `pdftotext -layout`. Web pages: plain HTTP GET, HTML converted to text, read in full.
