@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Task** | A0.6 — Parameter research protocol (issue #5). Experiments: A0.6b (issue #9), out of scope here. |
-| **Status** | `APEX-PROPOSAL / draft for PO`. Protocol version `pr-0.1` (draft). |
+| **Status** | `APEX-PROPOSAL / draft for PO`. Protocol version `pr-0.2` (draft; QA notes on `pr-0.1` addressed, §9). |
 | **Prepared** | 2026-11-30 |
 | **Binding input** | PO answers Q1–Q4 at G1 (issue #5 comment "PO answers to grooming questions (G1)"). |
 
@@ -40,6 +40,8 @@ D-013 `no`; chart-image analysis (source-research Q11).
 | `attribution unconfirmed` | From TradingView pages SRC-26…SRC-28 (source-research README §3 Q17). |
 | `APEX-PROPOSAL (no source value)` | Exploratory value proposed by this protocol. No source gives a number for this parameter. Allowed by PO answer Q4 with the constraints in §1.1. |
 | `APEX-PROPOSAL (research proxy)` | An algorithmic stand-in for an assisted/manual MVP rule (Phase 1, Phase 2, Bull Flag). Research-only; **not a rule definition** and never a candidate rule engine (`00` §3.5, §3.9). |
+| `APEX-PROPOSAL (research reading)` | A cited source rule whose application detail (timeframe, interpretation) the source does not state; this protocol picks one reading for research. The source stays cited next to it. |
+| `APEX-PROPOSAL` (bare) | Used only as a section- or rule-level label for protocol design choices (windows, budget, cut-offs, cost model, reference-selection rule). No single parameter value in §3 or §5.5 carries the bare label. |
 | `[spec, not a source]` | Value that appears in `00`/`01` but has no reached source (as in the source-research pack). |
 | `not researchable until PO supplies a range` | No source value, and this protocol proposes no range. |
 
@@ -138,22 +140,23 @@ Monthly breakout above `base_high` of a qualifying base (§3.2), evaluated on co
 
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
-| Breakout price basis | `close` above `base_high`; `high` above `base_high` | 2 (categorical) | `close`: daily breakouts are close-based in the source `[SC-022, rule]`, but SC-022 is about daily entries; on Monthly it is `APEX-PROPOSAL`. `high`: `APEX-PROPOSAL (no source value)`, included as the contrast case. |
+| Breakout price basis | `close` above `base_high`; `high` above `base_high` | 2 (categorical) | `close`: daily breakouts are close-based in the source `[SC-022, rule]`, but SC-022 is about daily entries; on Monthly it is `APEX-PROPOSAL (research reading)`. `high`: `APEX-PROPOSAL (no source value)`, included as the contrast case. |
 | Breakout buffer above `base_high` (%) | 0, 1, 3 — `APEX-PROPOSAL (no source value)` | 3 | 0 = no buffer; 1 and 3 test whether small and moderate buffers filter fake breakouts. `00` §3.7: buffer not published. |
 | Number of consecutive Monthly closes above level | 1, 2, 3 — `APEX-PROPOSAL (no source value)` | 3 | Not published for Monthly (claims.md §4). SC-081 "second or third breakout signal" (`caption-unverified`) is about daily signals and is used in §3.4, not here. |
 | Volume confirmation: breakout-month volume / mean of prior 6 Monthly volumes | off, 1.0, 1.5 — `APEX-PROPOSAL (no source value)` | 3 | No source gives a breakout-volume rule; the "volume increasing" items (SC-044, SC-051, SC-053) are scanner filters. `off` included. Volume only where valid for the instrument (`00` §3.7). |
 | New all-time high required at breakout | off; on `[SC-067, rule]` | 2 (categorical) | SC-067: Phase 3 → 4 "needs to be hitting new record highs" (SOURCE-CONFIRMED qualitative). Whether it is part of the Phase 3/4 definition is open (D-003, D-004). |
 | Breakout bar strength: close location `(close − low) / (high − low)` minimum | off, 0.5, 0.75 — `APEX-PROPOSAL (no source value)` | 3 | SC-020 / SC-076 (`rule`): a strong breakout closes "near the high"; no threshold. 0.5 = upper half, 0.75 = upper quarter. |
 | Invalidation (Phase 3 → Phase 2) | Monthly close back below `base_high` `[SC-007 "drops back into Phase 2", rule — concept]`; Monthly close below base midpoint — `APEX-PROPOSAL (no source value)` | 2 (categorical) | SC-007 confirms the fake-breakout concept, not the exact level. |
+| Retest rule (`01` §6: pullback to the breakout level before entry) | — | 0 | **Not researchable until PO supplies a range.** Source gives the sequence only: "wait for a pullback to retest the breakout point and then enter on the next breakout" `[SC-070, rule; SC-018]`. No source gives a retest tolerance (how close to the breakout level counts as a retest), a timing window, or a Monthly-level retest (claims.md §4; SC-070 open item "Retest tolerance, timing"). Whether a retest/pullback entry is in MVP scope is open (DX-22 b). Related rows: §3.4 "Pullback entries" (not searched) and §3.5 (retest inside the bull-flag sequence). |
 
 ### 3.4 Phase 4 confirmation vs entry trigger (D-004, D-007)
 
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
 | Phase 4 confirmation event (candidate definitions, compared by outcome only) | **A**: Monthly breakout (§3.3) + completed Weekly/Daily SMA checklist (M-007, M-008; SC-013…SC-015) + a Daily bull flag that confirms the breakout `[SC-010, AMBIGUOUS; SC-021]`; **B**: Monthly breakout + completed Weekly/Daily SMA checklist; bull flag treated only as a separate `EntrySetup` (`00` §3.9) | 2 (categorical) | The two readings of SC-010 / DX-03 (source-research README §3 Q6). The backtest compares outcomes; it does not decide which is the 4PS definition (D-004 is a PO definition). |
-| Daily breakout signal count before entry | 1 — `APEX-PROPOSAL` (first signal; M-009 does not specify a count); 2, 3 `[SC-081, rule, caption-unverified]` | 3 | SC-081: "wait for the second or the third breakout signal". What a "signal" is: DX-22 (a); research uses a Daily close above the prior 20-day high as the signal, `APEX-PROPOSAL (research proxy)`, form per SC-101 `[attribution unconfirmed]`. |
+| Daily breakout signal count before entry | 1 — `APEX-PROPOSAL (no source value)` (first signal; M-009 does not specify a count); 2, 3 `[SC-081, rule, caption-unverified]` | 3 | SC-081: "wait for the second or the third breakout signal". What a "signal" is: DX-22 (a); research uses a Daily close above the prior 20-day high as the signal, `APEX-PROPOSAL (research proxy)`, form per SC-101 `[attribution unconfirmed]`. |
 | Entry offset above breakout-bar high (fraction of the breakout bar's high − low range) | 0 `[SC-021, rule]`; 0.1, 0.25 — `APEX-PROPOSAL (no source value)` | 3 | Offset form "% of the range of the breakout bar" `[SC-101, rule, attribution unconfirmed]`, value not stated; "a few points" `[SC-082, rule]` has no unit. |
-| Fill model | stop order at trigger, filled at `max(trigger, open)` on the next bar(s) (gap-aware); next-bar open after a Daily close above trigger — both `APEX-PROPOSAL` | 2 (categorical) | `00` §12.1 requires a configurable entry fill; both avoid same-close fills (§6). |
+| Fill model | stop order at trigger, filled at `max(trigger, open)` on the next bar(s) (gap-aware); next-bar open after a Daily close above trigger — both `APEX-PROPOSAL (no source value)` | 2 (categorical) | `00` §12.1 requires a configurable entry fill; both avoid same-close fills (§6). |
 | Trigger expiry (Daily bars after setup confirmation) | 5, 10, 20 — `APEX-PROPOSAL (no source value)` | 3 | One week / two weeks / one month of sessions. No source gives an expiry (D-007). |
 | Pullback entries (retest SC-070, 200-day reset SC-093, pullback scan SC-095) | — | 0 | **Not searched.** MVP scope question (DX-22 b). Retest *as part of the bull-flag sequence* (SC-070) is covered by §3.5. |
 
@@ -172,7 +175,7 @@ and precision/recall checks (`00` §3.9). V1 Lovable thresholds are not used.
 | Maximum retracement of the pole (%) | 25, 50, 75 — `APEX-PROPOSAL (no source value)` | 3 | Even steps; SC-018 says only "a slight decline". |
 | Maximum flag duration (Daily bars) | 5, 10, 20 — `APEX-PROPOSAL (no source value)` | 3 | One / two / four weeks. |
 | Volume contraction: mean flag volume / mean pole volume, maximum | off, 1.0, 0.8 — `APEX-PROPOSAL (no source value)` | 3 | `off` tests whether volume matters; 1.0 = no expansion; 0.8 = clear contraction. No source value (claims.md §4). |
-| Expiry / invalidation | uses §3.4 trigger expiry; flag invalid on a Daily close below the flag low — `APEX-PROPOSAL` | — | Shared with §3.4 to avoid a second expiry grid. |
+| Expiry / invalidation | uses §3.4 trigger expiry; flag invalid on a Daily close below the flag low — `APEX-PROPOSAL (no source value)` | — | Shared with §3.4 to avoid a second expiry grid. |
 
 ### 3.6 ATR stop: period, timeframe, multiplier, cadence (D-008)
 
@@ -201,10 +204,10 @@ grid around them is exploratory.
 
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
-| Exit model | (1) ATR trail only `[SC-026]`; (2) Daily SMA50 breach only `[M-013 as written; source questioned, DX-02 — no reached source]`; (3) Donchian 20-day low trail `[SC-083, SC-084, rule, caption-unverified; DX-20]`; (4) first of ATR trail or SMA50 breach; (5) first of ATR trail or Donchian 20 low | 5 (categorical) | (4) and (5) are combinations: `APEX-PROPOSAL`. The 100 SMA and Donchian 55 (SC-088) are named in the source only as other people's methods (`example`, "not a rule") and are not searched. |
+| Exit model | (1) ATR trail only `[SC-026]`; (2) Daily SMA50 breach only `[M-013 as written; source questioned, DX-02 — no reached source]`; (3) Donchian 20-day low trail `[SC-083, SC-084, rule, caption-unverified; DX-20]`; (4) first of ATR trail or SMA50 breach; (5) first of ATR trail or Donchian 20 low | 5 (categorical) | (4) and (5) are combinations: `APEX-PROPOSAL (no source value)` (each component is cited; the combination is not). The 100 SMA and Donchian 55 (SC-088) are named in the source only as other people's methods (`example`, "not a rule") and are not searched. |
 | SMA50 breach: consecutive Daily closes below SMA50 | 1, 2, 3 — `APEX-PROPOSAL (no source value)` | 3 | Applies to models (2), (4). |
 | Donchian period (Daily bars) | 20 `[SC-083, caption-unverified]` | 1 (fixed) | |
-| Donchian breaks before exit | 1 — `APEX-PROPOSAL`; 2 `[SC-084, rule]` | 2 | Applies to models (3), (5). What counts as a break: Daily close below the channel low, `APEX-PROPOSAL` (SC-084 leaves it open). |
+| Donchian breaks before exit | 1 — `APEX-PROPOSAL (no source value)`; 2 `[SC-084, rule]` | 2 | Applies to models (3), (5). What counts as a break: Daily close below the channel low, `APEX-PROPOSAL (no source value)` (SC-084 leaves it open). |
 | ATR component in (1), (4), (5) | the five source presets S-1a…S-3 (§3.6) | 5 | Exit block reuses source presets only, not the exploratory cross grid. |
 | `STRUCTURE_SUPPORT` / key-level tightening | — | 0 | **Not researchable until PO supplies a definition** (SC-029 no source; SC-074, SC-090 "key levels" undefined). |
 
@@ -218,8 +221,8 @@ AMBIGUOUS (DX-04) — the grid tests the cited values in each field without deci
 | `risk_per_leg_pct` | 0.5 `[SC-033, rule]`; 1 `[SC-035, rule; SC-036, example]`; 2 `[SC-033, SC-037, SC-038, SC-039, rule]` | 3 | Endpoints and the 1% leg figure, kept separate. |
 | `max_campaign_risk_pct` (per stock, all legs) | 1 `[SC-035 "never … more than 1% per stock", rule]`; 2 `[SC-038 "2% per investment", rule — mapping AMBIGUOUS, DX-04]` | 2 | Combinations with `risk_per_leg_pct` > `max_campaign_risk_pct` are invalid and skipped. |
 | `max_portfolio_open_risk_pct` | 10 `[SC-033 "max risk allocation 10%–20%", rule]`; 20 `[SC-033; SC-038 "20% across all investments", rule; SC-072, caption-unverified]` | 2 | Whether "max risk allocation" equals "20% across all investments" is open (DX-04). |
-| New risk opened per day, max (`daily_loss_limit_pct` reading) | 2, 6 `[SC-033 "Risk per day: 2% to 6%", rule]`; 4 (interior of the cited range) | 3 | The meaning of "risk per day" (new risk vs loss limit) is AMBIGUOUS; research reads it as a cap on new risk opened per day, `APEX-PROPOSAL`. |
-| Add-on trigger | none (control, `APEX-PROPOSAL`); breakout above the previous leg's 1:1 R target level `[SC-030, rule; SC-073, caption-unverified]`; subsequent bull flag in Phase 4 `[SC-031, rule]` | 3 (categorical) | DX-10: two triggers, possibly compatible; tested separately. |
+| New risk opened per day, max (`daily_loss_limit_pct` reading) | 2, 6 `[SC-033 "Risk per day: 2% to 6%", rule]`; 4 — `APEX-PROPOSAL (no source value)`, interior point of the cited range | 3 | The meaning of "risk per day" (new risk vs loss limit) is AMBIGUOUS; research reads it as a cap on new risk opened per day, `APEX-PROPOSAL (research reading)`. |
+| Add-on trigger | none (control, `APEX-PROPOSAL (no source value)`); breakout above the previous leg's 1:1 R target level `[SC-030, rule; SC-073, caption-unverified]`; subsequent bull flag in Phase 4 `[SC-031, rule]` | 3 (categorical) | DX-10: two triggers, possibly compatible; tested separately. |
 | Add-on leg risk | 1% `[SC-030, SC-035, rule]` | 1 (fixed) | |
 | Previous leg's stop → its entry when the add-on triggers | on `[SC-030, rule]` | 1 (fixed) | Gap/slippage still applies (`00` §9.2). |
 | Risk tier by trend stage (lower risk early in Phase 4) | — | 0 | Not researchable until PO supplies a mapping (SC-034, no measure). |
@@ -231,15 +234,16 @@ policy has no effect in a backtest and equals the `none` row.
 
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
-| Regime method | none (control); S&P 500 close vs **weekly** SMA200 `[SC-063, SRC-20, rule, caption-unverified]`; S&P 500 close vs **daily** SMA200 — timeframe unspecified in `[SC-063, SRC-14 / SRC-21]`, daily reading `APEX-PROPOSAL`; breadth (share of universe above Daily SMA200) `[SC-064, rule — no cut-off]`; all three timeframes (M/W/D) bearish → stop `[SC-065, rule, caption-unverified]` | 5 (categorical) | DX-27. The proprietary trend filter (SC-098, SC-103; DX-28) is not implementable from sources and is not searched. |
+| Regime method | none (control); S&P 500 close vs **weekly** SMA200 `[SC-063, SRC-20, rule, caption-unverified]`; S&P 500 close vs **daily** SMA200 — timeframe unspecified in `[SC-063, SRC-14 / SRC-21]`, daily reading `APEX-PROPOSAL (research reading)`; breadth (share of universe above Daily SMA200) `[SC-064, rule — no cut-off]`; all three timeframes (M/W/D) bearish → stop `[SC-065, rule, caption-unverified]`, with "bearish" defined below | 5 (categorical) | DX-27. The proprietary trend filter (SC-098, SC-103; DX-28) is not implementable from sources and is not searched. |
+| "Bearish" per timeframe for the SC-065 method | S&P 500 bearish on a timeframe ⇔ the latest **completed** bar of that timeframe closes below its SMA200 on the same timeframe (Monthly close < Monthly SMA200; Weekly close < Weekly SMA200; Daily close < Daily SMA200). New long entries are blocked only while all three are bearish. — `APEX-PROPOSAL (research proxy)` (no source value) | 1 (fixed) | SC-065 gives the three-timeframe stop condition but defines "bearish" only through the proprietary trend filter, which is excluded (DX-28). The one stated component of that filter is "price above the 200 week simple moving average" `[SC-065, caption-unverified]`; the proxy applies the same close-vs-SMA200 test to each timeframe. It is not a definition of the author's filter. Monthly SMA200 needs ≥ 200 completed Monthly benchmark bars before the first decision date (data from 1983-05 or earlier for 2000-01); if the snapshot lacks them, this method is reported `unknown` and not run — no shorter SMA is substituted. |
 | Breadth cut-off x: bull if share above ≥ x %, bear if ≤ (100 − x) %, else sideways | 50, 60, 70 — `APEX-PROPOSAL (no source value)` | 3 | SC-064 gives no percentage; lead L15's 42–56% was not found in sources. Applies to the breadth method only. |
-| Monthly prior-year high/low bias (pyHL) as an extra filter | off; on `[SC-091, rule]` | 2 (categorical) | Calendar previous year, `APEX-PROPOSAL` reading (rolling vs calendar open, DX-26). Relates to M-001 / D-001; tested here because it is a stand-aside condition. |
+| Monthly prior-year high/low bias (pyHL) as an extra filter | off; on `[SC-091, rule]` | 2 (categorical) | Calendar previous year, `APEX-PROPOSAL (research reading)` (rolling vs calendar open, DX-26). Relates to M-001 / D-001; tested here because it is a stand-aside condition. |
 
 ### 3.10 Data basis (D-006)
 
 | Parameter | Values | Points | Rationale |
 |---|---|---|---|
-| Price series for signals and indicators | split-adjusted OHLC; split- and dividend-adjusted OHLC — `APEX-PROPOSAL` | 2 (categorical) | Sensitivity only. One mode per run, for all OHLC and indicators; never mixed (`02` §4, §7.1). Close of the completed bar is the price basis for checks (`00` §3.2; DX-17). |
+| Price series for signals and indicators | split-adjusted OHLC; split- and dividend-adjusted OHLC — `APEX-PROPOSAL (no source value)` | 2 (categorical) | Sensitivity only. One mode per run, for all OHLC and indicators; never mixed (`02` §4, §7.1). Close of the completed bar is the price basis for checks (`00` §3.2; DX-17). |
 
 ### 3.11 Search-space budget
 
@@ -257,32 +261,47 @@ reference inside #9.
 | X Exit hierarchy | D-009 | — (conditional) | 35 | (1) 5 presets; (2) 3; (3) 2; (4) 5 · 3 = 15; (5) 5 · 2 = 10 |
 | R Risk / add-on | D-010, D-011 | 3·2·2·3·3 = 108; 90 valid | 90 | Full factorial of valid combinations (skip leg 2% with campaign cap 1%) |
 | G Regime | D-012 | (4 + 3) · 2 = 14 | 14 | Full |
-| D Data basis | D-006 | 2 | ≤ 10 | Both modes on the reference configuration and on the final shortlist (§4.3) only |
-| **Total** | | | **≤ 761** | |
+| D Data basis | D-006 | 2 | ≤ 11 | The non-reference mode (split-adjusted) on the reference configuration (1) and on the final shortlist of ≤ 10 (§4.2) — 1 + 10 = 11. The reference mode for these configurations is already counted in its block. |
+| K Cost sensitivity | — (`cm-0.1`, §5.5) | 2 | ≤ 22 | Reference configuration and final shortlist (1 + 10 = 11) re-run at 0× and 2× costs (§5.5): 11 · 2 = 22. |
+| H Reproducibility check | — (§6.1) | 1 | 1 | Second run of the reference configuration to compare output hashes (§6.1). |
+| **Total** | | | **≤ 785** | 90 + 126 + 108 + 243 + 45 + 35 + 90 + 14 + 11 + 22 + 1 = 785 |
 
-**Budget rule (`APEX-PROPOSAL`):** at most **800 evaluated configurations** in #9 across all blocks, all on the
-development period only. The out-of-sample hold-out (§4.3) is touched **once**, by at most **10** shortlisted
+Counting notes: a run = one configuration × one data mode × one cost multiplier over the development period;
+every block counts its own reference run, so the total is an upper bound (the shared reference is counted more
+than once). Walk-forward folds (§4.3) re-use the same runs split by window and do not add runs.
+
+**Budget rule (`APEX-PROPOSAL`):** at most **800 evaluated runs** in #9 across all blocks (blocks D, K and H
+included), all on the development period only. The out-of-sample hold-out (§4.3) is touched **once**, by at most **10** shortlisted
 configurations. Any extension of a grid or the budget needs PO approval and a protocol version bump *before*
 the extra runs. #9 reports the number of configurations actually evaluated next to every result (multiple-testing
 disclosure, §5.4).
 
 ### 3.12 Reference configuration (research anchor — not a default)
 
-Fixed before any run so that blocks can be evaluated one at a time. Each value is the cited value where a single
-one exists, otherwise the middle grid point. Choosing it says nothing about which value is right.
+Fixed before any run so that blocks can be evaluated one at a time. Choosing it says nothing about which value
+is right. **Selection rule (`APEX-PROPOSAL`)**, applied in this order; the rule code is given for every value:
 
-| Block | Reference values |
+- **N — neutral:** a parameter that adds an optional filter, extra confirmation, add-on or regime gate on top of
+  the base event takes the value that adds nothing (`off`, `none`, buffer 0, 1 close, 1 signal, definition B
+  without the bull-flag requirement). The block then measures what the filter adds.
+- **S — single cited:** otherwise, if exactly one value or option of the grid is cited, that value.
+- **M — middle:** otherwise, for a numeric grid, the middle grid point; with an even number of points, the upper
+  of the two middle points.
+- **K — categorical, stated reason:** otherwise (categorical with zero or several cited options) the option and
+  its reason are written in the row.
+
+| Block | Reference values (rule) |
 |---|---|
-| P1 | history 10 y `[SC-068]`; move 50 %; duration 12; drawdown 35 %; smoothness off — `APEX-PROPOSAL` except history |
-| P2 | duration 3 `[SC-079]`; width 35 % (`APEX-PROPOSAL`) |
-| B | `close`; buffer 0; 1 close; volume off; ATH on `[SC-067]`; strength off; invalidation below `base_high` `[SC-007]` |
-| C | definition B; signal count 1; offset 0 `[SC-021]`; stop-order gap-aware fill; expiry 10 |
-| F | pole 10 bars, gain 10 %, retracement 50 %, flag 10 bars, volume off — `APEX-PROPOSAL`; used where definition A or the bull-flag add-on trigger needs a flag |
-| S | preset S-1c ATR(5) × 4 `[SC-024 range]`; Wilder; daily cadence; highest close; Daily close trigger |
-| X | ATR trail only `[SC-026]` |
-| R | leg 1 % `[SC-035]`; campaign 1 % `[SC-035]`; portfolio 20 % `[SC-038]`; daily new risk 6 % `[SC-033]`; add-on none |
-| G | none |
-| D | split- and dividend-adjusted |
+| P1 | history 10 y `[SC-068, SC-078]` (M, 2-point grid 5 / 10 → upper); move 50 % (M); duration 12 (M); drawdown 35 % (M); smoothness off (N) — move, duration, drawdown, smoothness are `APEX-PROPOSAL (no source value)` |
+| P2 | duration 6 `[SC-078]` (M of 3 / 6 / 12); width 35 % (M, `APEX-PROPOSAL (no source value)`) |
+| B | `close` (S: the only option with a citation, SC-022); buffer 0 (N); 1 close (N); volume off (N); ATH off (N — SC-067 "on" is the cited alternative and is evaluated in the block); strength off (N); invalidation below `base_high` `[SC-007]` (S) |
+| C | definition B (N); signal count 1 (N); offset 0 `[SC-021]` (S, also N); fill: stop order, gap-aware (K: the more conservative of two uncited fills — it never fills below the trigger); expiry 10 (M) |
+| F | pole 10 bars (M), gain 10 % (M), retracement 50 % (M), flag 10 bars (M), volume off (N) — `APEX-PROPOSAL (no source value)`; used where definition A or the bull-flag add-on trigger needs a flag |
+| S | ATR(7) (M of 5 / 7 / 15) × 4 (M of 2…6) = source preset S-2 `[SC-025, example]`; Wilder (K: the conventional ATR definition, `APEX-PROPOSAL (no source value)`); daily cadence (K: same timeframe as the Daily ATR, SC-087); highest close (K) and Daily close trigger (K): both use the completed-bar close basis of all checks (`00` §3.2, DX-17) |
+| X | ATR trail only `[SC-026, rule]` (K: the only cited exit model from a reached source without a caption or attribution flag; SMA50 has no reached source, DX-02; Donchian is `caption-unverified`) |
+| R | leg 1 % `[SC-035]` (M of 0.5 / 1 / 2); campaign 2 % `[SC-038, mapping AMBIGUOUS]` (M, 2-point grid 1 / 2 → upper); portfolio 20 % `[SC-033, SC-038]` (M, 2-point grid 10 / 20 → upper); daily new risk 4 % (M of 2 / 4 / 6; interior point, `APEX-PROPOSAL (no source value)`); add-on none (N) |
+| G | regime method none (N); pyHL off (N) |
+| D | split- and dividend-adjusted (K: the only mode in which dividends enter P&L, §5.5) |
 
 ## 4. Windows and validation design
 
@@ -422,14 +441,15 @@ Versioned: the cost-model id is in every manifest; a change makes a new id.
 | Item | `cm-0.1` value | Sensitivity runs |
 |---|---|---|
 | Commission | 0.05 % of notional per side (`APEX-PROPOSAL (no source value)`) | 0 and 2× |
-| Half-spread | 5 bps per side | 2× |
-| Entry slippage | 10 bps beyond trigger / open | 2× |
-| Stop slippage | fill at `min(stop, open)` on gaps, then 10 bps further | 2× |
+| Half-spread | 5 bps per side (`APEX-PROPOSAL (no source value)`) | 2× |
+| Entry slippage | 10 bps beyond trigger / open (`APEX-PROPOSAL (no source value)`) | 2× |
+| Stop slippage | fill at `min(stop, open)` on gaps, then 10 bps further (`APEX-PROPOSAL (no source value)`) | 2× |
 | Borrow / short costs | not applicable (long only; D-013 `no`) | — |
 | Corporate actions | signals and indicators on one adjustment mode per run (§3.10); splits applied to price and volume consistently (`02` §4); dividends: included in P&L only in the split- and dividend-adjusted mode; price-return only otherwise, and labelled so | both modes on the reference and shortlist (block D) |
 | Delisting / mergers | not present in U0 (survivorship, §7); stated in every report | — |
 
-Sensitivity: the reference configuration and the final shortlist are re-run at 0× and 2× costs; a plateau that
+Sensitivity: the reference configuration and the final shortlist are re-run at 0× and 2× costs on the
+development period (block K, §3.11); a plateau that
 disappears at 2× costs is flagged `cost-sensitive`.
 
 ## 6. Backtest integrity
@@ -553,3 +573,4 @@ All counts go into the manifest and the report.
 | Version | Date | Change |
 |---|---|---|
 | `pr-0.1` | 2026-11-30 | Initial draft for PO review (A0.6, issue #5). |
+| `pr-0.2` | 2026-11-30 | QA notes 1–5 on PR #10: §3.12 selection rule restated (N / S / M / K) and applied to every value (P2 duration 3 → 6, ATR(5) → ATR(7) = preset S-2, daily new risk 6 → 4, campaign 1 → 2, ATH on → off); §3.11 budget adds blocks K (cost sensitivity, 22) and H (reproducibility re-run, 1) and corrects block D to 11, total 761 → 785 (cap 800 unchanged, counted in runs); §3.9 research-proxy definition of "bearish" per timeframe for SC-065; §3.3 explicit retest-rule row (not researchable until PO supplies a range); bare `APEX-PROPOSAL` on single values replaced by a qualified label, legend in §1. No threshold accepted, no M-xxx upgraded, no D-xxx closed. |
