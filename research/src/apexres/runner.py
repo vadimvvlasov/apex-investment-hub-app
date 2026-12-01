@@ -187,6 +187,12 @@ class Engine:
         self.quality = json.loads((self.snapshot_dir / "quality_report.json").read_text())
         self.evaluated: dict[str, int] = {}
         self.timings: dict[str, float] = {}
+        # A0.6c hooks (defaults keep A0.6b behaviour and hashes unchanged)
+        self.protocol_version = PROTOCOL_VERSION
+        self.po_approval_ref = PO_APPROVAL_REF
+        self.extra_manifest: dict = {}
+        self.entry_mask: np.ndarray | None = None  # (N, T) bool; entries allowed only where True
+        self.last_replay: dict | None = None
 
     @contextlib.contextmanager
     def stage(self, name):
@@ -226,8 +232,8 @@ class Engine:
         m = self.manifest
         return {
             "run_id": ulid(), "run_no": spec.get("run_no"), "label_run": spec["label"],
-            "protocol_version": PROTOCOL_VERSION, "po_approval_ref": PO_APPROVAL_REF,
-            "strategy_profile_version": f"research-only/{PROTOCOL_VERSION}/{spec['block']}",
+            "protocol_version": self.protocol_version, "po_approval_ref": self.po_approval_ref,
+            "strategy_profile_version": f"research-only/{self.protocol_version}/{spec['block']}",
             "block": spec["block"], "parameter_set": spec["params"],
             "data_snapshot_id": m["data_snapshot_id"], "data_snapshot_hash": m["data_snapshot_hash"],
             "data_provider": m["data_provider"], "provider_version": m["provider_version"],
@@ -244,6 +250,7 @@ class Engine:
                              "excluded_instruments": self.quality["excluded_instruments"]},
             "snapshot_complete": m["complete"], "coverage_statement": m["coverage_statement"],
             "label": LABEL, "output_hash": out_hash, "run_seconds": round(secs, 3),
+            **self.extra_manifest,
         }
 
     # ------------------------------------------------------------------ events
@@ -342,10 +349,15 @@ class Engine:
             ivp[k, cnt[k]] = ctx.mo.end_pos[v] if v >= 0 else ctx.T
             cnt[k] += 1
         fb, _ = ctx.flags(c)
+        elig = ctx.elig(c["hist_years"])
+        if self.entry_mask is not None:
+            assert self.entry_mask.shape == elig.shape
+            elig = elig & self.entry_mask
+            fb = fb & self.entry_mask
         gate = np.tile(ctx.regime(c["regime"], c["breadth_x"])[None, :], (N, 1))
         if c["pyhl"]:
             gate &= ctx.pyhl()
-        return dict(brk=brk, inval=ivp, elig=ctx.elig(c["hist_years"]), chk=ctx.chk(), sig=ctx.sig(), flagbrk=fb,
+        return dict(brk=brk, inval=ivp, elig=elig, chk=ctx.chk(), sig=ctx.sig(), flagbrk=fb,
                     gate=gate, n_events=int(len(ks)))
 
     def _simulate(self, ctx: Ctx, c, s: dict):
@@ -393,6 +405,7 @@ class Engine:
                 ctx.t0, c["leg_risk"] / 100.0, c["camp_risk"] / 100.0, c["port_risk"] / 100.0, c["daily_risk"] / 100.0,
                 0.01, cm, n_camp)
         self.timings["replay"] = self.timings.get("replay", 0.0) + time.time() - _tr
+        self.last_replay = res
         eq, heat, inv_, nop, acc, shares, epx, xnet, pnl, rsk, skip_caps, skip_cash = res["net"]
         tr = t[acc].copy()
         tr["shares"], tr["epx"], tr["xnet"], tr["pnl"], tr["risk"] = (shares[acc], epx[acc], xnet[acc], pnl[acc],
