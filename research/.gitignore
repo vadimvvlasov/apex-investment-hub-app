@@ -1,0 +1,7 @@
+# frozen research snapshots and raw data: never committed (A0.6b, PO G1 answer 4)
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+runs/
