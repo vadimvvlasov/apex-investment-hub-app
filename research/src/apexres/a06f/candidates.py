@@ -9,7 +9,7 @@ import pandas as pd
 from .. import portfolio as pf
 from .keys import SignalKeys
 
-STATUS = {1: "accepted", 2: "skipped_cash", 3: "skipped_caps", 4: "skipped_other"}
+STATUS = {1: "accepted", 2: "skipped_cash", 3: "skipped_caps", 4: "skipped_other", 5: "skipped_daily_cap"}
 
 
 def net_r(fill, st0, xpx, rsn, cm: float) -> np.ndarray:
