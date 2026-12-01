@@ -20,7 +20,7 @@ EQUITY0 = 1_000_000.0
 
 @nb.njit(cache=True)
 def replay(tk, leg, ep, fill, st0, xp, xpx, rsn, camp, paths, C, t0, leg_risk, camp_cap, port_cap, daily_cap,
-           addon_risk, cm, n_camp):
+           addon_risk, cm, n_camp, nocash=False):
     """Trades must be sorted by (ep, tk, leg). Returns equity, heat, invested, n_open per day (from t0) and
     per-trade outputs (accepted, shares, entry_px, exit_px, pnl, risk$)."""
     M = len(tk)
@@ -37,6 +37,7 @@ def replay(tk, leg, ep, fill, st0, xp, xpx, rsn, camp, paths, C, t0, leg_risk, c
     rsk = np.zeros(M)
     skip_caps = 0
     skip_cash = 0
+    status = np.zeros(M, dtype=np.int8)  # A0.6f diagnostics: 1 accepted, 2 skipped cash, 3 skipped caps, 4 other
     camp_alloc = np.zeros(n_camp)
     camp_open = np.zeros(n_camp, dtype=np.bool_)
     openl = np.empty(M, dtype=np.int64)
@@ -63,33 +64,40 @@ def replay(tk, leg, ep, fill, st0, xp, xpx, rsn, camp, paths, C, t0, leg_risk, c
             j = i
             i += 1
             if leg[j] == 1 and not camp_open[camp[j] % n_camp]:
+                status[j] = 4
                 continue
             tgt = (leg_risk if leg[j] == 0 else addon_risk) * eq_prev
             epc = fill[j] * (1.0 + cm * (HALF_SPREAD + ENTRY_SLIP))
             dist = epc - st0[j]
             if dist <= 0:
+                status[j] = 4
                 continue
             n = np.floor(tgt / dist)
             cps = camp[j] % n_camp
             if leg[j] == 1 and camp_alloc[cps] + addon_risk > camp_cap + 1e-12:
                 skip_caps += 1
+                status[j] = 3
                 continue
             if n < 1:
+                status[j] = 4
                 continue
             risk = n * dist
             if orisk + newrisk + risk > port_cap * eq_prev or newrisk + risk > daily_cap * eq_prev:
                 skip_caps += 1
+                status[j] = 3
                 continue
             cost = n * epc * (1.0 + cm * COMMISSION)
-            if cost > cash:
+            if cost > cash and not nocash:
                 n = np.floor(cash / (epc * (1.0 + cm * COMMISSION)))
                 if n < 1:
                     skip_cash += 1
+                    status[j] = 2
                     continue
                 cost = n * epc * (1.0 + cm * COMMISSION)
                 risk = n * dist
             cash -= cost
             acc[j], shares[j], epx[j], rsk[j] = True, n, epc, risk
+            status[j] = 1
             newrisk += risk
             camp_alloc[cps] += leg_risk if leg[j] == 0 else addon_risk
             camp_open[cps] = True
@@ -129,4 +137,4 @@ def replay(tk, leg, ep, fill, st0, xp, xpx, rsn, camp, paths, C, t0, leg_risk, c
         heat[t] = h / eq[t]
         inv[t] = mv / eq[t]
         nopen[t] = nn
-    return eq, heat, inv, nopen, acc, shares, epx, xnet, pnl, rsk, skip_caps, skip_cash
+    return eq, heat, inv, nopen, acc, shares, epx, xnet, pnl, rsk, skip_caps, skip_cash, status
