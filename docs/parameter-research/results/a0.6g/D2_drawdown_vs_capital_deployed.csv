@@ -1,0 +1,7 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents on the snapshot date); results likely too favourable (direction of bias only, no magnitude, no correction); relaxed-cash and exposure-changing results are UPPER BOUND, NOT A RULE; not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+run,net_cagr,max_drawdown,trough_date,share_invested_at_trough,open_positions_at_trough,time_weighted_mean_exposure,net_cagr_per_unit_mean_exposure
+reference,0.0199621689811329,-0.3613726032075305,2010-08-26,0.8816930232251072,7.0,0.6451463130056587,0.030942080236235972
+H-G1 (leg 0.5 %),0.019737123337189466,-0.24375154502850704,2009-10-30,0.8437066012422717,11.0,0.5743316297269903,0.034365377624372785
+H-G2 (leg 2 %),0.016660077565575193,-0.4835892074808801,2010-07-02,0.36525553024408935,2.0,0.7023518368105021,0.023720415740964545
+relaxed cash (#23),0.09023317814910015,-0.5564688512792175,2016-11-04,1.9554892033470124,9.0,2.3564030265245437,0.03829276109960908
+buy-and-hold of U0 (equal weight),0.1809137549952773,-0.535573948999357,n/a,1.0,,1.0,0.1809137549952773

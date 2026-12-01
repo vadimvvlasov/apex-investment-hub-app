@@ -1,0 +1,8 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents on the snapshot date); results likely too favourable (direction of bias only, no magnitude, no correction); relaxed-cash and exposure-changing results are UPPER BOUND, NOT A RULE; not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+run,regime_at_entry,trades,net_pnl,expectancy_r,win_rate,median_trade_return_pct
+reference,"bull (S&P 500 close > weekly SMA200), diagnostic",471,436555.20081790426,0.11977099071950673,0.38004246284501064,-2.3460310083775067
+reference,"not bull, diagnostic",115,-10157.47194248293,0.007244596962518885,0.41739130434782606,-2.658776288535727
+H-G1,"bull (S&P 500 close > weekly SMA200), diagnostic",693,345180.5031407451,0.1199503702285533,0.39826839826839827,-2.1222893845882727
+H-G1,"not bull, diagnostic",148,75572.79327613348,0.09691453867007715,0.4189189189189189,-2.5825272907902295
+H-G2,"bull (S&P 500 close > weekly SMA200), diagnostic",324,353512.2451137242,0.10505924660426358,0.3734567901234568,-2.3574571074356645
+H-G2,"not bull, diagnostic",79,-7850.035218815454,0.03862478565656164,0.4177215189873418,-2.8046450961688394
