@@ -44,6 +44,10 @@
 Описательный разбор выходов и пропусков по cash у reference-конфигурации #9 (development 2000-2017) и 7 заранее зарегистрированных гипотез (4 альтернативных exit-модели из `pr-0.3` §3.7, 3 rank-only порядка входов в один bar); protocol `pr-0.5` (`docs/parameter-research/protocol-pr-0.5.md`) утверждён PO до запусков, результаты в `docs/parameter-research/results/a0.6f/` (issue #23).  
 *Acceptance:* результаты — evidence only (U0, survivorship-biased), с manifest и ссылкой на approval PO, hold-out 2018+ не открыт, бюджет запусков 125 не превышен; ни один threshold не принят, ни один M-xxx/D-xxx не изменён, ни одно правило выхода/порядка не принято.
 
+**A0.6g — Sizing and exposure follow-up, cash limits vs buy-and-hold**  
+Описательный разбор экспозиции и простоя капитала reference-конфигурации #9 (development 2000-2017), декомпозиция reference -> relaxed-cash -> buy-and-hold U0 и 2 заранее зарегистрированные гипотезы по `risk_per_leg_pct` (H-G1: 0.5 % против 1 %, H-G2: 2 % против 1 %, значения из `pr-0.3` §3.8) с контролями buy-and-hold U0 и 100 random-subset draws на плечо; protocol `pr-0.6` (`docs/parameter-research/protocol-pr-0.6.md`) утверждён PO до запусков, результаты в `docs/parameter-research/results/a0.6g/` (issue #25).  
+*Acceptance:* результаты — evidence only (U0, survivorship-biased, «upper bound, not a rule» для relaxed-cash и изменённой экспозиции), с manifest и ссылкой на approval PO, hold-out 2018+ не открыт, бюджет запусков 209 не превышен; ни один threshold не принят, ни один M-xxx/D-xxx не изменён (D-010 / D-011 остаются OPEN), ни одно правило sizing/экспозиции/лимитов не принято.
+
 **A0.7 — Record D-017 research data source & environment**  
 Записать решение PO (G1 #5, Q1) как D-017 в `06-DECISIONS-TEMPLATE.md` и строку в `00` §17; D-015 остаётся OPEN (issue #11).  
 *Acceptance:* D-017 записан как ACCEPTED со всеми обязательными caveats согласно issue #11; статусы других D-xxx/M-xxx не изменены.

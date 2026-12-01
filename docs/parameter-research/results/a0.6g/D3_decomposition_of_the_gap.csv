@@ -1,0 +1,9 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents on the snapshot date); results likely too favourable (direction of bias only, no magnitude, no correction); relaxed-cash and exposure-changing results are UPPER BOUND, NOT A RULE; not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+step,net_cagr,max_drawdown,label
+0 reference (cash-limited),0.0199621689811329,-0.3613726032075305,reference
+"1 relaxed cash (#23 S5, reused by hash)",0.09023317814910015,-0.5564688512792175,"UPPER BOUND, NOT A RULE (cash constraint removed; share invested above 100 %; no leverage claim)"
+2 equal-weight buy-and-hold of U0,0.1809137549952773,-0.535573948999357,optimistic upper bound (U0 survivorship)
+context: S&P 500 TR buy-and-hold,0.05413636566349411,-0.5525024106969596,"context (benchmark of C1, pr-0.4 §3.1)"
+difference step 1 minus 0 (cash limits),0.07027100916796725,-0.19509624807168702,"descriptive, not an additive causal share"
+difference step 2 minus 1 (the strategy's own entries and exits plus universe composition),0.09068057684617714,0.020894902279860572,"descriptive, not an additive causal share"
+difference U0 buy-and-hold minus S&P 500 TR (how much of the buy-and-hold figure belongs to U0 itself),0.12677738933178317,0.016928461697602648,"descriptive, context"

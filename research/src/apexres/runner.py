@@ -198,6 +198,8 @@ class Engine:
         self.order_key_fn = None  # (ctx, candidates DataFrame) -> float key per candidate, ascending = accepted first
         self.no_cash = False  # S5 descriptive upper bound: cash constraint removed
         self.last_candidates: pd.DataFrame | None = None
+        # A0.6g hook (None = unchanged behaviour and hashes): (sorted candidate DataFrame) -> ascending row positions to replay
+        self.subset_fn = None
 
     @contextlib.contextmanager
     def stage(self, name):
@@ -402,6 +404,8 @@ class Engine:
         else:
             t["okey"] = np.asarray(self.order_key_fn(ctx, t), dtype=float)
             t = t.sort_values(["ep", "okey", "prio", "leg"], kind="stable").drop(columns=["prio", "okey"]).reset_index(drop=True)
+        if self.subset_fn is not None:
+            t = t.iloc[np.asarray(self.subset_fn(t), dtype=np.int64)].reset_index(drop=True)
         n_camp = ctx.p.n * sim.MAXE
         res = {}
         _tr = time.time()

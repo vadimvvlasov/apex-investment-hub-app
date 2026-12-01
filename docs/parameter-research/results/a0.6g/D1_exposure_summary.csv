@@ -1,0 +1,6 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents on the snapshot date); results likely too favourable (direction of bias only, no magnitude, no correction); relaxed-cash and exposure-changing results are UPPER BOUND, NOT A RULE; not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+run,month_end_mean_share_invested,month_end_mean_open_positions,time_weighted_mean_share_invested,time_weighted_idle_capital,share_of_months_over_75pct_invested,months,invested_exceeds_100pct
+reference,0.6069021686026949,5.824074074074074,0.6451463130056587,0.3548536869943413,0.47685185185185186,216,False
+H-G1 (leg 0.5 %),0.539514737105951,8.476851851851851,0.5743316297269903,0.42566837027300974,0.37962962962962965,216,False
+H-G2 (leg 2 %),0.667694573832661,4.027777777777778,0.7023518368105021,0.29764816318949794,0.5277777777777778,216,False
+relaxed cash (#23),2.1910849442657607,14.333333333333334,2.3564030265245437,-1.3564030265245437,0.6527777777777778,216,True

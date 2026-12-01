@@ -1,0 +1,667 @@
+{
+ "label": "RESEARCH \u2014 optimistic, survivorship-biased; not product data. U0 = current S&P 500 and S&P MidCap 400 constituents on the snapshot date; results likely too favourable (direction of the bias only, no magnitude, no correction).",
+ "protocol": "pr-0.6",
+ "n_runs": 209,
+ "cap": 209,
+ "n_hypotheses": 2,
+ "n_primary_tests": 4,
+ "random_subset_draws_per_arm": 100,
+ "n_trials_deflated_sharpe": 3,
+ "hash_checks": {
+  "R-ref_equals_reference": true,
+  "reused_equal_recorded": {
+   "R-ref": true,
+   "R-ref-2x": true,
+   "G-1x-H-G1": true,
+   "G-1x-H-G2": true,
+   "D-relaxed": true
+  },
+  "repeats_equal": {
+   "G-rep-H-G1": true,
+   "G-rep-H-G2": true
+  },
+  "hashes": {
+   "R-ref": "7e94ca28e474bb42458b3a07c37219914dafb49f9a038909caac66af73882e5c",
+   "R-ref-2x": "9e1e655fbd53c5a57214152aecced5862f28b4a3e6e2c24fea1bb20202771798",
+   "G-1x-H-G1": "06441a90aa97f5567e8d62150f6dd79628fead65b6e2ec8e7b9ef4d766f79f53",
+   "G-1x-H-G2": "b87e9471f1b6a3484140b16e629625b34851319ec9ab0d19e69fd72e250f6d74",
+   "D-relaxed": "5413e8f34b25104cc53a27dcb9f055a932f0e6c78fa46b356f706a1c75677265",
+   "G-2x-H-G1": "0c0d03efd880b542e25168d0829c72f65a57ac48881fc04162127ec3d59f7a73",
+   "G-2x-H-G2": "8a60b37605e8c44adcfe88d53acf77019d9086710ba32c157012efb8dedba1e6",
+   "G-rep-H-G1": "0c0d03efd880b542e25168d0829c72f65a57ac48881fc04162127ec3d59f7a73",
+   "G-rep-H-G2": "8a60b37605e8c44adcfe88d53acf77019d9086710ba32c157012efb8dedba1e6"
+  }
+ },
+ "candidate_pool_check": {
+  "count": 1528,
+  "identical": {
+   "R-ref": true,
+   "G-1x-H-G1": true,
+   "G-1x-H-G2": true
+  }
+ },
+ "buy_and_hold_u0": {
+  "cagr": 0.1809137549952773,
+  "max_drawdown": -0.535573948999357,
+  "o1": 0.33779416518164984
+ },
+ "sp500_tr": {
+  "cagr": 0.05413636566349411,
+  "max_drawdown": -0.5525024106969596,
+  "o1": 0.09798394471293485
+ },
+ "tie_out": [
+  {
+   "item": "filled trades",
+   "#23 / #9 figure": 586,
+   "this analysis": 586,
+   "match": true
+  },
+  {
+   "item": "entry candidates",
+   "#23 / #9 figure": 1528,
+   "this analysis": 1528,
+   "match": true
+  },
+  {
+   "item": "skipped for cash",
+   "#23 / #9 figure": 939,
+   "this analysis": 939,
+   "match": true
+  },
+  {
+   "item": "skipped for cash at 75-100 % invested",
+   "#23 / #9 figure": 933,
+   "this analysis": 933,
+   "match": true
+  },
+  {
+   "item": "skipped by risk caps",
+   "#23 / #9 figure": 3,
+   "this analysis": 3,
+   "match": true
+  },
+  {
+   "item": "relaxed-cash net CAGR %",
+   "#23 / #9 figure": 9.02,
+   "this analysis": 9.02,
+   "match": true
+  },
+  {
+   "item": "relaxed-cash max drawdown %",
+   "#23 / #9 figure": -55.6,
+   "this analysis": -55.6,
+   "match": true
+  },
+  {
+   "item": "relaxed-cash hash prefix (5413e8f3...77265)",
+   "#23 / #9 figure": "5413e8f3...77265",
+   "this analysis": "5413e8f3...77265",
+   "match": true
+  },
+  {
+   "item": "reference net CAGR %",
+   "#23 / #9 figure": 2.0,
+   "this analysis": 2.0,
+   "match": true
+  },
+  {
+   "item": "reference max drawdown %",
+   "#23 / #9 figure": -36.14,
+   "this analysis": -36.14,
+   "match": true
+  },
+  {
+   "item": "top-5 instruments share of net P&L %",
+   "#23 / #9 figure": 84.5,
+   "this analysis": 84.5,
+   "match": true
+  },
+  {
+   "item": "buy-and-hold of U0 CAGR %",
+   "#23 / #9 figure": 18.09,
+   "this analysis": 18.09,
+   "match": true
+  },
+  {
+   "item": "buy-and-hold of U0 max drawdown %",
+   "#23 / #9 figure": -53.56,
+   "this analysis": -53.56,
+   "match": true
+  }
+ ],
+ "draws_below_n_arm_fills": {
+  "H-G1": 100,
+  "H-G2": 100
+ },
+ "rebuild_sanity_reference_max_abs_error": 4.656612873077393e-10,
+ "adjusted": {
+  "keys": [
+   "H-G1-O1",
+   "H-G1-O2",
+   "H-G2-O1",
+   "H-G2-O2"
+  ],
+  "raw": [
+   0.9405940594059405,
+   0.7128712871287128,
+   0.6831683168316832,
+   0.5247524752475248
+  ],
+  "BH": [
+   0.9405940594059405,
+   0.9405940594059405,
+   0.9405940594059405,
+   0.9405940594059405
+  ],
+  "BY": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Bonferroni": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "excluded": 0
+ },
+ "hypotheses": {
+  "H-G1": {
+   "risk_per_leg_pct": 0.5,
+   "trades_arm": 841,
+   "trades_ref": 586,
+   "O1_arm": 0.08097230044175181,
+   "O1_ref": 0.055239851621150554,
+   "O2_arm": 0.019737123337189466,
+   "O2_ref": 0.0199621689811329,
+   "max_dd_arm": -0.24375154502850704,
+   "max_dd_ref": -0.3613726032075305,
+   "top5_share_arm": 0.5965376687995464,
+   "top5_share_ref": 0.8448532394393156,
+   "below_buy_and_hold_of_u0": true,
+   "buy_and_hold_u0_cagr": 0.1809137549952773,
+   "buy_and_hold_u0_max_dd": -0.535573948999357,
+   "concentrated_arm": true,
+   "concentrated_ref": true,
+   "insufficient_sample": false,
+   "O1_p": 0.9405940594059405,
+   "O2_p": 0.7128712871287128,
+   "control_O1_p95": 0.21126517912861523,
+   "control_O1_mean": 0.13841138292934846,
+   "control_e": false,
+   "O1_diff": 0.02573244882060126,
+   "O2_diff": -0.0002250456439434334,
+   "windows": {
+    "windows": [
+     {
+      "window": "2008-2009",
+      "trades_arm": 42,
+      "trades_ref": 37,
+      "insufficient_sample": false,
+      "O1_arm": -0.31720680661421724,
+      "O1_ref": -0.374262451765262,
+      "O1_diff": 0.057055645151044776,
+      "same_sign": true
+     },
+     {
+      "window": "2010-2011",
+      "trades_arm": 108,
+      "trades_ref": 76,
+      "insufficient_sample": false,
+      "O1_arm": 0.1289502206097346,
+      "O1_ref": 0.14717173278102685,
+      "O1_diff": -0.018221512171292253,
+      "same_sign": false
+     },
+     {
+      "window": "2012-2013",
+      "trades_arm": 137,
+      "trades_ref": 77,
+      "insufficient_sample": false,
+      "O1_arm": 1.8958158401771819,
+      "O1_ref": 2.3170960827679226,
+      "O1_diff": -0.4212802425907407,
+      "same_sign": false
+     },
+     {
+      "window": "2014-2015",
+      "trades_arm": 123,
+      "trades_ref": 89,
+      "insufficient_sample": false,
+      "O1_arm": -0.10210193917177146,
+      "O1_ref": 0.009243022693532513,
+      "O1_diff": -0.11134496186530397,
+      "same_sign": false
+     },
+     {
+      "window": "2016-2017",
+      "trades_arm": 137,
+      "trades_ref": 91,
+      "insufficient_sample": false,
+      "O1_arm": 0.6055291399700389,
+      "O1_ref": 0.9964452196986706,
+      "O1_diff": -0.39091607972863174,
+      "same_sign": false
+     }
+    ],
+    "evaluable": 5,
+    "same_sign": 1,
+    "pass": false
+   },
+   "cost_2x": {
+    "insufficient_sample": false,
+    "O1_arm": 0.02916443564791603,
+    "O1_ref": 0.01556737090812718,
+    "O1_diff": 0.013597064739788849,
+    "same_sign": true,
+    "trades_arm": 867,
+    "trades_ref": 596,
+    "net_cagr_arm_2x": 0.007423561022978031,
+    "net_cagr_ref_2x": 0.006443825115241886
+   },
+   "sign_checks": {
+    "eod_excluded": {
+     "insufficient_sample": false,
+     "O1_arm": 0.048567320684465905,
+     "O1_ref": 0.023235151963077412,
+     "O1_diff": 0.025332168721388493,
+     "same_sign": true,
+     "trades_arm": 825,
+     "trades_ref": 576
+    },
+    "without_top1": {
+     "insufficient_sample": false,
+     "O1_arm": 0.06931502431797855,
+     "O1_ref": 0.04305154286622048,
+     "O1_diff": 0.026263481451758067,
+     "same_sign": true,
+     "trades_arm": 839,
+     "trades_ref": 585
+    },
+    "without_top5": {
+     "insufficient_sample": false,
+     "O1_arm": 0.04203443542506182,
+     "O1_ref": 0.009091315813578837,
+     "O1_diff": 0.03294311961148298,
+     "same_sign": true,
+     "trades_arm": 822,
+     "trades_ref": 570
+    }
+   },
+   "rebuild_all_trades": {
+    "O1_arm_rebuilt": 0.08097230044175079,
+    "O1_ref_rebuilt": 0.05523985162115053
+   },
+   "verdict": {
+    "label": "no evidence beyond the universe's own bias",
+    "a_O1_higher": true,
+    "a_BH": false,
+    "a_BH_BY_Bonferroni": false,
+    "b_O2_higher": false,
+    "c_windows": false,
+    "d_2x_costs_same_sign": true,
+    "e_control": false,
+    "f_eod_excluded": true,
+    "g_without_top1_top5": true,
+    "O1_BH": 0.9405940594059405,
+    "O1_BY": 1.0,
+    "O1_Bonferroni": 1.0,
+    "O2_adjusted": {
+     "BH": 0.9405940594059405,
+     "BY": 1.0,
+     "Bonferroni": 1.0
+    },
+    "cost_sensitive": false,
+    "opposite_direction": false
+   }
+  },
+  "H-G2": {
+   "risk_per_leg_pct": 2.0,
+   "trades_arm": 403,
+   "trades_ref": 586,
+   "O1_arm": 0.03445088787725663,
+   "O1_ref": 0.055239851621150554,
+   "O2_arm": 0.016660077565575193,
+   "O2_ref": 0.0199621689811329,
+   "max_dd_arm": -0.4835892074808801,
+   "max_dd_ref": -0.3613726032075305,
+   "top5_share_arm": 1.3614825599988933,
+   "top5_share_ref": 0.8448532394393156,
+   "below_buy_and_hold_of_u0": true,
+   "buy_and_hold_u0_cagr": 0.1809137549952773,
+   "buy_and_hold_u0_max_dd": -0.535573948999357,
+   "concentrated_arm": true,
+   "concentrated_ref": true,
+   "insufficient_sample": false,
+   "O1_p": 0.6831683168316832,
+   "O2_p": 0.5247524752475248,
+   "control_O1_p95": 0.16534100994699996,
+   "control_O1_mean": 0.06691368701065009,
+   "control_e": false,
+   "O1_diff": -0.020788963743893926,
+   "O2_diff": -0.0033020914155577064,
+   "windows": {
+    "windows": [
+     {
+      "window": "2008-2009",
+      "trades_arm": 27,
+      "trades_ref": 37,
+      "insufficient_sample": true
+     },
+     {
+      "window": "2010-2011",
+      "trades_arm": 47,
+      "trades_ref": 76,
+      "insufficient_sample": false,
+      "O1_arm": 0.17101379762470578,
+      "O1_ref": 0.14717173278102685,
+      "O1_diff": 0.02384206484367893,
+      "same_sign": false
+     },
+     {
+      "window": "2012-2013",
+      "trades_arm": 47,
+      "trades_ref": 77,
+      "insufficient_sample": false,
+      "O1_arm": 2.551843362622294,
+      "O1_ref": 2.3170960827679226,
+      "O1_diff": 0.23474727985437127,
+      "same_sign": false
+     },
+     {
+      "window": "2014-2015",
+      "trades_arm": 64,
+      "trades_ref": 89,
+      "insufficient_sample": false,
+      "O1_arm": 0.20776597454522822,
+      "O1_ref": 0.009243022693532513,
+      "O1_diff": 0.19852295185169572,
+      "same_sign": false
+     },
+     {
+      "window": "2016-2017",
+      "trades_arm": 73,
+      "trades_ref": 91,
+      "insufficient_sample": false,
+      "O1_arm": 0.6032429244992938,
+      "O1_ref": 0.9964452196986706,
+      "O1_diff": -0.3932022951993768,
+      "same_sign": true
+     }
+    ],
+    "evaluable": 4,
+    "same_sign": 1,
+    "pass": false
+   },
+   "cost_2x": {
+    "insufficient_sample": false,
+    "O1_arm": 0.004147667166852515,
+    "O1_ref": 0.01556737090812718,
+    "O1_diff": -0.011419703741274665,
+    "same_sign": true,
+    "trades_arm": 408,
+    "trades_ref": 596,
+    "net_cagr_arm_2x": 0.0022769588597271184,
+    "net_cagr_ref_2x": 0.006443825115241886
+   },
+   "sign_checks": {
+    "eod_excluded": {
+     "insufficient_sample": false,
+     "O1_arm": 0.01904798333245779,
+     "O1_ref": 0.023235151963077412,
+     "O1_diff": -0.0041871686306196206,
+     "same_sign": true,
+     "trades_arm": 394,
+     "trades_ref": 576
+    },
+    "without_top1": {
+     "insufficient_sample": false,
+     "O1_arm": 0.03445088787725664,
+     "O1_ref": 0.04305154286622048,
+     "O1_diff": -0.00860065498896384,
+     "same_sign": true,
+     "trades_arm": 403,
+     "trades_ref": 585
+    },
+    "without_top5": {
+     "insufficient_sample": false,
+     "O1_arm": 0.006384156461816747,
+     "O1_ref": 0.009091315813578837,
+     "O1_diff": -0.0027071593517620897,
+     "same_sign": true,
+     "trades_arm": 392,
+     "trades_ref": 570
+    }
+   },
+   "rebuild_all_trades": {
+    "O1_arm_rebuilt": 0.03445088787725664,
+    "O1_ref_rebuilt": 0.05523985162115053
+   },
+   "verdict": {
+    "label": "not supported (opposite direction); no evidence beyond the universe's own bias",
+    "a_O1_higher": false,
+    "a_BH": false,
+    "a_BH_BY_Bonferroni": false,
+    "b_O2_higher": false,
+    "c_windows": false,
+    "d_2x_costs_same_sign": true,
+    "e_control": false,
+    "f_eod_excluded": true,
+    "g_without_top1_top5": true,
+    "O1_BH": 0.9405940594059405,
+    "O1_BY": 1.0,
+    "O1_Bonferroni": 1.0,
+    "O2_adjusted": {
+     "BH": 0.9405940594059405,
+     "BY": 1.0,
+     "Bonferroni": 1.0
+    },
+    "cost_sensitive": false,
+    "opposite_direction": true
+   }
+  }
+ },
+ "strategies": {
+  "reference": {
+   "trades": 586,
+   "net_cagr": 0.0199621689811329,
+   "gross_cagr": 0.03408587746310321,
+   "max_dd": -0.3613726032075305,
+   "sharpe": 0.25826582238679097,
+   "sortino": 0.3532483977915751,
+   "expectancy_r": 0.09768816600610468,
+   "profit_factor": 1.242357513184078,
+   "cagr_over_maxdd": 0.055239851621150554,
+   "exposure_time": 0.9043727915194346,
+   "top5_share": 0.8448532394393156,
+   "concentrated": true,
+   "vs_sp500_tr_excess_cagr": -0.03417419668236121,
+   "vs_ew_u0_excess_cagr": -0.1609515860141444,
+   "insufficient_trade_sample": false,
+   "output_hash": "7e94ca28e474bb42458b3a07c37219914dafb49f9a038909caac66af73882e5c",
+   "key": "R-ref",
+   "share_invested_mean": 0.6451463130056587,
+   "max_open_risk_share": 0.06139996090751026
+  },
+  "H-G1": {
+   "trades": 841,
+   "net_cagr": 0.019737123337189466,
+   "gross_cagr": 0.031856428592718755,
+   "max_dd": -0.24375154502850704,
+   "sharpe": 0.2877658892788897,
+   "sortino": 0.3905724485264816,
+   "expectancy_r": 0.1158965021302721,
+   "profit_factor": 1.2560957754671935,
+   "cagr_over_maxdd": 0.08097230044175181,
+   "exposure_time": 0.9012809187279152,
+   "top5_share": 0.5965376687995464,
+   "concentrated": true,
+   "vs_sp500_tr_excess_cagr": -0.034399242326304647,
+   "vs_ew_u0_excess_cagr": -0.16117663165808782,
+   "insufficient_trade_sample": false,
+   "output_hash": "06441a90aa97f5567e8d62150f6dd79628fead65b6e2ec8e7b9ef4d766f79f53",
+   "key": "G-1x-H-G1",
+   "share_invested_mean": 0.5743316297269903,
+   "max_open_risk_share": 0.054707327709984675
+  },
+  "H-G2": {
+   "trades": 403,
+   "net_cagr": 0.016660077565575193,
+   "gross_cagr": 0.031221244124818748,
+   "max_dd": -0.4835892074808801,
+   "sharpe": 0.20123150782723984,
+   "sortino": 0.2709014283382007,
+   "expectancy_r": 0.0920361140611657,
+   "profit_factor": 1.182843221972667,
+   "cagr_over_maxdd": 0.03445088787725663,
+   "exposure_time": 0.8897968197879859,
+   "top5_share": 1.3614825599988933,
+   "concentrated": true,
+   "vs_sp500_tr_excess_cagr": -0.03747628809791892,
+   "vs_ew_u0_excess_cagr": -0.1642536774297021,
+   "insufficient_trade_sample": false,
+   "output_hash": "b87e9471f1b6a3484140b16e629625b34851319ec9ab0d19e69fd72e250f6d74",
+   "key": "G-1x-H-G2",
+   "share_invested_mean": 0.7023518368105021,
+   "max_open_risk_share": 0.08057503382973631
+  },
+  "reference_2x": {
+   "trades": 596,
+   "net_cagr": 0.006443825115241886,
+   "gross_cagr": 0.03408587746310321,
+   "max_dd": -0.41393149512984173,
+   "sharpe": 0.11564580081331641,
+   "sortino": 0.1570486208683497,
+   "expectancy_r": 0.05150603985560754,
+   "profit_factor": 1.072384446234228,
+   "cagr_over_maxdd": 0.01556737090812718,
+   "exposure_time": 0.900839222614841,
+   "top5_share": 2.3842861911847226,
+   "concentrated": true,
+   "vs_sp500_tr_excess_cagr": -0.04769254054825223,
+   "vs_ew_u0_excess_cagr": -0.1744699298800354,
+   "insufficient_trade_sample": false,
+   "output_hash": "9e1e655fbd53c5a57214152aecced5862f28b4a3e6e2c24fea1bb20202771798",
+   "key": "R-ref-2x",
+   "share_invested_mean": 0.6435194999769037,
+   "max_open_risk_share": 0.06189793538049834
+  },
+  "H-G1_2x": {
+   "trades": 867,
+   "net_cagr": 0.007423561022978031,
+   "gross_cagr": 0.031856428592718755,
+   "max_dd": -0.25454156262778527,
+   "sharpe": 0.13373721170886235,
+   "sortino": 0.17998142758829266,
+   "expectancy_r": 0.06181365991333861,
+   "profit_factor": 1.0893684388412015,
+   "cagr_over_maxdd": 0.02916443564791603,
+   "exposure_time": 0.9012809187279152,
+   "top5_share": 1.4455598763822564,
+   "concentrated": true,
+   "vs_sp500_tr_excess_cagr": -0.04671280464051608,
+   "vs_ew_u0_excess_cagr": -0.17349019397229926,
+   "insufficient_trade_sample": false,
+   "output_hash": "0c0d03efd880b542e25168d0829c72f65a57ac48881fc04162127ec3d59f7a73",
+   "key": "G-2x-H-G1",
+   "share_invested_mean": 0.5713210118918118,
+   "max_open_risk_share": 0.0558779851808445
+  },
+  "H-G2_2x": {
+   "trades": 408,
+   "net_cagr": 0.0022769588597271184,
+   "gross_cagr": 0.031221244124818748,
+   "max_dd": -0.5489733790416467,
+   "sharpe": 0.07777130065069852,
+   "sortino": 0.10388948145312328,
+   "expectancy_r": 0.041397133250441996,
+   "profit_factor": 1.0230605173344642,
+   "cagr_over_maxdd": 0.004147667166852515,
+   "exposure_time": 0.8895759717314488,
+   "top5_share": 9.046999666852557,
+   "concentrated": true,
+   "vs_sp500_tr_excess_cagr": -0.051859406803766994,
+   "vs_ew_u0_excess_cagr": -0.17863679613555017,
+   "insufficient_trade_sample": false,
+   "output_hash": "8a60b37605e8c44adcfe88d53acf77019d9086710ba32c157012efb8dedba1e6",
+   "key": "G-2x-H-G2",
+   "share_invested_mean": 0.7008234070557471,
+   "max_open_risk_share": 0.08093643251912977
+  },
+  "relaxed_cash_upper_bound": {
+   "trades": 1423,
+   "net_cagr": 0.09023317814910015,
+   "gross_cagr": 0.14649759300806697,
+   "max_dd": -0.5564688512792175,
+   "sharpe": 0.4256162130344949,
+   "sortino": 0.5844222124552547,
+   "expectancy_r": 0.171755676363149,
+   "profit_factor": 1.386186310603216,
+   "cagr_over_maxdd": 0.1621531518640639,
+   "exposure_time": 0.9048144876325088,
+   "top5_share": 0.3432133736547771,
+   "concentrated": false,
+   "vs_sp500_tr_excess_cagr": 0.036096812485606034,
+   "vs_ew_u0_excess_cagr": -0.09068057684617714,
+   "insufficient_trade_sample": false,
+   "output_hash": "5413e8f34b25104cc53a27dcb9f055a932f0e6c78fa46b356f706a1c75677265",
+   "key": "D-relaxed",
+   "share_invested_mean": 2.3564030265245437,
+   "max_open_risk_share": 0.21407157417880546
+  },
+  "zero_cost_9_ref_cost0.0x": {
+   "trades": 587,
+   "net_cagr": 0.03408587746310321,
+   "max_dd": -0.3346126552607156,
+   "output_hash": "656a56b97630560d632332d4393a9b41d15b7271136f9c64c1c178fbce6dfb3e",
+   "note": "#9 run, stored output, not re-executed; zero-cost portfolio figure"
+  }
+ },
+ "equal_weight_u0": {
+  "cagr": 0.1809137549952773,
+  "max_drawdown": -0.535573948999357,
+  "o1": 0.33779416518164984
+ },
+ "deflated_sharpe": {
+  "reference": {
+   "sr_per_period": 0.016269217575786355,
+   "sr_annualised": 0.25826582238679097,
+   "sr0_per_period": 0.002363280361321809,
+   "sr0_annualised": 0.03751591268628225,
+   "dsr": 0.8240103638315508,
+   "n_obs": 4528,
+   "skew": -0.6160852154041307,
+   "kurtosis": 8.278031723209427,
+   "n_trials": 3,
+   "trial_sharpe_sd_per_period": 0.0027711865638478128
+  },
+  "H-G1": {
+   "sr_per_period": 0.018127547115221198,
+   "sr_annualised": 0.28776588927888974,
+   "sr0_per_period": 0.002363280361321809,
+   "sr0_annualised": 0.03751591268628225,
+   "dsr": 0.8540822980707233,
+   "n_obs": 4528,
+   "skew": -0.6603891878038594,
+   "kurtosis": 7.330502502522779,
+   "n_trials": 3,
+   "trial_sharpe_sd_per_period": 0.0027711865638478128
+  },
+  "H-G2": {
+   "sr_per_period": 0.012676393468129148,
+   "sr_annualised": 0.20123150782723984,
+   "sr0_per_period": 0.002363280361321809,
+   "sr0_annualised": 0.03751591268628225,
+   "dsr": 0.7544906429271161,
+   "n_obs": 4528,
+   "skew": -1.1473829216974802,
+   "kurtosis": 16.822781362563,
+   "n_trials": 3,
+   "trial_sharpe_sd_per_period": 0.0027711865638478128
+  }
+ },
+ "deflated_sharpe_note": "N_trials = 3 (reference + two arms); the 200 subset draws are controls, not trials; dispersion from these 3 runs only; #9 evaluated 755 configurations before."
+}

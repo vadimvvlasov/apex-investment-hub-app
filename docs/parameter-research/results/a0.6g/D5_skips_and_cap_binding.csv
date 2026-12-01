@@ -1,0 +1,6 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents on the snapshot date); results likely too favourable (direction of bias only, no magnitude, no correction); relaxed-cash and exposure-changing results are UPPER BOUND, NOT A RULE; not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+run,candidates,fills,skipped_cash,skipped_cash_at_0-25%_invested,skipped_cash_at_25-50%_invested,skipped_cash_at_50-75%_invested,skipped_cash_at_75-100%_invested,skipped_portfolio_risk_cap,skipped_daily_risk_cap,skipped_other_not_sizable,days_with_a_cap_binding,max_open_risk_share_of_equity
+reference,1528,586,939,0,0,6,933,0,3,0,2,0.06139996090751026
+H-G1 (leg 0.5 %),1528,841,687,0,1,7,679,0,0,0,0,0.054707327709984675
+H-G2 (leg 2 %),1528,403,1113,0,0,8,1105,0,12,0,6,0.08057503382973631
+relaxed cash (#23),1528,1423,0,0,0,0,0,14,91,0,40,0.21407157417880546

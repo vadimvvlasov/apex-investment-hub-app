@@ -37,7 +37,7 @@ def replay(tk, leg, ep, fill, st0, xp, xpx, rsn, camp, paths, C, t0, leg_risk, c
     rsk = np.zeros(M)
     skip_caps = 0
     skip_cash = 0
-    status = np.zeros(M, dtype=np.int8)  # A0.6f diagnostics: 1 accepted, 2 skipped cash, 3 skipped caps, 4 other
+    status = np.zeros(M, dtype=np.int8)  # diagnostics: 1 accepted, 2 skipped cash, 3 skipped caps (campaign / portfolio), 4 other, 5 skipped daily cap (A0.6g)
     camp_alloc = np.zeros(n_camp)
     camp_open = np.zeros(n_camp, dtype=np.bool_)
     openl = np.empty(M, dtype=np.int64)
@@ -82,9 +82,13 @@ def replay(tk, leg, ep, fill, st0, xp, xpx, rsn, camp, paths, C, t0, leg_risk, c
                 status[j] = 4
                 continue
             risk = n * dist
-            if orisk + newrisk + risk > port_cap * eq_prev or newrisk + risk > daily_cap * eq_prev:
+            if orisk + newrisk + risk > port_cap * eq_prev:
                 skip_caps += 1
                 status[j] = 3
+                continue
+            if newrisk + risk > daily_cap * eq_prev:
+                skip_caps += 1
+                status[j] = 5  # A0.6g: daily new-risk cap (portfolio cap is checked first); same skip count as before
                 continue
             cost = n * epc * (1.0 + cm * COMMISSION)
             if cost > cash and not nocash:
