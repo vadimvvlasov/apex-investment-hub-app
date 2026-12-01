@@ -6,10 +6,10 @@
 
 - Protocol `pr-0.3`, approved by the PO at G1 of issue #9; batch authorised by the PO comment "go" (issue #9).
 - Data snapshot `snap-20261201-aaa4b532`, sha256 `aaa4b5325aca94cd29095c6f344400b1575ac9e85eeb6a824b2aa04efa4fafa7`, provider yfinance (Yahoo Finance, unofficial; personal research only, D-017) (yfinance 1.8.0), fetched 2026-12-01T04:14:37+00:00, universe U0, 903 tickers (current S&P 500 + S&P 400 constituents, Wikipedia lists; see snapshot manifest).
-- Code: sandbox commit `12000966cc01836854a4217c79f5b28cee6cb4fb` (manifests of later runs carry `dirty=True`: `cli.py` was edited and `report.py` added in `research/` while the batch ran; the run engine modules were unchanged, so no output hash is affected).
+- Code: sandbox commit `6009a0c02f421bc701933b45be5dd2004423bb96`; `dirty` flag in all manifests: False. The batch was re-run in full from a clean committed tree after removing the per-process `configs_evaluated_in_block` counter from `output_hash` (QA note 1): the hash of an event-block run (P, B, F) no longer depends on run order; the counter is kept in the manifest as `configs_evaluated_in_block_so_far` (disclosure only, not hashed). Metrics and portfolio-block hashes are unchanged by that fix.
 - **755 runs executed** (budget cap 800; planned pre-shortlist batch 755): B=126, C=108, D=1, F=243, G=14, H=1, K=2, P=90, R=90, S=45, X=35.
 - **Not executed (by design):** the shortlist re-runs of blocks D and K (up to 10 + 10 + 20 = 30 runs) and the single hold-out opening need a PO-frozen shortlist of at most 10 configurations (protocol §4.2, §3.11). No shortlist exists yet. Executed plus reserved runs stay within the 800 budget.
-- Timing: sum of per-run seconds 233.6 s (one process, one machine; panel loaded once per adjustment mode and reused, derived signal arrays cached across runs). Integrity checks 45.3 s. The cold single-run benchmark was 11.7 s (issue #9 comment), projection was ~36 min.
+- Timing: sum of per-run seconds 230.0 s (one process, one machine; panel loaded once per adjustment mode and reused, derived signal arrays cached across runs). Integrity checks 39.9 s. The cold single-run benchmark was 11.7 s (issue #9 comment), projection was ~36 min.
 - Panel end: 2017-12-29. Manifest `periods.holdout` in every run: "NOT OPENED (2018-01..; not loaded)".
 
 ## 2. Multiple-testing disclosure (§3.11, §5.4)
@@ -87,7 +87,7 @@ Per-configuration tables, folds, plateau flags, heat maps and the walk-forward t
 | No same-close fill (every entry bar after the decision bar, fill inside the entry bar's range, never the prior close; 586 reference trades) | PASS |
 | SMA(20/50/200) is NaN before N valid bars and whenever its window holds an unknown bar (real snapshot) | PASS |
 | Reproducibility: reference run twice in a fresh process, output hashes `7e94ca28...82e5c` and `7e94ca28...82e5c` | PASS; also equals the cold benchmark hash and run #755 |
-| One adjustment mode per run, mixed inputs refuse to run (unit test) | PASS (67 tests) |
+| One adjustment mode per run, mixed inputs refuse to run (unit test) | PASS (68 tests) |
 | Hold-out not opened: panel end 2017-12-29; loading past 2017-12-31 raises `PermissionError` | PASS |
 | Hash of the frozen snapshot verified at every engine start | PASS |
 

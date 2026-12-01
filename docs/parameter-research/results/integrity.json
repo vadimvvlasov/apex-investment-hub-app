@@ -27,18 +27,6 @@
     "breakout_events": true,
     "entries": true
    },
-   "2012-06-28": {
-    "elig": true,
-    "chk": true,
-    "sig": true,
-    "flagbrk": true,
-    "atr": true,
-    "sma50": true,
-    "dlow": true,
-    "gate": true,
-    "breakout_events": true,
-    "entries": true
-   },
    "2012-06-29": {
     "elig": true,
     "chk": true,
@@ -101,6 +89,6 @@
  "panel_end": "2017-12-29",
  "holdout_not_loaded": true,
  "holdout_guard": "ok: loading past 2017-12-31 raises PermissionError",
- "seconds": 45.3,
+ "seconds": 39.9,
  "ok": true
 }

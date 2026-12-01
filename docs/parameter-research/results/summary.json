@@ -7893,7 +7893,7 @@
   "expectancy_r": true,
   "cagr_over_maxdd": true
  },
- "run_seconds_sum": 233.6,
+ "run_seconds_sum": 230.0,
  "panel_ends": [
   "2017-12-29"
  ],
@@ -7901,11 +7901,10 @@
   "NOT OPENED (2018-01..; not loaded)"
  ],
  "dirty_flags": [
-  "False",
-  "True"
+  "False"
  ],
  "commits": [
-  "12000966cc01836854a4217c79f5b28cee6cb4fb"
+  "6009a0c02f421bc701933b45be5dd2004423bb96"
  ],
  "evaluated_per_block": {
   "B": 126,
