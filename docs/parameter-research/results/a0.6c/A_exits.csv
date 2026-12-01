@@ -1,0 +1,7 @@
+exit_type,trades,net_pnl,expectancy_r,win_rate,median_hold_days
+stop (intraday),0,0.0,insufficient sample,insufficient sample,insufficient sample
+close below stop (next open),576,162114.76622384886,0.05473634960446088,0.3802083333333333,36.0
+SMA50 breach,0,0.0,insufficient sample,insufficient sample,insufficient sample
+Donchian,0,0.0,insufficient sample,insufficient sample,insufficient sample
+end of data,10,264282.96265157254,insufficient sample,insufficient sample,insufficient sample
+all,586,426397.7288754214,0.09768816600610468,0.3873720136518771,36.0

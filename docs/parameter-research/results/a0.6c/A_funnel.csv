@@ -1,0 +1,10 @@
+stage,count
+instrument-months in development period (U0 with a month-end bar),146115
+"... eligible point-in-time (history, ADV, close > SMA200)",44517
+... and Phase 1 proxy passed,24185
+... and Phase 2 base proxy passed,15714
+"Phase 3 breakout events (Monthly, all stages 1-3 passed)",2249
+events with an entry candidate (daily checklist M-007/M-008 + 20-day breakout + stop-order fill within expiry),1528
+accepted by portfolio risk/cash rules (filled legs),586
+skipped by risk caps,3
+skipped by cash,939
