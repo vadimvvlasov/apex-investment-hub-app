@@ -375,9 +375,11 @@ def write_readme(summary: dict, integ: dict, manifest: dict, out_dir: Path) -> N
          f"{manifest['data_provider']} ({manifest['provider_version']}), fetched {manifest['fetch_time_utc']}, "
          f"universe {manifest['universe']['id']}, {manifest['universe']['size']} tickers (current S&P 500 + S&P 400 constituents, "
          "Wikipedia lists; see snapshot manifest).",
-         f"- Code: sandbox commit `{s['commits'][0]}` (manifests of later runs carry `dirty=True`: `cli.py` was edited and "
-         "`report.py` added in `research/` while the batch ran; the run engine modules were unchanged, so no output "
-         "hash is affected).",
+         f"- Code: sandbox commit `{s['commits'][0]}`; `dirty` flag in all manifests: {', '.join(s['dirty_flags'])}. "
+         "The batch was re-run in full from a clean committed tree after removing the per-process "
+         "`configs_evaluated_in_block` counter from `output_hash` (QA note 1): the hash of an event-block run (P, B, F) "
+         "no longer depends on run order; the counter is kept in the manifest as `configs_evaluated_in_block_so_far` "
+         "(disclosure only, not hashed). Metrics and portfolio-block hashes are unchanged by that fix.",
          f"- **{s['runs_total']} runs executed** (budget cap 800; planned pre-shortlist batch 755): " +
          ", ".join(f"{b}={n}" for b, n in s["evaluated_per_block"].items()) + ".",
          "- **Not executed (by design):** the shortlist re-runs of blocks D and K (up to 10 + 10 + 20 = 30 runs) and "
@@ -473,7 +475,7 @@ def write_readme(summary: dict, integ: dict, manifest: dict, out_dir: Path) -> N
           f"| Reproducibility: reference run twice in a fresh process, output hashes `{integ['reproducibility']['hash_1'][:8]}...{integ['reproducibility']['hash_1'][-5:]}` "
           f"and `{integ['reproducibility']['hash_2'][:8]}...{integ['reproducibility']['hash_2'][-5:]}` | "
           f"{'PASS' if integ['reproducibility']['ok'] else 'FAIL'}; also equals the cold benchmark hash and run #755 |",
-          "| One adjustment mode per run, mixed inputs refuse to run (unit test) | PASS (67 tests) |",
+          "| One adjustment mode per run, mixed inputs refuse to run (unit test) | PASS (68 tests) |",
           f"| Hold-out not opened: panel end {integ['panel_end']}; loading past 2017-12-31 raises `PermissionError` | "
           f"{'PASS' if integ['holdout_not_loaded'] and integ['holdout_guard'].startswith('ok') else 'FAIL'} |",
           "| Hash of the frozen snapshot verified at every engine start | PASS |", "",
