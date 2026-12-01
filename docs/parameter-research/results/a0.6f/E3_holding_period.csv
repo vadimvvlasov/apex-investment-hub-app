@@ -1,0 +1,8 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+holding_days,trades,net_pnl,expectancy_r,note
+<= 10,45,-340052.4455671376,-1.0895941949201067,
+11-20,100,-541442.622028058,-0.861918344037068,
+21-40,175,-621618.2202981337,-0.4542834722486644,
+41-80,177,392595.73510119104,0.36216120770711513,
+81-160,77,1076670.3184507606,1.9057350692022426,
+> 160,12,460244.9632167992,,insufficient sample

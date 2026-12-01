@@ -1,0 +1,6 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+,fills,net_cagr,max_drawdown,expectancy_r,cagr_over_maxdd,hash,skipped_cash,label
+relaxed,1423,0.09023317814910015,-0.5564688512792175,0.171755676363149,0.1621531518640639,5413e8f34b25104cc53a27dcb9f055a932f0e6c78fa46b356f706a1c75677265,0,"RELAXED-CASH UPPER BOUND (descriptive; not a rule, not a hypothesis; cash constraint removed, no leverage claim)"
+oracle-best,569,0.037229205031338974,-0.35638396264951644,0.23421662667994478,0.10446374958783373,ef95c0cbfdec4e8bc84df17b6436a9325fad1bbdaef5dba77e055bbbcb271291,957,ORACLE-NOT-A-RULE (uses realised outcomes; bracket only; not achievable)
+oracle-worst,595,0.0010840374522689267,-0.412770985281686,0.06278272214008188,0.0026262443120345547,6d7c8379f2adaa9daee99e78be4bfea9c438a694b22c7893f78b715e40f45586,932,ORACLE-NOT-A-RULE (uses realised outcomes; bracket only; not achievable)
+reference,586,0.0199621689811329,-0.3613726032075305,0.09768816600610468,0.055239851621150554,7e94ca28e474bb42458b3a07c37219914dafb49f9a038909caac66af73882e5c,939,reference

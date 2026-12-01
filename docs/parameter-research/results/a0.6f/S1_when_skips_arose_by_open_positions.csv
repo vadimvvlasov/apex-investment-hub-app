@@ -1,0 +1,6 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+open_positions_at_prior_close,candidates,skipped_cash
+0-4,160,1
+5-9,779,436
+10-14,563,478
+>= 15,26,24

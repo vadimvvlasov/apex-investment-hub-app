@@ -1,0 +1,7 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+mfe_r_bin,trades,mean_mfe_r,mean_realised_r,share_of_mfe_given_back,note
+0-1,327,0.41448313132626596,-0.724516781131205,2.748000645557978,
+1-2,130,1.4460700512017537,0.15786971932966906,0.8908284427863838,
+2-4,95,2.7708733196837976,1.3909533001720638,0.4980090607928642,
+4-8,28,,,,insufficient sample
+> 8,6,,,,insufficient sample

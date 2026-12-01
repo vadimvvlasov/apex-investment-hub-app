@@ -1,0 +1,10 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+item,#20 Part A,this run (R-ref),match
+filled trades,586.0,586.0,True
+entry candidates,1528.0,1528.0,True
+skipped for cash,939.0,939.0,True
+skipped by risk caps,3.0,3.0,True
+share of MFE given back (about 93 %),93.0,93.0,True
+end-of-data positions,10.0,10.0,True
+end-of-data share of net P&L (62 %),62.0,62.0,True
+top-5 instruments share of net P&L % (84.5),84.5,84.5,True

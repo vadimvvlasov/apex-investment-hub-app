@@ -1,0 +1,127 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+run_no,run_key,role,run_id,cost_multiplier,hypothesis,ordering_key,label,reused_from_9_run_no,output_hash,dirty
+1,R-ref,reused,01M8R8GP4NTFGM0HDK13XKXQWR,1.0,,,,616.0,7e94ca28e474bb42458b3a07c37219914dafb49f9a038909caac66af73882e5c,False
+2,R-ref-2x,reused,01M8R8HK708KHVG47BK6KNSH18,2.0,,,,754.0,9e1e655fbd53c5a57214152aecced5862f28b4a3e6e2c24fea1bb20202771798,False
+3,X-1x-H-F1,reused,01M8R8HKBT3TZ622GCHCSB91YD,1.0,,,,619.0,c513e8b0752a568014df15367f507125108fceeb7cb1871d2433797f86db40a3,False
+4,X-1x-H-F2,reused,01M8R8HKGHT9AR4X62F0SREMM8,1.0,,,,622.0,b9ddf49ff56bd383d491d127f13615ecd702956cc31224a51177a7d2dcd44197,False
+5,X-1x-H-F3,reused,01M8R8HKNDDFNS5PFBP80R2NF3,1.0,,,,633.0,329187ce6de19cea03c3ac9fb0dcc0e94dc1947aaa2dc1a687dbb256fc1429a5,False
+6,X-1x-H-F4,reused,01M8R8HKT4PBXJA88V507QSEWT,1.0,,,,645.0,693b51885331dea1faf78843de4ff4a41045463f7841d974acd966e87a915b6c,False
+7,X-2x-H-F1,exit-2x,01M8R8HWMZP84DRSBYXFD5554F,2.0,H-F1,,,,2a8d2ac1afd92c53c42c92f02a16174212e217788c69e37a1ec26ca578123a88,False
+8,X-2x-H-F2,exit-2x,01M8R8HWSZ8P0SV5ZGJG3XJ2V5,2.0,H-F2,,,,41dff5861533bf1b7fc0e7163f2bab00fc381d76f3d3214571b56972e4f55eca,False
+9,X-2x-H-F3,exit-2x,01M8R8HWYRW5N9ARR14QXAKA0G,2.0,H-F3,,,,7772e33f5c2ce5b66b86f4bea907ec1025bd7cf3c9ae0d8b4e97c7a0ee60f8a8,False
+10,X-2x-H-F4,exit-2x,01M8R8HX3EG1HHKK222JXJD3DY,2.0,H-F4,,,,950a29c8c5adf8f5a42016b3a161a003d32f2916dfc9dea050e7db99c26fff67,False
+11,O-1x-H-F5,order,01M8R8J61R3MBEK8VYRYCQPRRY,1.0,H-F5,stop_pct,,,f218d946883e9d69993f73ce5e3597ae1fd627d2333d8e723c2c5e67ba76351f,False
+12,O-1x-H-F6,order,01M8R8J66N2FHGCKPCXZ7JBT6N,1.0,H-F6,C1,,,46c76fda8d0407ef32a119e7d2be76b58c8befdd2cb8a7a7b3a99639dd932b4f,False
+13,O-1x-H-F7,order,01M8R8J6BC19FHR2QK97ZQQ6KX,1.0,H-F7,C5,,,900346a2502b7c393a75423775ecc0f2d285bdd280cacbe0faa09b9a077ada9d,False
+14,O-rep-H-F5,order-repeat,01M8R8J6G9X2K4NKM063F1VG23,1.0,H-F5,stop_pct,,,f218d946883e9d69993f73ce5e3597ae1fd627d2333d8e723c2c5e67ba76351f,False
+15,O-rep-H-F6,order-repeat,01M8R8J6N0NS352GAW2RRAX05R,1.0,H-F6,C1,,,46c76fda8d0407ef32a119e7d2be76b58c8befdd2cb8a7a7b3a99639dd932b4f,False
+16,O-rep-H-F7,order-repeat,01M8R8J6SMYGH453V19CQFT5SH,1.0,H-F7,C5,,,900346a2502b7c393a75423775ecc0f2d285bdd280cacbe0faa09b9a077ada9d,False
+17,O-2x-H-F5,order-2x,01M8R8J6YDVC9QCZVMTA9Q9NH8,2.0,H-F5,stop_pct,,,e370a6d2411716cb49faef227029e48f2bf3f9846c9976229d48df6b6727b1b1,False
+18,O-2x-H-F6,order-2x,01M8R8J732MQHM9AZFJ3XGQ6X2,2.0,H-F6,C1,,,cb3f48c8b589eb685bcc3399828c0b226b6df5f728ba65bd9d7891fbc545fbe7,False
+19,O-2x-H-F7,order-2x,01M8R8J77ZRRHAA1QP03H2H94Z,2.0,H-F7,C5,,,4042bff611402c3bcbd012763d62d743428e62a1c4cc01a3cbe9dfeb584d9b7c,False
+20,O-rand-000,random-order,01M8R8J7CWJ2Q901NKWW3SN2Z2,1.0,,random per-ticker priority,,,d1460aac8ea9f8f7669768d71cd3c64da9b4ceeb71a2e127fe3ad0e5dd6b9753,False
+21,O-rand-001,random-order,01M8R8J7HRPSHPP2KS9J0JYPGT,1.0,,random per-ticker priority,,,2b3cafa2273583266da792f0ac465f5e19d9e05550450067852797253efe4e07,False
+22,O-rand-002,random-order,01M8R8J7PG1D0BSC2180SPVBCY,1.0,,random per-ticker priority,,,82c67b213944c879d29164d7a9ddbc80700e479dea5213368716ecf6dc3bd5f7,False
+23,O-rand-003,random-order,01M8R8J7V95060AVPGG4ZGAARF,1.0,,random per-ticker priority,,,63021dbdb0e0de83be056f25fdd8ec8ba29a28f38562132c94d8a5dfc0621b3f,False
+24,O-rand-004,random-order,01M8R8J801NVQNR1J66BWAN2MN,1.0,,random per-ticker priority,,,10932d8bfe75fe9106fb16f0e58af351ac7e988f4c2a3d1bced34cf9738f35df,False
+25,O-rand-005,random-order,01M8R8J84TE41RD17TY390AX4Z,1.0,,random per-ticker priority,,,00eb848b902c2934b0114574846e1e5dae8efc0e614548fa157fc50d85f0fe84,False
+26,O-rand-006,random-order,01M8R8J89MKKBKDC7AKXPKRX7N,1.0,,random per-ticker priority,,,fdf1a993dc85ee28286d53977c699242aed4e29c924ab4dce9e071c30e53ba13,False
+27,O-rand-007,random-order,01M8R8J8EHDGC54KPHMXPC8C3A,1.0,,random per-ticker priority,,,9d4ecae9a2a49b18de95deb9e3971ab090b3f78cf8b81497fefdca023e6dff47,False
+28,O-rand-008,random-order,01M8R8J8KBCX6XZJ9NNM54VCA9,1.0,,random per-ticker priority,,,f9216cbe608ff3d469db708af89c6901e3ad500d1d532de284beaf4925b7c215,False
+29,O-rand-009,random-order,01M8R8J8R4DBJX0M3FAWEW89GP,1.0,,random per-ticker priority,,,368a97f07daeca7d3233fe87593874ac2b195a85653a2c48e9f0985a584e97e5,False
+30,O-rand-010,random-order,01M8R8J8X3W3FDCVN6AP2V1TVZ,1.0,,random per-ticker priority,,,aec6b42af0d4191d5db0632ab8ba6d3be392bb9800cf05819d8832d4d88b9502,False
+31,O-rand-011,random-order,01M8R8J91WMKXGJKDRMBP3YG85,1.0,,random per-ticker priority,,,f159986df86055345901a396c0093d69d3a899047328ab5350ea1500590aed7e,False
+32,O-rand-012,random-order,01M8R8J96PY8RX5V9DSEM28FX1,1.0,,random per-ticker priority,,,109186d096dfa599df5cbbc24d3440e8695f099617bf7b038bb76680beae43e9,False
+33,O-rand-013,random-order,01M8R8J9BHXW4A0P1TYJQCZ7H9,1.0,,random per-ticker priority,,,858f6f744d658a99c87f5509d6576c627ee5cf58605d9c03fb3f6ab4596eff7b,False
+34,O-rand-014,random-order,01M8R8J9G8FSNPCPF0KGVTMVWZ,1.0,,random per-ticker priority,,,73ee8e9451cc93bdb8d341225d6b7edeb60981801f33cdf1901544783576ba0b,False
+35,O-rand-015,random-order,01M8R8J9MY114P7186AYY70YX3,1.0,,random per-ticker priority,,,489a42e881f247f6a7dfa5d1c13d4c26a29edf7ef59bdb6eddb64f48037591ce,False
+36,O-rand-016,random-order,01M8R8J9SPW6A0WQFR6BCFZ56A,1.0,,random per-ticker priority,,,bee2ad4bf4a2d28c3c62bbc37a8d31d54a6eb1dc3cff7564738b428f25336ff0,False
+37,O-rand-017,random-order,01M8R8J9ZYYJ293FH26JSAMPTS,1.0,,random per-ticker priority,,,5fd984c3b02e6d107a42f89c3b289aa597c1fe2cba15a120a88513945d3edb91,False
+38,O-rand-018,random-order,01M8R8JA4REEBRC5ZFPQSDR6PQ,1.0,,random per-ticker priority,,,d28a7364cfb612db470affb06a0dc008150ef4740b1ade7a4cf29ee87d04cb55,False
+39,O-rand-019,random-order,01M8R8JA9KHGDAA7Y1ENSQS2BF,1.0,,random per-ticker priority,,,8359a23b0094d2d213af3ee86d73ef2e8297976e2f117fd795112b96ab3eed5c,False
+40,O-rand-020,random-order,01M8R8JAECEM32WS1NSCF6CH0Z,1.0,,random per-ticker priority,,,112030282c42d76637b6cef0acbacdc48fda3f4f1b4c5f6df8946eeb87614c80,False
+41,O-rand-021,random-order,01M8R8JAK24CKC56R6G96HSE70,1.0,,random per-ticker priority,,,0ca235ea924f0c01a17b1f6d1cc11c6be8bae76437a74da743e808c0d7956c8a,False
+42,O-rand-022,random-order,01M8R8JAQV51VQZ1BE2DVV1VP4,1.0,,random per-ticker priority,,,e46c4cf7cc0373dd7705d176b5ef3cec9cd673b305b5734f74acf200eba40b4a,False
+43,O-rand-023,random-order,01M8R8JAWJA1QXV2H32KJP6WPN,1.0,,random per-ticker priority,,,714b8c23d017021c546651e655e2c1c11a49c419182f82fe5854b6407caabbac,False
+44,O-rand-024,random-order,01M8R8JB1B67VGNXAPX7NRHABX,1.0,,random per-ticker priority,,,e2dc400e32d42c07d1958628bc008245081cddf40d92a88d749ff3b060eb905a,False
+45,O-rand-025,random-order,01M8R8JB64T5ESBWE90SEB6146,1.0,,random per-ticker priority,,,2729b02b54db3de17e59b154dd8386360813e06edb53a7cef846271e2d37734c,False
+46,O-rand-026,random-order,01M8R8JBBBE7DBZB83CTBWT3VQ,1.0,,random per-ticker priority,,,143e11f6d18221c08643f3d87a09a4d38e689bfd18168fe477e181e845385ac4,False
+47,O-rand-027,random-order,01M8R8JBGAQRDSAE845PR153TZ,1.0,,random per-ticker priority,,,9bc1e94dd13b242b054a3cb17ff47acd9dc6407526720f1e0a39468c5151f18e,False
+48,O-rand-028,random-order,01M8R8JBN5E6E2065GMVBCXFG3,1.0,,random per-ticker priority,,,81b1bbdfa1a294cbcd1ba2bbafc3850055bb9075bdb4bccf410f338a976b3252,False
+49,O-rand-029,random-order,01M8R8JBT8HXF5VPW56YNWP5W2,1.0,,random per-ticker priority,,,c14eb8278c1f407459121022a608f092cfe2871e51bfa33c7a645363f1261222,False
+50,O-rand-030,random-order,01M8R8JBZ5KPD106D6XJBV5Y2Q,1.0,,random per-ticker priority,,,801fa1566e418f2131c361849c98f259faaab5cbf708e07616a4ff438a7dd5b0,False
+51,O-rand-031,random-order,01M8R8JC434WZZGDSR9KBDRWK9,1.0,,random per-ticker priority,,,03db79389b766ec079ecf895ae71bec5aa4cd0a5aa50b2b90db3ffac7e148fd3,False
+52,O-rand-032,random-order,01M8R8JC8X0SBFXM0VJ4B4SHT9,1.0,,random per-ticker priority,,,310af1dce476af1a2db2869577d395e35851c728096135533c6b9177bedeba5f,False
+53,O-rand-033,random-order,01M8R8JCDYP9PE72Y2139N6PYJ,1.0,,random per-ticker priority,,,5bf22f1c8e1c3b6f243f5531d5e85c9c073260e790bbb34913febe17de9c77d1,False
+54,O-rand-034,random-order,01M8R8JCJMJVHR7ZY6XVSMWESE,1.0,,random per-ticker priority,,,8f7ff699c027ab514f946a7ae843617ff7f111ca20d74a3c2de72ba54aca35d3,False
+55,O-rand-035,random-order,01M8R8JCQ9KVV1H5GEEYYGYP1D,1.0,,random per-ticker priority,,,1681398e0cba41b91d39ec18c987b2612d972a48bd7a28add9c99fd6212e0fbf,False
+56,O-rand-036,random-order,01M8R8JCWBMAX40WHBVWM937XA,1.0,,random per-ticker priority,,,74e55e1553c1a51396df577488572289d24460ba1d9d37a898454b928c4d754f,False
+57,O-rand-037,random-order,01M8R8JD11Z5FC8GF2V9ZZSWNY,1.0,,random per-ticker priority,,,321795e2b4b6a43ce240b4b559b1d049718a56b3bc5a381e80e3b0e2d39183d6,False
+58,O-rand-038,random-order,01M8R8JD5WNKD4PXR6TCXH80AT,1.0,,random per-ticker priority,,,e6f1b577b5944719863c223509753450684e64691220eb8164a4728ea1402aa9,False
+59,O-rand-039,random-order,01M8R8JDAQB9K99N3JV115DF1P,1.0,,random per-ticker priority,,,3864c7fe86f8b6be3059557c0e84c42c7c9c26c8421ea10daf3de70182c62074,False
+60,O-rand-040,random-order,01M8R8JDFDZ2070HWMP5AK9EYW,1.0,,random per-ticker priority,,,fb05d7ad90b785d9e20d7769e22e873b9a0911e615834b895870c6e9acfd9231,False
+61,O-rand-041,random-order,01M8R8JDM3XENJ829S7TATRDKW,1.0,,random per-ticker priority,,,ae0b553b31796042a9b4c380ac3eda5599f2905073aa1185ad0f8a8d141a7a64,False
+62,O-rand-042,random-order,01M8R8JDRVD2DB9G5EF4KATS97,1.0,,random per-ticker priority,,,96943407ed931d04da6699f6c7ec905e914527a262248a5006de8095ed1dd0a3,False
+63,O-rand-043,random-order,01M8R8JDXKY6G66W2MV8P6ZS61,1.0,,random per-ticker priority,,,85b42fbfa6f17b51a21d1093f8ba8da7ef306a7136231f991a0f8f8c480f4631,False
+64,O-rand-044,random-order,01M8R8JE2D706ZHBYG6HRHW0K4,1.0,,random per-ticker priority,,,1e756544514fbe7f93c965ed041e4bf720b14c580684e62d660846bdfe4a8328,False
+65,O-rand-045,random-order,01M8R8JE7AMH0X0XJ7498DFAMP,1.0,,random per-ticker priority,,,ea2811c706dcb56725e0d081adbe72e7fd7e9eb7fb7151aeb24bafc7628dc271,False
+66,O-rand-046,random-order,01M8R8JEC4FHAERY5BA8TTTEE3,1.0,,random per-ticker priority,,,a2fbc1063f89ad9921a270dda5135e16d4ddf5522d8d607dba7f22d3f7999376,False
+67,O-rand-047,random-order,01M8R8JEGTCWQPEYJC10YQMP7Y,1.0,,random per-ticker priority,,,a9083ff07f021eb482fc2a6261aa4904ab525f20828ac8b3c8305d4b29fd7048,False
+68,O-rand-048,random-order,01M8R8JENJKTWHVF870GF1MVGN,1.0,,random per-ticker priority,,,51055d38ae9a34beb6fb926e70d076700d42bd5d93d10f89b6cd47ccbb075537,False
+69,O-rand-049,random-order,01M8R8JET8Z4CS2FQF4PZY92JX,1.0,,random per-ticker priority,,,e89690239d1d41d3a137334d477e9c2d1db20d6e22092bc2f12f3bb04f43f2c1,False
+70,O-rand-050,random-order,01M8R8JEYXVXNESSJ95XNQG3H7,1.0,,random per-ticker priority,,,e1e66669dc141fd113306ac6eb57d5171c5f90454a98f53789e47c2720e65836,False
+71,O-rand-051,random-order,01M8R8JF3K1QP59K011V5AQ758,1.0,,random per-ticker priority,,,3f71ae1e11c6d97d7ce588777df24ef0c6e0a967b441d9c6c8b274ca46822737,False
+72,O-rand-052,random-order,01M8R8JF8FMXVZWC1S596VC5P8,1.0,,random per-ticker priority,,,cdb69623339ae244d0d0fc68cbdfccadfdef7efa9238b8b7c1fb9c7a3e3ec31d,False
+73,O-rand-053,random-order,01M8R8JFD63SAV72XNWQ7N946J,1.0,,random per-ticker priority,,,98877b1a63052f9e377961e7996a511380adc766fd2ae9a91c641819ec6f5693,False
+74,O-rand-054,random-order,01M8R8JFJ1KTF5Q11ZQW948V1M,1.0,,random per-ticker priority,,,efc720d3614921c1cfb980b45afebd43797cdcf5358551c21e0fe680fc5840fa,False
+75,O-rand-055,random-order,01M8R8JFQ0QDN5NGDJ64XZP9QJ,1.0,,random per-ticker priority,,,0c6de1b99234515e4f6b102a4fef52a7c8259e36a7eed5f4c83e17d6c9946aa2,False
+76,O-rand-056,random-order,01M8R8JFVSG7VJHCV9HPDVRXJ1,1.0,,random per-ticker priority,,,502557119740623910394d751b3f7483076a8c090c8e680898d5a6880494ddf4,False
+77,O-rand-057,random-order,01M8R8JG0QAN83SR0S28Q85TV5,1.0,,random per-ticker priority,,,cdd279ceead37358e7905733618ff4d5458993d1507038a773269711ef1ad72e,False
+78,O-rand-058,random-order,01M8R8JG5JBKGJ9VSJEKSJX4BM,1.0,,random per-ticker priority,,,4f92ec32d33b050aea2b69f2c95fbf2268bdc8f05e566590ed8e47241701fa5c,False
+79,O-rand-059,random-order,01M8R8JGACBFN7NNTXPWF1ZYKX,1.0,,random per-ticker priority,,,1a2503742564ce2a531cabbed9cc97fedaf2844aa817b7a1953e8e0ae0513316,False
+80,O-rand-060,random-order,01M8R8JGF7DJADVE8QESJGE63T,1.0,,random per-ticker priority,,,136725a0057b3cace5a8712e3aafeb2384e6f23484025ba8852938d07ec9c717,False
+81,O-rand-061,random-order,01M8R8JGKYMW0V46QTFY0HT3X8,1.0,,random per-ticker priority,,,0731ab90481e1790ab8b6e551d8c1fc44edaf8b7ccc0416369a3acc67d634056,False
+82,O-rand-062,random-order,01M8R8JGRN0RFD1P28GG0E2GV8,1.0,,random per-ticker priority,,,48c84857d5ef4fcf65db76bd8ad5e702567121adb0e11ea18d3c50aaac2e1df6,False
+83,O-rand-063,random-order,01M8R8JGXB4YA04THMKQ89W4DF,1.0,,random per-ticker priority,,,f3ea9f507a2bc4a0333086272a332885167f51e74ecf8467a0c267bae5db6bcb,False
+84,O-rand-064,random-order,01M8R8JH1ZTAZFMM0GZ1KT89B1,1.0,,random per-ticker priority,,,31beb5e7b7c71232153aef1cc122ef93d942e0c0c7009fea3ed954c4f4216053,False
+85,O-rand-065,random-order,01M8R8JH6V13WD9YRZZDDKW5V4,1.0,,random per-ticker priority,,,9d62c02c7043c08c4bb1f24071cd5c5f26c6996a2f8b21baa69ee5c2c02af313,False
+86,O-rand-066,random-order,01M8R8JHBG5VX0V8TD44D4F3XE,1.0,,random per-ticker priority,,,a66951ea68c056b8152591472bf3df35dba60d03e69acd3bb2b97e243a315d77,False
+87,O-rand-067,random-order,01M8R8JHGC4T6RSRRV966ECDAM,1.0,,random per-ticker priority,,,dc013d958e306910ae69aa7dead4ffd2d1abd471713baebbe017507c50f4ecbd,False
+88,O-rand-068,random-order,01M8R8JHN8J8HZ63FVQVXQCNNE,1.0,,random per-ticker priority,,,58df5f9c44a7df6afe830ea20279a545af523264f29863fb75cd2de901bba18d,False
+89,O-rand-069,random-order,01M8R8JHSZV26AWFJECZDBNY69,1.0,,random per-ticker priority,,,6bd5665b5027b76f163abc64f45f06e8e3648c8e83049c8ec360ffa8d67a55e8,False
+90,O-rand-070,random-order,01M8R8JHYS79Y958R1V2B9TMNX,1.0,,random per-ticker priority,,,fbb7a1e5885bf0b6b88c35721c0488220b0128567dcd1c0d38257678f2a2248d,False
+91,O-rand-071,random-order,01M8R8JJ3CQ0Y4723XTP4SY8HR,1.0,,random per-ticker priority,,,f02e605c091cebdda7d5ddaccdd969aa324a06ccf2ece5a6aa41cca4f17c2bb5,False
+92,O-rand-072,random-order,01M8R8JJ8RH9VPHZ0XW8TE48FH,1.0,,random per-ticker priority,,,39468980bb57f2391fec2bb65dca9ee1db1c50255abf753cf3d275b41aec1bd0,False
+93,O-rand-073,random-order,01M8R8JJDFDDTW5VNRADG0BS4B,1.0,,random per-ticker priority,,,e908c350acad0978f938467e9940e9440822b7b1c0c76295736e2fd525451ea1,False
+94,O-rand-074,random-order,01M8R8JJJ4M7H1GB4C1YJQAZ4F,1.0,,random per-ticker priority,,,a0418d2516bbf976630843d8c8107493651e3dab76a0fbbe23c91a997804597b,False
+95,O-rand-075,random-order,01M8R8JJPXXEBF3HCNA5441SNT,1.0,,random per-ticker priority,,,51fd5ab9455c1fe21db372276951041e9f34f5111c0733fade5097ce17204d18,False
+96,O-rand-076,random-order,01M8R8JJVQHJZDY0M6CED6M17A,1.0,,random per-ticker priority,,,1ca361d3374cf58e6fe540fe20596d24abf2e1407c63aa62d2ea179d160c2e64,False
+97,O-rand-077,random-order,01M8R8JK0HE86WB2PERT6FGSVC,1.0,,random per-ticker priority,,,91d8732e401eea7de1251eeb62ea5c63f67196ebff48248ea3a246c79a02f4da,False
+98,O-rand-078,random-order,01M8R8JK5BD8D5HPDAZ7TETNYV,1.0,,random per-ticker priority,,,c26e93e0aa42f2719abdd07edd94c9f7e1ebd4f0326b83834ad54190cb99aab3,False
+99,O-rand-079,random-order,01M8R8JKA5RZB8NBJPBX4ZAEJX,1.0,,random per-ticker priority,,,48cd7634cd64b6f0ba0d4587a2770f152fad6fd40e453110b621346e36c7794a,False
+100,O-rand-080,random-order,01M8R8JKEVPBFDA0VB0ADD4KZ5,1.0,,random per-ticker priority,,,e2fc3a0a5fd22b0185676a312ba105834edd69687c5ae047e5b5a27a3d09c8d3,False
+101,O-rand-081,random-order,01M8R8JKKN4JQEGC837P06CZ82,1.0,,random per-ticker priority,,,052bc5cc80bdcdd20a0b9a6123bb74f23d4111a328e932e624fc8c2fbeeab145,False
+102,O-rand-082,random-order,01M8R8JKRHQXP28KHPDWB6HM76,1.0,,random per-ticker priority,,,92f7130cbec23830ee2f9707059f5ba1c6f130e94f23f417b5d64527969fe003,False
+103,O-rand-083,random-order,01M8R8JKXDF7WFZ2H57TE1EN5R,1.0,,random per-ticker priority,,,90283d5d26840ad413e0c8a92bcbe03fee663b8cd65f3c70b0163c4cee35a82c,False
+104,O-rand-084,random-order,01M8R8JM23K0BBHCZECNFTDG9Y,1.0,,random per-ticker priority,,,31980d6455583dc2a1825d35e7d81366632ca7f386e3cdb75a545a1a9b0f34c2,False
+105,O-rand-085,random-order,01M8R8JM6RSAF67JNTCD981WDQ,1.0,,random per-ticker priority,,,bf8c8aadf7b677b9d2b9baf324f0702c5e3b34083f6f2fdf3ba267e8f0e5cc9b,False
+106,O-rand-086,random-order,01M8R8JMBRVRKE5Z45BF26EG61,1.0,,random per-ticker priority,,,50a80c764d5cc55c8fc5c3365153045971294ce0e894d6c0362f2173c34bd646,False
+107,O-rand-087,random-order,01M8R8JMGJSVJF50326YCR0GA3,1.0,,random per-ticker priority,,,ff3ae6519f01c12c58c600de845bfba1214d3391730484f3d874f9f9154f1938,False
+108,O-rand-088,random-order,01M8R8JMNFKX1HYTA8T05DQ4RB,1.0,,random per-ticker priority,,,f95a979d679053e124d366ab81ce73b09061b4e7b88c95afaac72fbf8ba3109f,False
+109,O-rand-089,random-order,01M8R8JMT92CNQRMCQVAN24ZTW,1.0,,random per-ticker priority,,,4cb39b09e36ded5bb0710de462ff6df82b9f0f935d4772ea56207c983ab89324,False
+110,O-rand-090,random-order,01M8R8JMYZFK7EKFY2K6JV2ASK,1.0,,random per-ticker priority,,,bd30702a3ba8e51eb347a106e0089d59ba4e76ade98f46d77a039c12800ecfe3,False
+111,O-rand-091,random-order,01M8R8JN3VPRJDZCPFM5AWESEF,1.0,,random per-ticker priority,,,1c628c863624d9b71e4900f08a62f043c16e860875e81456bb4146684bdf8040,False
+112,O-rand-092,random-order,01M8R8JN8PHHAHBFD26M8YBAZV,1.0,,random per-ticker priority,,,9727a71c1505e56f7064493f0bdd65ad3a5afdd03f7f7f312f952aff7a78bcd0,False
+113,O-rand-093,random-order,01M8R8JNDMT2WYVG98ZHZF94H3,1.0,,random per-ticker priority,,,19f662bfd7dc619c5412821010a2d6efc3c942d9cd4c7c553921acc324e8dd4f,False
+114,O-rand-094,random-order,01M8R8JNJC5EZWQX4C8N82ECTG,1.0,,random per-ticker priority,,,92eb1fa479b0f8fd47fbda6a6319b26935bf60ecbf72e86ac8e6f0c8608f27bc,False
+115,O-rand-095,random-order,01M8R8JNQ9RCSTWE3NFD6J3M5D,1.0,,random per-ticker priority,,,f5935f7108adfb6db840a6e61b6e4e04d45081f6fe5856fd1d41a1bd16b6285c,False
+116,O-rand-096,random-order,01M8R8JNVZ2J7HPT76QZ913CN3,1.0,,random per-ticker priority,,,cb4a313a0575d7845906cc3d86dd2d79115af3b75f5733f35a55507caacddca9,False
+117,O-rand-097,random-order,01M8R8JP0R4VC4ERVFACYHKBRK,1.0,,random per-ticker priority,,,b70be9d7a5d337b002b656ab41775a9d6bbc298d41ecc568e71a8d50de1b2ce1,False
+118,O-rand-098,random-order,01M8R8JP5P9X6HT56PKYRDT07J,1.0,,random per-ticker priority,,,9fe4ed1d38de063457eb1624fcb8fc9020f7f44f6edb466e8b3226228a164c41,False
+119,O-rand-099,random-order,01M8R8JPACMWDB0E0T61250ZR7,1.0,,random per-ticker priority,,,9055a706b14b310c0e0571081aeecb6d9f9f8a2b6ae0456c761f4ef7dc0c1f29,False
+120,D-relaxed,descriptive,01M8R8K1SWJSA132ZTGZGK8E5F,1.0,,,"RELAXED-CASH-UPPER-BOUND (descriptive, not a rule, not a hypothesis)",,5413e8f34b25104cc53a27dcb9f055a932f0e6c78fa46b356f706a1c75677265,False
+121,D-oracle-best,descriptive,01M8R8K1YS800S2ME5DWHP4TZR,1.0,,oracle oracle-best,ORACLE-NOT-A-RULE,,ef95c0cbfdec4e8bc84df17b6436a9325fad1bbdaef5dba77e055bbbcb271291,False
+122,D-oracle-worst,descriptive,01M8R8K23F7WQY132ENRFFYB0X,1.0,,oracle oracle-worst,ORACLE-NOT-A-RULE,,6d7c8379f2adaa9daee99e78be4bfea9c438a694b22c7893f78b715e40f45586,False
+123,D-relaxed-repeat,descriptive-repeat,01M8R8K288N1CM7W900RRQ3HFM,1.0,,,"RELAXED-CASH-UPPER-BOUND (descriptive, not a rule, not a hypothesis)",,5413e8f34b25104cc53a27dcb9f055a932f0e6c78fa46b356f706a1c75677265,False
+124,D-oracle-best-repeat,descriptive-repeat,01M8R8K2D2J93YABG17GVEYBR8,1.0,,oracle oracle-best,ORACLE-NOT-A-RULE,,ef95c0cbfdec4e8bc84df17b6436a9325fad1bbdaef5dba77e055bbbcb271291,False
+125,D-oracle-worst-repeat,descriptive-repeat,01M8R8K2HVNG72415QN2XWF98R,1.0,,oracle oracle-worst,ORACLE-NOT-A-RULE,,6d7c8379f2adaa9daee99e78be4bfea9c438a694b22c7893f78b715e40f45586,False

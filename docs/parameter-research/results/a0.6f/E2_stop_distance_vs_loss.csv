@@ -1,0 +1,6 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+stop_distance_quartile,range_pct_of_fill,trades,median_stop_distance_pct,mean_realised_r,mean_r_of_losers,n_losers,share_exits_fill_below_stop,mean_stop_slippage_r
+Q1,3.04-5.72,147,5.022913953198762,0.23239242174278232,-0.7471423909880051,94,0.8125,0.1896325060265112
+Q2,5.72-6.98,146,6.324432987856056,0.04083490942390634,-0.7388973890384466,91,0.8321678321678322,0.1903232574449595
+Q3,6.98-8.49,146,7.612175450954526,0.10763229560668464,-0.7357028495122195,89,0.7552447552447552,0.20553830838183382
+Q4,8.49-21.41,147,10.158491754069832,0.009573927543687445,-0.6119555028655858,85,0.8356164383561644,0.11329962054399775

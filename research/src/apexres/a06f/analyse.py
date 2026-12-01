@@ -101,7 +101,9 @@ def main(out: str) -> int:
     res["S4"] = s4
     # ---- strategy-level summaries
     def summ(k):
+        R[k]["manifest"].setdefault("a06c", {"mask_true_share_of_dev_days": None})  # summarize() is shared with A0.6c
         s = summarize(R[k])
+        s.pop("mask_share", None)
         s["key"] = k
         return s
     exit_keys = {"reference": "R-ref", **{h: f"X-1x-{h}" for h in EXIT_H}}
