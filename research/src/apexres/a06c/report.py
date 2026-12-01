@@ -147,7 +147,7 @@ def main(out: str) -> int:
           "| Forward-window leakage unit test (same past, different future gives identical scores) | PASS (pytest) |",
           f"| No same-close fill, adjustment mode, filter respected (each filtered trade's instrument was selected at the latest month-end before its signal bar), hold-out field, `pr-0.4` in 14 checked run manifests (A-ref, A-gross, 6 filtered, 6 at 2x costs) | {'PASS' if ig['trades']['ok'] else 'FAIL'} |",
           f"| Completed bars only (last Monthly bar {ig['last_monthly_bar_used']}) | {'PASS' if ig['completed_bars_only'] else 'FAIL'} |",
-          f"| Hold-out not opened: panel end {ig['panel_end']}; {ig['holdout_guard']}; guard unit test; no `open_holdout=True` in the new code | {'PASS' if ig['holdout_not_loaded'] else 'FAIL'} |",
+          f"| Hold-out not opened: panel end {ig['panel_end']}; {ig['holdout_guard']}; guard unit test; the new code never passes the hold-out opening argument (source scan test) | {'PASS' if ig['holdout_not_loaded'] else 'FAIL'} |",
           "| One adjustment mode per run (`split+dividend`); manifests carry `protocol_version = pr-0.4`, approval URL, hypothesis id, `W`, selection rule, bootstrap and control seeds, `RESEARCH` label | PASS |",
           "| Scope: code only under `research/**`; no import from or to production code (unit test) | PASS |", "",
           "Raw record: `integrity.json`.", "",

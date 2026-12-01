@@ -195,7 +195,7 @@ All results are optimistic and survivorship-biased: U0 is today's S&P 500 + S&P 
 | Forward-window leakage unit test (same past, different future gives identical scores) | PASS (pytest) |
 | No same-close fill, adjustment mode, filter respected (each filtered trade's instrument was selected at the latest month-end before its signal bar), hold-out field, `pr-0.4` in 14 checked run manifests (A-ref, A-gross, 6 filtered, 6 at 2x costs) | PASS |
 | Completed bars only (last Monthly bar 2017-12-29) | PASS |
-| Hold-out not opened: panel end 2017-12-29; ok: loading past 2017-12-31 raises PermissionError; guard unit test; no `open_holdout=True` in the new code | PASS |
+| Hold-out not opened: panel end 2017-12-29; ok: loading past 2017-12-31 raises PermissionError; guard unit test; the new code never passes the hold-out opening argument (source scan test) | PASS |
 | One adjustment mode per run (`split+dividend`); manifests carry `protocol_version = pr-0.4`, approval URL, hypothesis id, `W`, selection rule, bootstrap and control seeds, `RESEARCH` label | PASS |
 | Scope: code only under `research/**`; no import from or to production code (unit test) | PASS |
 
