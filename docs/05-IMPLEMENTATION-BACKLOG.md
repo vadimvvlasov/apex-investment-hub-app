@@ -36,6 +36,10 @@
 Запустить эксперименты по утверждённому A0.6 protocol в research-only sandbox (issue #9).  
 *Acceptance:* результаты с run manifest, plateau/instability/concentration flags переданы PO как APEX-PROPOSAL evidence; defaults задаются только отдельными решениями PO.
 
+**A0.6c — Loss attribution and price-derived stock quality**  
+Атрибуция убытков reference-конфигурации #9 (development 2000-2017) и проверка ценовых характеристик «качества» акций; protocol `pr-0.4` (`docs/parameter-research/protocol-pr-0.4.md`) утверждается PO до любых запусков (issue #20; ID #15 переименован в A0.6d).  
+*Acceptance:* результаты — evidence only, с manifest, hold-out 2018+ не открыт, survivorship явно помечен; ни один threshold не принят, ни один M-xxx/D-xxx не изменён.
+
 **A0.7 — Record D-017 research data source & environment**  
 Записать решение PO (G1 #5, Q1) как D-017 в `06-DECISIONS-TEMPLATE.md` и строку в `00` §17; D-015 остаётся OPEN (issue #11).  
 *Acceptance:* D-017 записан как ACCEPTED со всеми обязательными caveats согласно issue #11; статусы других D-xxx/M-xxx не изменены.
