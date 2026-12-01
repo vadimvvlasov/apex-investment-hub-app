@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Task** | A0.6g — Sizing and exposure follow-up, cash limits vs buy-and-hold (issue #25). Parent protocols: [`protocol.md`](protocol.md) `pr-0.3`, [`protocol-pr-0.4.md`](protocol-pr-0.4.md) `pr-0.4` and [`protocol-pr-0.5.md`](protocol-pr-0.5.md) `pr-0.5` (content of all three unchanged; this file extends them). |
-| **Status** | `APEX-PROPOSAL / draft for PO`, revision 1, not approved. **Gate: no run, no experiment code execution on real data and no hold-out access until the PO approves `pr-0.6` by name in an issue #25 comment.** Any PO edit = new revision or version. |
+| **Status** | `APEX-PROPOSAL`, revision 1, approved by PO ([issue #25 comment](https://github.com/vadimvvlasov/apex-investment-hub-app/issues/25#issuecomment-7305083062)). Any PO edit = new revision or version. |
 | **Prepared** | 2026-12-01 |
 | **Binding input** | PM grooming comment and PO answers 1-7 (issue #25, comment <https://github.com/vadimvvlasov/apex-investment-hub-app/issues/25#issuecomment-7304868551>). |
 
@@ -203,3 +203,4 @@ draws and D8, verdicts.
 | Version | Date | Change |
 |---|---|---|
 | `pr-0.6` | 2026-12-01 | New (A0.6g, issue #25): descriptive tables D1-D8; hypotheses H-G1 (`risk_per_leg_pct` 0.5 vs 1) and H-G2 (2 vs 1), 4 primary tests, BH / BY / Bonferroni plan reused from `pr-0.4` §3.4 / `pr-0.5` §3.3, 100-draw random-subset control per arm, verdict rule with (f) and (g) reused, forking-path text, integrity additions, survivorship text, run budget cap 209. `pr-0.3`, `pr-0.4`, `pr-0.5` unchanged. No threshold accepted, no M-xxx upgraded, no D-xxx closed. Draft, not approved. |
+| `pr-0.6` | 2026-12-01 | Status header changed to approved by PO (issue #25 comment 7305083062); no other change. |

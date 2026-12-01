@@ -277,6 +277,15 @@ def test_s3_marks_censored_and_never_sums_pnl():
     assert not any("pnl" in col.lower() for col in s.columns)
 
 
+def test_s3_counts_daily_cap_status_5_as_risk_cap_skip():
+    st = np.array([1] * 586 + [2] * 939 + [5] * 3)
+    n = len(st)
+    c = pd.DataFrame({"status": st, "censored": [False] * n, "r_pre_cost": np.linspace(-1, 2, n), "r_net": np.linspace(-1.1, 1.9, n)})
+    s = tables.s3(c)
+    row = s[s["group"].str.startswith("skipped by risk caps")].iloc[0]
+    assert row["candidates"] == 3
+
+
 # ---------------------------------------------------------------- integrity of the package
 def test_manifest_carries_pr05_fields(eng):
     eng.protocol_version, eng.po_approval_ref = a06f.PROTOCOL_VERSION, a06f.PO_APPROVAL_REF

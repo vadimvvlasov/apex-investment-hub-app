@@ -162,7 +162,7 @@ def s2(c: pd.DataFrame) -> pd.DataFrame:
 def s3(c: pd.DataFrame) -> pd.DataFrame:
     """COUNTERFACTUAL, NOT REALISED. Never summed into a P&L claim. Censored = not exited by 2017-12-29 (marked to last close)."""
     rows = []
-    for name, m in (("skipped for cash (counterfactual, not realised)", c["status"] == 2), ("skipped by risk caps (counterfactual, not realised)", c["status"] == 3),
+    for name, m in (("skipped for cash (counterfactual, not realised)", c["status"] == 2), ("skipped by risk caps (counterfactual, not realised)", c["status"].isin([3, 5])),
                     ("filled candidates (realised R is in the trade log; same pre-cost definition)", c["status"] == 1)):
         s = c[m]
         n = len(s)
