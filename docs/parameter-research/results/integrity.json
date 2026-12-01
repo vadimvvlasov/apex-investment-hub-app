@@ -1,0 +1,106 @@
+{
+ "snapshot": "snap-20261201-aaa4b532",
+ "reference_label": "reference configuration (\u00a73.12)",
+ "truncation": {
+  "cuts": {
+   "2003-09-30": {
+    "elig": true,
+    "chk": true,
+    "sig": true,
+    "flagbrk": true,
+    "atr": true,
+    "sma50": true,
+    "dlow": true,
+    "gate": true,
+    "breakout_events": true,
+    "entries": true
+   },
+   "2008-12-31": {
+    "elig": true,
+    "chk": true,
+    "sig": true,
+    "flagbrk": true,
+    "atr": true,
+    "sma50": true,
+    "dlow": true,
+    "gate": true,
+    "breakout_events": true,
+    "entries": true
+   },
+   "2012-06-28": {
+    "elig": true,
+    "chk": true,
+    "sig": true,
+    "flagbrk": true,
+    "atr": true,
+    "sma50": true,
+    "dlow": true,
+    "gate": true,
+    "breakout_events": true,
+    "entries": true
+   },
+   "2012-06-29": {
+    "elig": true,
+    "chk": true,
+    "sig": true,
+    "flagbrk": true,
+    "atr": true,
+    "sma50": true,
+    "dlow": true,
+    "gate": true,
+    "breakout_events": true,
+    "entries": true
+   },
+   "2016-03-31": {
+    "elig": true,
+    "chk": true,
+    "sig": true,
+    "flagbrk": true,
+    "atr": true,
+    "sma50": true,
+    "dlow": true,
+    "gate": true,
+    "breakout_events": true,
+    "entries": true
+   }
+  },
+  "ok": true
+ },
+ "same_close": {
+  "trades": 586,
+  "entry_bar_after_decision_bar": true,
+  "fill_inside_entry_bar_range": true,
+  "no_same_close_fill": true,
+  "ok": true
+ },
+ "sma_null": {
+  "20": {
+   "n": 20,
+   "values_before_n_valid_bars": 0,
+   "values_with_unknown_in_window": 0,
+   "ok": true
+  },
+  "50": {
+   "n": 50,
+   "values_before_n_valid_bars": 0,
+   "values_with_unknown_in_window": 0,
+   "ok": true
+  },
+  "200": {
+   "n": 200,
+   "values_before_n_valid_bars": 0,
+   "values_with_unknown_in_window": 0,
+   "ok": true
+  }
+ },
+ "reproducibility": {
+  "hash_1": "7e94ca28e474bb42458b3a07c37219914dafb49f9a038909caac66af73882e5c",
+  "hash_2": "7e94ca28e474bb42458b3a07c37219914dafb49f9a038909caac66af73882e5c",
+  "ok": true
+ },
+ "panel_end": "2017-12-29",
+ "holdout_not_loaded": true,
+ "holdout_guard": "ok: loading past 2017-12-31 raises PermissionError",
+ "seconds": 45.3,
+ "ok": true
+}

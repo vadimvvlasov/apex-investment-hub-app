@@ -19,7 +19,11 @@ def truncation_check(engine: Engine, spec: dict, cut_dates: list[str]) -> dict:
 
     Compared: eligibility, checklist, breakout signal, flag breaks, ATR, SMA50, Donchian low (all positions
     <= cut); Monthly breakout events whose decision date <= cut; entry decisions (ticker, entry bar, fill)
-    of first legs with entry bar < cut."""
+    of first legs with entry bar < cut.
+
+    A Monthly bar counts as known at the cut only if its calendar period ended on/before the cut (a cut on the last
+    session of a month that ends on a weekend leaves that bar incomplete, as `resample` requires; first run of this
+    check on 2012-06-29 flagged exactly that, a harness comparison artefact, see results report)."""
     c = spec["params"]
     ctx = engine.context(c["mode"])
     sf = engine.signals(ctx, c)
@@ -43,7 +47,7 @@ def truncation_check(engine: Engine, spec: dict, cut_dates: list[str]) -> dict:
         res["gate"] = _eq(sf["gate"][:, :n], st["gate"][:, :n])
         ev_t = ct.b_events(c)
         last = ct.p.dates[-1]
-        set_f = {(names_f[k], ctx.mo.end_dates[j]) for k, j in zip(ev_f[0], ev_f[1]) if ctx.mo.end_dates[j] <= last}
+        set_f = {(names_f[k], ctx.mo.end_dates[j]) for k, j in zip(ev_f[0], ev_f[1]) if ctx.mo.periods[j].end_time.normalize() <= last}
         set_t = {(names_f[k], ct.mo.end_dates[j]) for k, j in zip(ev_t[0], ev_t[1])}
         res["breakout_events"] = set_f == set_t
         sim_t = engine._simulate(ct, c, st)

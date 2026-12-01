@@ -5,6 +5,7 @@ import argparse
 import json
 import sys
 from importlib.metadata import version
+from pathlib import Path
 
 import pandas as pd
 
@@ -94,6 +95,47 @@ def cmd_batch(a) -> int:
     return run_batch(a.snapshot, a.limit)
 
 
+def cmd_integrity(a) -> int:
+    """Integrity checks on the real snapshot (protocol §6.1); writes a JSON record."""
+    import time
+
+    from . import config, integrity
+    from .data import DEV_END
+    from .runner import Engine
+
+    eng = Engine(SNAPSHOTS / a.snapshot)
+    ref = config.block_ref()[0]
+    t0 = time.time()
+    out = {"snapshot": a.snapshot, "reference_label": "reference configuration (§3.12)"}
+    out["truncation"] = integrity.truncation_check(eng, ref, a.cuts)
+    out["same_close"] = integrity.same_close_check(eng, ref)
+    p = eng.context("split+dividend").p
+    out["sma_null"] = {str(n): integrity.sma_null_check(p, n) for n in (20, 50, 200)}
+    out["reproducibility"] = integrity.reproducibility(eng, ref)
+    out["panel_end"] = str(p.dates[-1].date())
+    out["holdout_not_loaded"] = bool(p.dates[-1] <= DEV_END)
+    try:
+        from .data import load_panel
+        load_panel(SNAPSHOTS / a.snapshot, "split+dividend", end=DEV_END + pd.Timedelta(days=1), check_hash=False)
+        out["holdout_guard"] = "FAIL: loading past dev end was allowed"
+    except PermissionError:
+        out["holdout_guard"] = "ok: loading past 2017-12-31 raises PermissionError"
+    out["seconds"] = round(time.time() - t0, 1)
+    out["ok"] = (out["truncation"]["ok"] and out["same_close"]["ok"] and all(v["ok"] for v in out["sma_null"].values())
+                 and out["reproducibility"]["ok"] and out["holdout_not_loaded"] and out["holdout_guard"].startswith("ok"))
+    Path(a.out).write_text(json.dumps(out, indent=1, default=str))
+    print(json.dumps({k: v for k, v in out.items() if k != "truncation"}, indent=1, default=str))
+    print("truncation ok:", out["truncation"]["ok"], {c: all(v.values()) for c, v in out["truncation"]["cuts"].items()})
+    return 0 if out["ok"] else 1
+
+
+def cmd_report(a) -> int:
+    from . import report
+    from .paths import RUNS
+    report.finalize(RUNS / a.snapshot, Path(a.out), SNAPSHOTS / a.snapshot)
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -121,6 +163,15 @@ def main(argv=None) -> int:
     bt.add_argument("--snapshot", required=True)
     bt.add_argument("--limit", type=int)
     bt.set_defaults(fn=cmd_batch)
+    ig = sub.add_parser("integrity")
+    ig.add_argument("--snapshot", required=True)
+    ig.add_argument("--out", required=True)
+    ig.add_argument("--cuts", nargs="+", default=["2003-09-30", "2008-12-31", "2012-06-29", "2016-03-31"])
+    ig.set_defaults(fn=cmd_integrity)
+    rp = sub.add_parser("report")
+    rp.add_argument("--snapshot", required=True)
+    rp.add_argument("--out", required=True)
+    rp.set_defaults(fn=cmd_report)
     a = p.parse_args(argv)
     return a.fn(a)
 
