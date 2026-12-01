@@ -89,6 +89,11 @@ def cmd_bench(a) -> int:
     return 0
 
 
+def cmd_batch(a) -> int:
+    from .batch import run_batch
+    return run_batch(a.snapshot, a.limit)
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -112,6 +117,10 @@ def main(argv=None) -> int:
     b = sub.add_parser("bench")
     b.add_argument("--snapshot", required=True)
     b.set_defaults(fn=cmd_bench)
+    bt = sub.add_parser("batch")
+    bt.add_argument("--snapshot", required=True)
+    bt.add_argument("--limit", type=int)
+    bt.set_defaults(fn=cmd_batch)
     a = p.parse_args(argv)
     return a.fn(a)
 

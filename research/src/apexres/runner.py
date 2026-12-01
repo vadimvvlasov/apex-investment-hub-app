@@ -86,6 +86,14 @@ class Ctx:
             self._c[key] = fn()
         return self._c[key]
 
+    def _evict(self, tag, keep, new_key):
+        """Bound memory of large per-config caches (flag arrays are ~36 MB each); results are unchanged."""
+        if new_key in self._c:
+            return
+        ks = [k for k in self._c if isinstance(k, tuple) and k and k[0] == tag]
+        for k in ks[: max(0, len(ks) - keep + 1)]:
+            del self._c[k]
+
     # ---- cached building blocks
     def elig(self, hist):
         return self.get(("elig", hist), lambda: daily.eligibility(self.p, hist))
@@ -134,6 +142,7 @@ class Ctx:
     def flags(self, c):
         key = ("flags", c["hist_years"], c["pole_len"], c["pole_gain"], c["retr"], c["flag_dur"], c["flag_vol"])
         vx = -1.0 if c["flag_vol"] is None else float(c["flag_vol"])
+        self._evict("flags", keep=6, new_key=key)
         return self.get(key, lambda: daily.flag_breaks(
             self.p.H, self.p.L, self.p.C, self.p.V, int(c["pole_len"]), c["pole_gain"] / 100.0, c["retr"] / 100.0,
             int(c["flag_dur"]), vx, self.elig(c["hist_years"])))
