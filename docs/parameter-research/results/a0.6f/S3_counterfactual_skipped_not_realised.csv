@@ -1,0 +1,5 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+group,candidates,censored,mean_r_pre_cost (all),median_r_pre_cost (all),mean_r_net_cm0.1 (all),share_r_net_positive (all),mean_r_pre_cost (excluding censored),median_r_pre_cost (excluding censored),mean_r_net_cm0.1 (excluding censored),share_r_net_positive (excluding censored),note
+"skipped for cash (counterfactual, not realised)",939,45,0.2989820261100818,-0.13712165555079056,0.22601020401576574,0.4387646432374867,0.24194702826605535,-0.17309144955445915,0.17006093983211762,0.42058165548098436,
+"skipped by risk caps (counterfactual, not realised)",3,0,,,,,,,,,insufficient sample
+filled candidates (realised R is in the trade log; same pre-cost definition),586,10,0.15961306813434817,-0.3127239832932922,0.09768816600610469,0.3873720136518771,0.11562147474507012,-0.3242692876437814,0.0547363496044609,0.3802083333333333,

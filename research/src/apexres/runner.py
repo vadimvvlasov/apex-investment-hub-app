@@ -193,6 +193,11 @@ class Engine:
         self.extra_manifest: dict = {}
         self.entry_mask: np.ndarray | None = None  # (N, T) bool; entries allowed only where True
         self.last_replay: dict | None = None
+        # A0.6f hooks (all None / False = A0.6b / A0.6c behaviour and hashes unchanged)
+        self.priority_override: np.ndarray | None = None  # (N,) per-ticker priority replacing the sha1 priority
+        self.order_key_fn = None  # (ctx, candidates DataFrame) -> float key per candidate, ascending = accepted first
+        self.no_cash = False  # S5 descriptive upper bound: cash constraint removed
+        self.last_candidates: pd.DataFrame | None = None
 
     @contextlib.contextmanager
     def stage(self, name):
@@ -389,8 +394,14 @@ class Engine:
                           "camp": camp[sel], "sb": sb[sel], "mae_r": mae[sel], "mfe_r": mfe[sel]})
         # same-day ties: fixed pseudo-random ticker priority (sha1 of the symbol), not alphabetical order
         prio = np.array([int(hashlib.sha1(x.encode()).hexdigest()[:8], 16) for x in p.tickers])
+        if self.priority_override is not None:
+            prio = self.priority_override
         t["prio"] = prio[t["tk"].to_numpy()]
-        t = t.sort_values(["ep", "prio", "leg"], kind="stable").drop(columns="prio").reset_index(drop=True)
+        if self.order_key_fn is None:
+            t = t.sort_values(["ep", "prio", "leg"], kind="stable").drop(columns="prio").reset_index(drop=True)
+        else:
+            t["okey"] = np.asarray(self.order_key_fn(ctx, t), dtype=float)
+            t = t.sort_values(["ep", "okey", "prio", "leg"], kind="stable").drop(columns=["prio", "okey"]).reset_index(drop=True)
         n_camp = ctx.p.n * sim.MAXE
         res = {}
         _tr = time.time()
@@ -403,10 +414,11 @@ class Engine:
                 t["fill"].to_numpy(float), t["st0"].to_numpy(float), t["xp"].to_numpy(np.int64),
                 t["xpx"].to_numpy(float), t["rsn"].to_numpy(np.int64), t["camp"].to_numpy(np.int64), paths, p.C,
                 ctx.t0, c["leg_risk"] / 100.0, c["camp_risk"] / 100.0, c["port_risk"] / 100.0, c["daily_risk"] / 100.0,
-                0.01, cm, n_camp)
+                0.01, cm, n_camp, self.no_cash)
         self.timings["replay"] = self.timings.get("replay", 0.0) + time.time() - _tr
         self.last_replay = res
-        eq, heat, inv_, nop, acc, shares, epx, xnet, pnl, rsk, skip_caps, skip_cash = res["net"]
+        eq, heat, inv_, nop, acc, shares, epx, xnet, pnl, rsk, skip_caps, skip_cash, status = res["net"]
+        self.last_candidates = t.assign(status=status)
         tr = t[acc].copy()
         tr["shares"], tr["epx"], tr["xnet"], tr["pnl"], tr["risk"] = (shares[acc], epx[acc], xnet[acc], pnl[acc],
                                                                        rsk[acc])

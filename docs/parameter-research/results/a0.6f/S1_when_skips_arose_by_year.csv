@@ -1,0 +1,20 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).
+year,candidates,filled,skipped_cash
+2000,10,10,0
+2001,13,13,0
+2002,18,16,2
+2003,41,28,13
+2004,76,38,38
+2005,53,38,15
+2006,74,27,47
+2007,85,46,39
+2008,21,21,0
+2009,23,16,7
+2010,123,36,87
+2011,106,40,65
+2012,106,37,69
+2013,172,40,132
+2014,175,44,131
+2015,70,45,25
+2016,151,47,102
+2017,211,44,167

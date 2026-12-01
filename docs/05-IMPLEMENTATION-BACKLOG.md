@@ -40,6 +40,10 @@
 Атрибуция убытков reference-конфигурации #9 (development 2000-2017) и проверка ценовых характеристик «качества» акций; protocol `pr-0.4` (`docs/parameter-research/protocol-pr-0.4.md`) утверждается PO до любых запусков (issue #20; ID #15 переименован в A0.6d).  
 *Acceptance:* результаты — evidence only, с manifest, hold-out 2018+ не открыт, survivorship явно помечен; ни один threshold не принят, ни один M-xxx/D-xxx не изменён.
 
+**A0.6f — Exit losses and cash-skip attribution**  
+Описательный разбор выходов и пропусков по cash у reference-конфигурации #9 (development 2000-2017) и 7 заранее зарегистрированных гипотез (4 альтернативных exit-модели из `pr-0.3` §3.7, 3 rank-only порядка входов в один bar); protocol `pr-0.5` (`docs/parameter-research/protocol-pr-0.5.md`) утверждён PO до запусков, результаты в `docs/parameter-research/results/a0.6f/` (issue #23).  
+*Acceptance:* результаты — evidence only (U0, survivorship-biased), с manifest и ссылкой на approval PO, hold-out 2018+ не открыт, бюджет запусков 125 не превышен; ни один threshold не принят, ни один M-xxx/D-xxx не изменён, ни одно правило выхода/порядка не принято.
+
 **A0.7 — Record D-017 research data source & environment**  
 Записать решение PO (G1 #5, Q1) как D-017 в `06-DECISIONS-TEMPLATE.md` и строку в `00` §17; D-015 остаётся OPEN (issue #11).  
 *Acceptance:* D-017 записан как ACCEPTED со всеми обязательными caveats согласно issue #11; статусы других D-xxx/M-xxx не изменены.
