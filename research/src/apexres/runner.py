@@ -218,6 +218,8 @@ class Engine:
         if trades is not None:
             h.update(pd.util.hash_pandas_object(trades, index=False).to_numpy().tobytes())
         man = self._manifest(spec, ctx, h.hexdigest(), time.time() - t_start)
+        # multiple-testing disclosure only: a per-process counter, order dependent, so NEVER part of output_hash
+        man["configs_evaluated_in_block_so_far"] = self.evaluated[spec["block"]]
         return {"manifest": man, "metrics": metrics, "trades": trades if keep_trades else None}
 
     def _manifest(self, spec, ctx, out_hash, secs):
@@ -309,8 +311,7 @@ class Engine:
                     cells[f"half{'AB'[hh]}"] = mt.event_cell(sel[sel["half"] == hh], horizon_cols, primary, SEED)
         n_all = len(df)
         return {"kind": kind, "events_total": n_all, "primary": primary, "cells": cells,
-                "exploratory_monthly": False, "configs_evaluated_in_block": self.evaluated.get(spec["block"], 0) + 1,
-                "label": LABEL}
+                "exploratory_monthly": False, "label": LABEL}
 
     def _windows_d(self, ctx):
         return self._fold_windows(DAILY_FOLDS)

@@ -95,3 +95,17 @@ def test_cost_sensitivity_net_not_better_than_gross(eng):
 def test_holdout_not_in_memory(eng):
     p = eng.context("split+dividend").p
     assert p.dates.max() <= pd.Timestamp("2017-12-31")
+
+
+def test_event_block_output_hash_independent_of_run_order(syn_snapshot):
+    """Same config -> same output_hash for P, B, F regardless of order / prior runs in the process."""
+    specs = {b: config.BLOCKS[b]() for b in ("P", "B", "F")}
+    iso = {b: Engine(syn_snapshot).run(specs[b][1])["manifest"]["output_hash"] for b in specs}
+    warm = Engine(syn_snapshot)
+    for b in ("F", "P", "B"):          # different order, extra prior runs of the same block
+        warm.run(specs[b][0])
+    for b in ("B", "F", "P"):
+        r = warm.run(specs[b][1])
+        assert r["manifest"]["output_hash"] == iso[b]
+        assert r["manifest"]["configs_evaluated_in_block_so_far"] == 2  # disclosed, not hashed
+    assert "configs_evaluated_in_block" not in warm.run(specs["P"][0])["metrics"]
