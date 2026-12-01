@@ -1,3 +1,4 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Read with pandas.read_csv(path, comment='#').
 month,index_return,ew_u0_return,median_stock_return,share_scored_negative,n_scored,reference_strategy_return,ew_selected_H1,ew_selected_H2,ew_selected_H3,ew_selected_H4,ew_selected_H5,ew_selected_H6
 2000-01,-0.05024243463299105,-0.029560917023544273,-0.0363637418177275,,0,0.0,,,,,,
 2000-04,-0.03008567756591407,0.010286412207376172,0.015624985242837175,0.4948453608247423,97,0.0032370483302397446,-0.04740595838040066,-0.01076161819114724,-0.01460462475996664,-0.026682953632260704,-0.014095332583748557,-0.03376526817895594

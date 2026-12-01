@@ -13,7 +13,7 @@ Evidence only. This report recommends no default, accepts no threshold, changes 
 - Protocol `pr-0.4` (rev. 2a), approved by the PO: https://github.com/vadimvvlasov/apex-investment-hub-app/issues/20#issuecomment-7302757853.
 - Snapshot `snap-20261201-aaa4b532` (sha256 re-verified at every engine start, no re-fetch). Sandbox code commit `9d72ced1a0c4fc52822076960069d07b4bc6a161`, `dirty` = ['False'].
 - **Reference reproduction: PASS.** Output hash `7e94ca28e474bb42458b3a07c37219914dafb49f9a038909caac66af73882e5c` equals the #9 hash `7e94ca28...82e5c`; A-repeat hash equal; all six filtered repeats equal their runs.
-- **Run accounting (disclosure).** 221 strategy runs in the final clean-tree batch (1 A-ref + 1 A-repeat + 1 A-gross + 6 + 6 + 6 filtered/repeat/2x-cost + 100 + 100 random). Outside that count: one cold reference run through the existing `bench` command before the driver existed (same hash; it was the hash-reproduction pre-check), one dirty-tree driver run of A-ref (discarded after the code was committed; same hash), and the integrity re-computations (feature re-runs on truncated panels, not strategy runs). No new configuration was evaluated outside pr-0.4 §6; the PO may judge whether these two extra executions of the same reference configuration matter for the 221 cap.
+- **Run accounting (disclosure).** 221 strategy runs in the final clean-tree batch (1 A-ref + 1 A-repeat + 1 A-gross + 6 + 6 + 6 filtered/repeat/2x-cost + 100 + 100 random). Outside that count: one cold reference run through the existing `bench` command before the driver existed (same hash; it was the hash-reproduction pre-check), one dirty-tree driver run of A-ref (discarded after the code was committed; same hash), and the integrity re-computations (feature re-runs on truncated panels, not strategy runs). No new configuration was evaluated outside pr-0.4 §6; the PO accepted these two extra executions of the same reference configuration as not a breach of the 221 cap (decision on the QA verdict, issue #20).
 
 ## 2. Part A: loss attribution of the reference run (no hypotheses)
 
@@ -57,7 +57,7 @@ Same 586 trades: gross P&L 649,629, net 426,398; costs 223,231 (34 % of gross P&
 | entry slippage | 55,840 | 25.0 % |
 | stop slippage | 55,062 | 24.7 % |
 
-Net CAGR 2.00 %; gross CAGR of the same trades 3.41 %; separate zero-cost run (A-gross, may size and select slightly differently): CAGR 3.41 %, 587 trades, max drawdown -33.46 %. Costs cut about 1.4 percentage points of CAGR; they do not explain the gap to the benchmarks (S&P 500 TR 5.41 %, equal-weight U0 18.09 %).
+Net CAGR 2.00 %; zero-cost re-run (A-gross: cost multiplier 0, a separate run that sizes and selects slightly differently; it is not a replay of the 586 reference trades, whose own gross P&L is smaller): CAGR 3.41 %, 587 trades, max drawdown -33.46 %. Costs cut about 1.4 percentage points of CAGR; they do not explain the gap to the benchmarks (S&P 500 TR 5.41 %, equal-weight U0 18.09 %).
 
 ### A3 By year and by regime (regime diagnostic only)
 
@@ -113,20 +113,20 @@ Share of days with an open position 90.4 %; mean share of capital invested 64.5 
 |---|---|---|---|
 | trades | 586 | 586 | True |
 | net CAGR % | 2 | 2 | True |
-| gross CAGR % (zero-cost replay of the same trades) | 3.41 | 3.41 | True |
+| gross CAGR % (zero-cost re-run A-gross 587 trades) | 3.41 | 3.41 | True |
 | top-5 share of net P&L % | 84.5 | 84.5 | True |
 
 All four figures tie out exactly (it is the same run, same hash).
 
 ### §2a Worst index months (descriptive; not a hypothesis, not in the 12 tests)
 
-Worst 10 % = 22 months (**always `insufficient sample`**, as clarified in pr-0.4 rev. 2a); worst 20 % = 43 months. Full tables with index, equal-weight U0, median stock, share of scored stocks with a negative return, reference-strategy return and the equal-weight return of each selected set: `A_worst_10pct_months.csv`, `A_worst_20pct_months.csv`, all months `A_months_all.csv`. Months in which no stock was scored show empty cells (index window rule, section 3). In the worst 10 % months the reference strategy lost 5.5 % in 2008-01, 5.4 % in 2008-06, 4.9 % in 2008-09 and 7.6 % in 2015-08 and was close to flat in several 2001-2002 and 2008-2009 months (it was out of the market).
+Worst 10 % = 22 months (**always `insufficient sample`**, as clarified in pr-0.4 rev. 2a); worst 20 % = 43 months. Full tables with index, equal-weight U0, median stock, share of scored stocks with a negative return, reference-strategy return and the equal-weight return of each selected set: `A_worst_10pct_months.csv`, `A_worst_20pct_months.csv`, all months `A_months_all.csv`. Months in which no stock was scored (n_scored = 0) show empty cells in the selected-set columns (`ew_selected_H1`..`H6`); this applies to three of the four worst-10 % months quoted below (2008-01, 2008-06, 2015-08). In the worst 10 % months the reference strategy lost 5.5 % in 2008-01, 5.4 % in 2008-06, 4.9 % in 2008-09 and 7.6 % in 2015-08 and was close to flat in several 2001-2002 and 2008-2009 months (it was out of the market).
 
 ## 3. Part B: price-derived stock quality (pre-registered H1-H6)
 
 ### 3.1 Instrument availability and a consequence of the approved scoring rule
 
-Per decision date (216 month-ends, `B_availability_per_decision_date.csv`): number of U0 instruments with data, eligible, scored, unknown (with reason). Scored instruments range from 10 (smallest non-zero month) to 348; in January 2000 only 68 instruments are scored (10-year history, liquidity and trend eligibility on a survivor list). **64 of 216 decision months have zero scored instruments** because the S&P 500 TR had fewer than 12 down months in the trailing 36 (pr-0.4 §3.1 minimum-down-months rule; e.g. 2005-07, 2006-02, 2013-07..2013-12, 2014-05..2015-11, 2017-07..2017-12). By the approved rule these instruments are `unknown`, excluded and never passed. Consequence: **every filtered and random-subset strategy run is blocked from new entries in those months** (about 30 % of the development period), the 10-year-history eligibility already thins the early years, and the unfiltered reference (A-ref) is not blocked. This is the protocol working as written, not an implementation choice; it makes the filtered strategies not like-for-like with A-ref (the random controls share the blocking and are the fair comparison). Raised as an open question.
+Per decision date (216 month-ends, `B_availability_per_decision_date.csv`): number of U0 instruments with data, eligible, scored, unknown (with reason). Scored instruments range from 10 (smallest non-zero month) to 348; in January 2000 only 68 instruments are scored (10-year history, liquidity and trend eligibility on a survivor list). **64 of 216 decision months have zero scored instruments** because the S&P 500 TR had fewer than 12 down months in the trailing 36 (pr-0.4 §3.1 minimum-down-months rule; the blocked months are 2005-07, 2005-09, **2005-12..2008-01 (26 months in a row, the longest block)**, 2008-04, 2008-05, 2012-02, 2012-03, 2013-05..2013-12, 2014-05..2015-08, 2015-10, 2015-11 and 2017-07..2017-12). By the approved rule these instruments are `unknown`, excluded and never passed. Consequence: **every filtered and random-subset strategy run is blocked from new entries in those months** (about 30 % of the development period), the 10-year-history eligibility already thins the early years, and the unfiltered reference (A-ref) is not blocked. This is the protocol working as written, not an implementation choice; 64 of 216 months (29.6 %) are blocked, so the filtered runs are **not like-for-like with A-ref**: the filtered-vs-A-ref CAGR comparison is not a clean test of the filter (the random controls share the blocking and are the fair comparison). A re-run would need a revised, pre-registered 'market decline' definition in a new protocol before any run (PO decision: no pr-0.5 now).
 
 ### 3.2 Event study: selected tercile vs rest (O1, O2), 12 primary tests
 
@@ -203,7 +203,7 @@ Raw record: `integrity.json`.
 
 ## 6. Interpretations, limitations and open points (none changes a pr-0.4 number)
 
-1. **Minimum-down-months rule blocks 64 of 216 months** (section 3.1). Pre-registered, executed as written. PO decision needed whether a revised definition (pr-0.5) is wanted; no run outside pr-0.4 was made.
+1. **Minimum-down-months rule blocks 64 of 216 months** (section 3.1). Longest block 2005-12..2008-01 (26 months). Pre-registered, executed as written; the filtered runs are not like-for-like with A-ref. PO decision: no pr-0.5 now. If the quality selection is re-run later (e.g. on the #16 universe), the 'market decline' definition must be revised and pre-registered in a new protocol before any run. No run outside pr-0.4 was made.
 2. **Event-level `concentrated` (pr-0.4 §3.3 e) is not defined for event studies.** Applied the §5.4 rule to the selected group's summed excess return (top-5 instruments > 50 %). The strategy-run `concentrated` flag is shown separately and was not used for the verdict. Verdicts would be 'not supported' for every hypothesis under either reading, because (a) fails for all six.
 3. **Selected-set size** = ceil(n/3) of scored instruments per date; ties by instrument index.
 4. **Benchmark base.** `^SP500TR` in the snapshot is close-only (open = high = low = close). Forward excess = stock (open of the first bar after the decision month-end to close at the end of month +12) minus TR (close at the decision date to close at month +12). The first forward month of O2 uses the stock's first open; index months are close to close.
@@ -212,7 +212,8 @@ Raw record: `integrity.json`.
 7. **Exits.** Only close-below-stop and end-of-data exits occur in the reference; 10 end-of-data positions carry 62 % of net P&L.
 8. **Reference at 2x costs** was not re-run here (block K of #9: 0.64 % net CAGR).
 9. **Quality evidence is price-derived only** (D-014 `no`); no fundamentals.
-10. Run accounting disclosure in section 1 (two extra executions of the same reference configuration outside the 221).
+10. Run accounting disclosure in section 1 (two extra executions of the same reference configuration outside the 221; accepted by the PO).
+11. **Post-run code changes (QA round, no effect on results).** `report.py`, `attribution.py` (one label string) and `integrity.py` (the hold-out guard probe now calls `load_panel` on a non-existent snapshot path, so it cannot read hold-out data even if the guard regressed) changed after the run commit; the CSV notice line and wording fixes were applied to the result files. No run, number, verdict or hash changed; `bench` re-run on the reference reproduces `7e94ca28...82e5c`, and the integrity checks were re-run (all PASS).
 
 ## 7. Citation verification (PO answer 9)
 
@@ -222,6 +223,6 @@ Raw record: `integrity.json`.
 
 ## 8. Files
 
-`analysis.json` (all numbers), `A_*.csv` (Part A and worst-month tables), `B_*.csv` (tests, folds, years, sensitivity fractions, availability, strategies), `integrity.json`, `run_index.csv`, `manifests.jsonl` (full §6.2 manifest of all 221 runs). Raw data, snapshots, per-run trades and equity stay in the gitignored `research/data` and `research/runs`.
+Every result CSV starts with a one-line comment (`# RESEARCH - optimistic, survivorship-biased ...`); skip it when reading (`pandas.read_csv(path, skiprows=1)`). No manifest or hash covers the CSV files (manifests hash run outputs, not these tables). `analysis.json` (all numbers), `A_*.csv` (Part A and worst-month tables), `B_*.csv` (tests, folds, years, sensitivity fractions, availability, strategies), `integrity.json`, `run_index.csv`, `manifests.jsonl` (full §6.2 manifest of all 221 runs). Raw data, snapshots, per-run trades and equity stay in the gitignored `research/data` and `research/runs`.
 
 Reproduce (from `research/`): `uv sync`; `uv run python -m apexres.a06c.cli run`; `... integrity --out ...`; `... analyse --out ...`; `... report --out ...` (needs the frozen snapshot, not committed).

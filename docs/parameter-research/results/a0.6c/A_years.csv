@@ -1,3 +1,4 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Read with pandas.read_csv(path, comment='#').
 year,strategy_net_return,sp500_tr_return,ew_u0_return,trades_entered,net_pnl_entered,expectancy_r,win_rate
 2000,0.07166612499999991,-0.0910408761621635,0.2596482181475608,10,1145.2613680186842,insufficient sample,insufficient sample
 2001,-0.0905346686217221,-0.11886011811927333,0.21259767398832286,13,-45811.31453002028,insufficient sample,insufficient sample

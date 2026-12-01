@@ -16,6 +16,25 @@ FORK = ("The reference configuration and this analysis follow from earlier resul
 BANNER = "> **RESEARCH — optimistic, survivorship-biased; not product data.** U0 = current S&P 500 and S&P MidCap 400 constituents on the snapshot date."
 
 
+CSV_NOTICE = ("# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, "
+              "not product data, not an estimate of live performance. Skip this first line when reading, e.g. pandas.read_csv(path, skiprows=1).")
+
+
+def stamp_csvs(o: Path) -> None:
+    """Idempotently put the survivorship notice as the first line of every result CSV (no manifest hashes these files)."""
+    for f in sorted(o.glob("*.csv")):
+        t = f.read_text()
+        if not t.startswith("#"):
+            f.write_text(CSV_NOTICE + "\n" + t)
+
+
+def read_results_csv(path: Path) -> pd.DataFrame:
+    """Read a result CSV with or without the notice line (column names may contain '#', so no comment character is used)."""
+    with path.open() as fh:
+        skip = 1 if fh.readline().startswith("# RESEARCH") else 0
+    return pd.read_csv(path, skiprows=skip)
+
+
 def md(df: pd.DataFrame, fmt: dict | None = None) -> str:
     fmt = fmt or {}
     cols = list(df.columns)
@@ -37,6 +56,7 @@ def pc(x, d=2):
 
 def main(out: str) -> int:
     o = Path(out)
+    stamp_csvs(o)
     a = json.loads((o / "analysis.json").read_text())
     ig = json.loads((o / "integrity.json").read_text())
     rd = out_dir()
@@ -65,14 +85,14 @@ def main(out: str) -> int:
          f"- **Reference reproduction: PASS.** Output hash `{a['hash_checks']['A-ref']}` equals the #9 hash `7e94ca28...82e5c`; A-repeat hash equal; all six filtered repeats equal their runs.",
          "- **Run accounting (disclosure).** 221 strategy runs in the final clean-tree batch (1 A-ref + 1 A-repeat + 1 A-gross + 6 + 6 + 6 filtered/repeat/2x-cost + 100 + 100 random). "
          "Outside that count: one cold reference run through the existing `bench` command before the driver existed (same hash; it was the hash-reproduction pre-check), one dirty-tree driver run of A-ref (discarded after the code was committed; same hash), "
-         "and the integrity re-computations (feature re-runs on truncated panels, not strategy runs). No new configuration was evaluated outside pr-0.4 §6; the PO may judge whether these two extra executions of the same reference configuration matter for the 221 cap.", "",
+         "and the integrity re-computations (feature re-runs on truncated panels, not strategy runs). No new configuration was evaluated outside pr-0.4 §6; the PO accepted these two extra executions of the same reference configuration as not a breach of the 221 cap (decision on the QA verdict, issue #20).", "",
          "## 2. Part A: loss attribution of the reference run (no hypotheses)", ""]
-    A1 = pd.read_csv(o / "A_funnel.csv")
+    A1 = read_results_csv(o / "A_funnel.csv")
     L += ["### A1 Signal funnel", "", md(A1), "",
           "P&L exists only for filled trades. Of 1,528 entry candidates only 586 were filled: 939 were skipped because no cash was free (the strategy is on average 64.5 % invested, 16 positions at the peak) and 3 by risk caps. "
           "Which candidates get a slot is therefore decided by the order of arrival, not by quality.", "",
           "Exit types (exit model 1 with close-based trigger: only 'close below stop' and 'end of data' can occur; zero cells are shown as `insufficient sample`, not as zero):", "",
-          md(pd.read_csv(o / "A_exits.csv")), "",
+          md(read_results_csv(o / "A_exits.csv")), "",
           "Ten positions still open at the end of the data (2017-12-29) are marked to the last close and carry about 264 k of the 426 k net P&L (62 %).", ""]
     L += ["### A2 Gross vs net", "",
           f"Same 586 trades: gross P&L {cs['gross_pnl']:,.0f}, net {cs['net_pnl']:,.0f}; costs {cs['total_costs']:,.0f} ({100 * cs['total_costs'] / cs['gross_pnl']:.0f} % of gross P&L), exact decomposition from logged per-trade fields (residual {cs['max_abs_residual']:.1e}):", "",
@@ -80,36 +100,36 @@ def main(out: str) -> int:
     for k, n in (("commission", "commission (both sides)"), ("half_spread", "half-spread (both sides)"), ("entry_slippage", "entry slippage"), ("stop_slippage", "stop slippage")):
         L.append(f"| {n} | {cs[k]:,.0f} | {100 * cs[k] / cs['total_costs']:.1f} % |")
     g = A["gross_zero_cost_run"]
-    L += ["", f"Net CAGR {pc(A['net']['cagr'])}; gross CAGR of the same trades {pc(A['gross_same_trades_cagr'])}; separate zero-cost run (A-gross, may size and select slightly differently): "
+    L += ["", f"Net CAGR {pc(A['net']['cagr'])}; zero-cost re-run (A-gross: cost multiplier 0, a separate run that sizes and selects slightly differently; it is not a replay of the 586 reference trades, whose own gross P&L is smaller): "
           f"CAGR {pc(g['cagr'])}, {g['trades']} trades, max drawdown {pc(g['max_dd'])}. Costs cut about 1.4 percentage points of CAGR; they do not explain the gap to the benchmarks (S&P 500 TR 5.41 %, equal-weight U0 18.09 %).", "",
-          "### A3 By year and by regime (regime diagnostic only)", "", md(pd.read_csv(o / "A_years.csv"), {"year": "{:.0f}"}), "",
-          md(pd.read_csv(o / "A_regime.csv")), "",
+          "### A3 By year and by regime (regime diagnostic only)", "", md(read_results_csv(o / "A_years.csv"), {"year": "{:.0f}"}), "",
+          md(read_results_csv(o / "A_regime.csv")), "",
           "Years with < 30 trades show `insufficient sample` for expectancy and win rate. The strategy lost money in 2001, 2002, 2004, 2007, 2008, 2015 and trailed S&P 500 TR in most up years.", ""]
     c = A["concentration"]
     L += ["### A4 Concentration", "",
           f"Top-1 instrument {c['top1_instrument']} = {pc(c['top1_share'], 1)} of net P&L; top-5 ({', '.join(c['top5_instruments'])}) = {pc(c['top5_share'], 1)} (`concentrated`, > 50 %); "
           f"top 10 % of trades ({c['top10pct_trades_n']}) = {pc(c['top10pct_trades_share'], 0)} of net P&L (the remaining trades lose in total). Expectancy R without top-1 / top-5 instruments: {c['expectancy_r_without_top1']:.4f} / {c['expectancy_r_without_top5']:.4f}. Instruments traded: {c['instruments_traded']}.", "",
-          "### A5 MFE vs realised", "", md(pd.read_csv(o / "A_mfe.csv")), "",
+          "### A5 MFE vs realised", "", md(read_results_csv(o / "A_mfe.csv")), "",
           "The average trade reached +1.36 R at its best and finished at +0.10 R (about 93 % of the maximum favourable excursion is given back; descriptive ratio, no threshold). Losers carry a median MFE of 0.43 R before being stopped out.", ""]
     e = A["exposure"]
     L += ["### A6 Exposure", "", f"Share of days with an open position {pc(e['exposure_time_pct'], 1)}; mean share of capital invested {pc(e['exposure_capital_mean'], 1)}; concurrent positions mean {e['concurrent_mean']:.1f}, max {e['concurrent_max']}; mean / max open risk (heat) {pc(e['heat_mean'])} / {pc(e['heat_max'])}.", "",
-          "### A7 Tie-out to the #9 report", "", md(pd.read_csv(o / "A_tie.csv")), "",
+          "### A7 Tie-out to the #9 report", "", md(read_results_csv(o / "A_tie.csv")), "",
           "All four figures tie out exactly (it is the same run, same hash).", "",
           "### §2a Worst index months (descriptive; not a hypothesis, not in the 12 tests)", "",
           "Worst 10 % = 22 months (**always `insufficient sample`**, as clarified in pr-0.4 rev. 2a); worst 20 % = 43 months. Full tables with index, equal-weight U0, median stock, share of scored stocks with a negative return, reference-strategy return and the equal-weight return of each selected set: "
-          "`A_worst_10pct_months.csv`, `A_worst_20pct_months.csv`, all months `A_months_all.csv`. Months in which no stock was scored show empty cells (index window rule, section 3). "
+          "`A_worst_10pct_months.csv`, `A_worst_20pct_months.csv`, all months `A_months_all.csv`. Months in which no stock was scored (n_scored = 0) show empty cells in the selected-set columns (`ew_selected_H1`..`H6`); this applies to three of the four worst-10 % months quoted below (2008-01, 2008-06, 2015-08). "
           "In the worst 10 % months the reference strategy lost 5.5 % in 2008-01, 5.4 % in 2008-06, 4.9 % in 2008-09 and 7.6 % in 2015-08 and was close to flat in several 2001-2002 and 2008-2009 months (it was out of the market).", ""]
     # Part B
     av = a["availability_summary"]
     L += ["## 3. Part B: price-derived stock quality (pre-registered H1-H6)", "",
           "### 3.1 Instrument availability and a consequence of the approved scoring rule", "",
           f"Per decision date (216 month-ends, `B_availability_per_decision_date.csv`): number of U0 instruments with data, eligible, scored, unknown (with reason). Scored instruments range from {av['min_scored_nonzero']} (smallest non-zero month) to {av['max_scored']}; in January 2000 only 68 instruments are scored (10-year history, liquidity and trend eligibility on a survivor list). "
-          f"**{av['months_with_zero_scored']} of 216 decision months have zero scored instruments** because the S&P 500 TR had fewer than 12 down months in the trailing 36 (pr-0.4 §3.1 minimum-down-months rule; e.g. 2005-07, 2006-02, 2013-07..2013-12, 2014-05..2015-11, 2017-07..2017-12). "
-          "By the approved rule these instruments are `unknown`, excluded and never passed. Consequence: **every filtered and random-subset strategy run is blocked from new entries in those months** (about 30 % of the development period), the 10-year-history eligibility already thins the early years, and the unfiltered reference (A-ref) is not blocked. This is the protocol working as written, not an implementation choice; it makes the filtered strategies not like-for-like with A-ref (the random controls share the blocking and are the fair comparison). Raised as an open question.", "",
+          f"**{av['months_with_zero_scored']} of 216 decision months have zero scored instruments** because the S&P 500 TR had fewer than 12 down months in the trailing 36 (pr-0.4 §3.1 minimum-down-months rule; the blocked months are 2005-07, 2005-09, **2005-12..2008-01 (26 months in a row, the longest block)**, 2008-04, 2008-05, 2012-02, 2012-03, 2013-05..2013-12, 2014-05..2015-08, 2015-10, 2015-11 and 2017-07..2017-12). "
+          "By the approved rule these instruments are `unknown`, excluded and never passed. Consequence: **every filtered and random-subset strategy run is blocked from new entries in those months** (about 30 % of the development period), the 10-year-history eligibility already thins the early years, and the unfiltered reference (A-ref) is not blocked. This is the protocol working as written, not an implementation choice; 64 of 216 months (29.6 %) are blocked, so the filtered runs are **not like-for-like with A-ref**: the filtered-vs-A-ref CAGR comparison is not a clean test of the filter (the random controls share the blocking and are the fair comparison). A re-run would need a revised, pre-registered 'market decline' definition in a new protocol before any run (PO decision: no pr-0.5 now).", "",
           "### 3.2 Event study: selected tercile vs rest (O1, O2), 12 primary tests", "",
           "O1 = median forward 12-month excess return vs S&P 500 TR, selected minus rest (hypothesis: > 0). O2 = pooled forward downside capture, selected minus rest (hypothesis: < 0). "
           "p-values: one-sided instrument-clustered bootstrap (2000 resamples, seed 20261201, percentile tail probability, floor 1/2001); adjusted over all 12 p-values.", ""]
-    t = pd.read_csv(o / "B_tests.csv")
+    t = read_results_csv(o / "B_tests.csv")
     L += [md(t, {"estimate": "{:.4f}", "ci95_low": "{:.4f}", "ci95_high": "{:.4f}", "p_raw": "{:.4f}", "p_BH": "{:.4f}", "p_BY": "{:.4f}", "p_Bonferroni": "{:.4f}"}), "",
           "### 3.3 Verdicts (pre-registered rule, pr-0.4 §3.3 a-e)", "",
           "| H | selected n / rest n pairs | median excess sel / rest | O1 | O2 | (a) BH | (a) BY + Bonf. | (b) O2 dir. | (c) folds O1>0 | (d) > random p95 | (e) not conc. and CI > 0 | verdict |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -152,7 +172,7 @@ def main(out: str) -> int:
           "| Scope: code only under `research/**`; no import from or to production code (unit test) | PASS |", "",
           "Raw record: `integrity.json`.", "",
           "## 6. Interpretations, limitations and open points (none changes a pr-0.4 number)", "",
-          "1. **Minimum-down-months rule blocks 64 of 216 months** (section 3.1). Pre-registered, executed as written. PO decision needed whether a revised definition (pr-0.5) is wanted; no run outside pr-0.4 was made.",
+          "1. **Minimum-down-months rule blocks 64 of 216 months** (section 3.1). Longest block 2005-12..2008-01 (26 months). Pre-registered, executed as written; the filtered runs are not like-for-like with A-ref. PO decision: no pr-0.5 now. If the quality selection is re-run later (e.g. on the #16 universe), the 'market decline' definition must be revised and pre-registered in a new protocol before any run. No run outside pr-0.4 was made.",
           "2. **Event-level `concentrated` (pr-0.4 §3.3 e) is not defined for event studies.** Applied the §5.4 rule to the selected group's summed excess return (top-5 instruments > 50 %). The strategy-run `concentrated` flag is shown separately and was not used for the verdict. Verdicts would be 'not supported' for every hypothesis under either reading, because (a) fails for all six.",
           "3. **Selected-set size** = ceil(n/3) of scored instruments per date; ties by instrument index.",
           "4. **Benchmark base.** `^SP500TR` in the snapshot is close-only (open = high = low = close). Forward excess = stock (open of the first bar after the decision month-end to close at the end of month +12) minus TR (close at the decision date to close at month +12). The first forward month of O2 uses the stock's first open; index months are close to close.",
@@ -161,13 +181,14 @@ def main(out: str) -> int:
           "7. **Exits.** Only close-below-stop and end-of-data exits occur in the reference; 10 end-of-data positions carry 62 % of net P&L.",
           "8. **Reference at 2x costs** was not re-run here (block K of #9: 0.64 % net CAGR).",
           "9. **Quality evidence is price-derived only** (D-014 `no`); no fundamentals.",
-          "10. Run accounting disclosure in section 1 (two extra executions of the same reference configuration outside the 221).", "",
+          "10. Run accounting disclosure in section 1 (two extra executions of the same reference configuration outside the 221; accepted by the PO).",
+          "11. **Post-run code changes (QA round, no effect on results).** `report.py`, `attribution.py` (one label string) and `integrity.py` (the hold-out guard probe now calls `load_panel` on a non-existent snapshot path, so it cannot read hold-out data even if the guard regressed) changed after the run commit; the CSV notice line and wording fixes were applied to the result files. No run, number, verdict or hash changed; `bench` re-run on the reference reproduces `7e94ca28...82e5c`, and the integrity checks were re-run (all PASS).", "",
           "## 7. Citation verification (PO answer 9)", "",
           "- Benjamini, Hochberg (1995), J. Royal Statistical Society B 57(1), 289-300: the title is **'Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing'** (confirmed from several bibliographic records on 2026-12-01; Benjamini's 2010 retrospective cites an informal variant 'a new and powerful approach to multiple comparisons', which is not the published title). Primary text not read.",
           "- Ang, Chen, Xing, 'Downside Risk', Review of Financial Studies **19(4)**, 1191-1239 (2006): confirmed on the NBER page (w11824) on 2026-12-01.",
           "- The '~1.4 %/yr' survivorship figure (Elton, Gruber, Blake 1996, RFS 9(4), 1097-1120): **not verified** (the abstract and records seen give no annual figure); stays dropped and is not cited.", "",
           "## 8. Files", "",
-          "`analysis.json` (all numbers), `A_*.csv` (Part A and worst-month tables), `B_*.csv` (tests, folds, years, sensitivity fractions, availability, strategies), `integrity.json`, `run_index.csv`, `manifests.jsonl` (full §6.2 manifest of all 221 runs). Raw data, snapshots, per-run trades and equity stay in the gitignored `research/data` and `research/runs`.", "",
+          "Every result CSV starts with a one-line comment (`# RESEARCH - optimistic, survivorship-biased ...`); skip it when reading (`pandas.read_csv(path, skiprows=1)`). No manifest or hash covers the CSV files (manifests hash run outputs, not these tables). `analysis.json` (all numbers), `A_*.csv` (Part A and worst-month tables), `B_*.csv` (tests, folds, years, sensitivity fractions, availability, strategies), `integrity.json`, `run_index.csv`, `manifests.jsonl` (full §6.2 manifest of all 221 runs). Raw data, snapshots, per-run trades and equity stay in the gitignored `research/data` and `research/runs`.", "",
           "Reproduce (from `research/`): `uv sync`; `uv run python -m apexres.a06c.cli run`; `... integrity --out ...`; `... analyse --out ...`; `... report --out ...` (needs the frozen snapshot, not committed).", ""]
     (o / "README.md").write_text("\n".join(L))
     print("report written")

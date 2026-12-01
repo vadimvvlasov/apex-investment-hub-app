@@ -641,6 +641,6 @@
  "holdout_guard": "ok: loading past 2017-12-31 raises PermissionError",
  "last_monthly_bar_used": "2017-12-29",
  "completed_bars_only": true,
- "seconds": 154.3,
+ "seconds": 145.7,
  "ok": true
 }

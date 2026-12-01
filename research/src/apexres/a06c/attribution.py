@@ -184,6 +184,6 @@ def worst_months(ctx, inp, eq: np.ndarray) -> dict:
 def tie_out(metrics: dict, conc: dict, cost: dict, n_trades: int) -> pd.DataFrame:
     w = metrics["windows"]["dev"]
     ref = [("trades", 586, n_trades), ("net CAGR %", 2.00, round(100 * w["net"]["cagr"], 2)),
-           ("gross CAGR % (zero-cost replay of the same trades)", 3.41, round(100 * w["gross_cagr_total"]["cagr"], 2)),
+           ("gross CAGR % (zero-cost re-run A-gross 587 trades)", 3.41, round(100 * w["gross_cagr_total"]["cagr"], 2)),
            ("top-5 share of net P&L %", 84.5, round(100 * conc["top5_share"], 1))]
     return pd.DataFrame([{"item": a, "#9 report": b, "this run": c, "match": bool(b == c)} for a, b, c in ref])

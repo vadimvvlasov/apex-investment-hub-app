@@ -224,3 +224,15 @@ def test_forward_outcome_starts_at_next_bar_and_eventstudy_smoke(syn_snapshot):
     res = partb.run_event_study(inp, n_boot=30, n_draws=5)
     for h, e in res["hypotheses"].items():
         assert e["verdict"]["label"] in ("insufficient sample", "not supported", "weak evidence", "evidence consistent with H")
+
+
+def test_csv_survivorship_notice_is_idempotent_and_readable(tmp_path):
+    from apexres.a06c import report
+    f = tmp_path / "t.csv"
+    f.write_text("a,b\n1,2\n")
+    report.stamp_csvs(tmp_path)
+    report.stamp_csvs(tmp_path)
+    assert f.read_text().count("survivorship-biased") == 1
+    df = report.read_results_csv(f)
+    assert list(df.columns) == ["a", "b"] and len(df) == 1
+    assert list(pd.read_csv(f, skiprows=1).columns) == ["a", "b"]

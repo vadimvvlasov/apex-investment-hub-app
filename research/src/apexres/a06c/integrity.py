@@ -100,10 +100,13 @@ def main(out: str) -> int:
     res["panel_end"] = str(ctx.p.dates[-1].date())
     res["holdout_not_loaded"] = bool(ctx.p.dates[-1] <= DEV_END)
     try:
-        load_panel(eng.snapshot_dir, "split+dividend", end=DEV_END + pd.Timedelta(days=1), check_hash=False)
+        # non-existent path: if the guard ever regressed, the call fails on the missing file and no data is read
+        load_panel(SNAPSHOTS / "__guard_probe_does_not_exist__", "split+dividend", end=DEV_END + pd.Timedelta(days=1), check_hash=False)
         res["holdout_guard"] = "FAIL: loading past dev end was allowed"
     except PermissionError:
         res["holdout_guard"] = "ok: loading past 2017-12-31 raises PermissionError"
+    except OSError:
+        res["holdout_guard"] = "FAIL: guard did not raise before touching the (non-existent) probe path"
     res["last_monthly_bar_used"] = str(ctx.mo.end_dates[-1].date())
     res["completed_bars_only"] = bool(ctx.mo.periods[-1].end_time.normalize() <= DEV_END)
     res["seconds"] = round(time.time() - t0, 1)

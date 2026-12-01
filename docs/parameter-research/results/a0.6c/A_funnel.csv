@@ -1,3 +1,4 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Read with pandas.read_csv(path, comment='#').
 stage,count
 instrument-months in development period (U0 with a month-end bar),146115
 "... eligible point-in-time (history, ADV, close > SMA200)",44517
