@@ -1,0 +1,6 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Read with pandas.read_csv(path, comment='#').
+item,#9 report,this run,match
+trades,586.0,586.0,True
+net CAGR %,2.0,2.0,True
+gross CAGR % (zero-cost re-run A-gross 587 trades),3.41,3.41,True
+top-5 share of net P&L %,84.5,84.5,True

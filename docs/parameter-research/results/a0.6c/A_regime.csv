@@ -1,0 +1,4 @@
+# RESEARCH - optimistic, survivorship-biased (U0 = current S&P 500 + S&P MidCap 400 constituents); upper bound, not product data, not an estimate of live performance. Read with pandas.read_csv(path, comment='#').
+regime_at_entry,trades,net_pnl,expectancy_r,win_rate,median_trade_return_pct
+"bull (S&P 500 close > weekly SMA200), diagnostic",471,436555.20081790426,0.11977099071950673,0.38004246284501064,-2.3460310083775067
+"not bull, diagnostic",115,-10157.47194248293,0.007244596962518885,0.41739130434782606,-2.658776288535727
