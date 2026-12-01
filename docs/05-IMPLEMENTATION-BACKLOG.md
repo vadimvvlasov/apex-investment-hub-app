@@ -48,6 +48,10 @@
 Описательный разбор экспозиции и простоя капитала reference-конфигурации #9 (development 2000-2017), декомпозиция reference -> relaxed-cash -> buy-and-hold U0 и 2 заранее зарегистрированные гипотезы по `risk_per_leg_pct` (H-G1: 0.5 % против 1 %, H-G2: 2 % против 1 %, значения из `pr-0.3` §3.8) с контролями buy-and-hold U0 и 100 random-subset draws на плечо; protocol `pr-0.6` (`docs/parameter-research/protocol-pr-0.6.md`) утверждён PO до запусков, результаты в `docs/parameter-research/results/a0.6g/` (issue #25).  
 *Acceptance:* результаты — evidence only (U0, survivorship-biased, «upper bound, not a rule» для relaxed-cash и изменённой экспозиции), с manifest и ссылкой на approval PO, hold-out 2018+ не открыт, бюджет запусков 209 не превышен; ни один threshold не принят, ни один M-xxx/D-xxx не изменён (D-010 / D-011 остаются OPEN), ни одно правило sizing/экспозиции/лимитов не принято.
 
+**A0.6i — Evaluate survivorship-free research dataset (Option B, free sources only)**  
+Оценка бесплатных источников для survivorship-free / survivorship-reduced research-датасета (protocol §7 Option B): цены с delisted names, исторический состав S&P 500 и S&P 400 по датам, лицензии и ToS, fit и effort, decision brief для нового D-018; только публичные страницы, без аккаунтов, ключей и скачивания данных; deliverable `docs/parameter-research/option-b/README.md` (issue #16). Решение PO записывается в A0.6k (#27), snapshot и re-runs — A0.6l (#28).  
+*Acceptance:* критерии прослежены до spec refs; каждая ячейка таблицы кандидатов с URL и датой доступа или `not stated publicly`; D-018 brief с `APEX-PROPOSAL` (не решение); D-015 / D-017 не изменены, ни один threshold не принят, ни один M-xxx/D-xxx не изменён.
+
 **A0.7 — Record D-017 research data source & environment**  
 Записать решение PO (G1 #5, Q1) как D-017 в `06-DECISIONS-TEMPLATE.md` и строку в `00` §17; D-015 остаётся OPEN (issue #11).  
 *Acceptance:* D-017 записан как ACCEPTED со всеми обязательными caveats согласно issue #11; статусы других D-xxx/M-xxx не изменены.
