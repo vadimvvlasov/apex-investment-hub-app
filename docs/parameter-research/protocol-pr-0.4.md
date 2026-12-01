@@ -108,7 +108,11 @@ Reported next to Part A: the worst 10 % and the worst 20 % of S&P 500 TR monthly
 (2000-2017; both cut-offs reported, no choice between them is made), listing for each month: date, index return,
 equal-weight U0 return, median stock return, share of scored instruments with a negative return, and the return of the
 reference strategy and of each selected tercile (Part B) in that month. Counts below 30 are shown as
-`insufficient sample` (§4.4). These months overlap with the index-down months of pr-0.4 §3.1 but do not replace
+`insufficient sample` (§4.4). **Clarification (PO approval condition):** the worst-10 % table covers about 22 months
+(10 % of about 216 development months), which is below the 30 limit of §4.4, so it **always carries the
+`insufficient sample` flag**; it is a descriptive table with a small-n warning, not a suppressed one, and the flag is
+shown next to every aggregate in it. The worst-20 % table (about 43 months) is evaluated against the limit normally.
+No new threshold is introduced. These months overlap with the index-down months of pr-0.4 §3.1 but do not replace
 them.
 
 ## pr-0.4 §3. Part B — price-derived stock quality (pre-registered hypotheses)
@@ -291,3 +295,4 @@ protocol itself stays unapproved until the PO approves `pr-0.4` by name.
 |---|---|---|
 | `pr-0.4` | 2026-12-01 | New (A0.6c, issue #20): research sources, Part A attribution tables, hypotheses H1-H6, characteristics C1-C5, definitions of market decline / outperform, multiple-testing plan, integrity additions, survivorship controls, run budget 221. `pr-0.3` unchanged. No threshold accepted, no M-xxx upgraded, no D-xxx closed. |
 | `pr-0.4` rev. 2 | 2026-12-01 | Docs only, no run: PO answers to §8 applied (worst-months table §2a, availability per date, sensitivity-only tercile fractions, "weak evidence" label for BH-only passes, forking-path wording, §8 closed) and QA notes (L6 sign caveat, BH/O2 p-value handling, H5 claim removed, fold rule aligned to Monthly 2 of 3, unverified figures dropped). Test count, budget (221) and hypotheses unchanged. |
+| `pr-0.4` rev. 2a | 2026-12-01 | Docs only: §2a clarification that the worst-10 % months table (about 22 months) always carries the `insufficient sample` flag (PO approval condition, issue #20). No threshold, hypothesis, test or budget change; revision 2 content otherwise unchanged and approved. |
