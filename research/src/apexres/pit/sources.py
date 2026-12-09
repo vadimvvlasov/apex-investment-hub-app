@@ -157,9 +157,9 @@ def members_at_m2(current: list[str], changes: pd.DataFrame, date: pd.Timestamp)
         raise SourceError("M2 does not cover dates before its earliest change row")
     members = set(current)
     for _, r in changes[changes["date"] > date].iterrows():  # newest first
-        if r["added"]:
+        if pd.notna(r["added"]):
             members.discard(r["added"])
-        if r["removed"]:
+        if pd.notna(r["removed"]):
             members.add(r["removed"])
     return members
 

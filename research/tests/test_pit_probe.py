@@ -15,6 +15,7 @@ M2_HTML = """<table><tr><th>Symbol</th><th>Security</th></tr><tr><td>AAA</td><td
 <table><tr><th rowspan=2>Date</th><th colspan=2>Added</th><th colspan=2>Removed</th><th rowspan=2>Reason</th></tr>
 <tr><th>Ticker</th><th>Security</th><th>Ticker</th><th>Security</th></tr>
 <tr><td>June 1, 2020[5]</td><td>NEW</td><td>n</td><td>OLD</td><td>o</td><td>x</td></tr>
+<tr><td>March 3, 2015</td><td></td><td></td><td>SOLO</td><td>s</td><td>only a removal row</td></tr>
 <tr><td>January 13, 2012</td><td>AAA</td><td>a</td><td>GONE</td><td>g</td><td>y</td></tr></table>"""
 
 
@@ -45,10 +46,11 @@ def test_m5_membership_optout_is_exclusive_and_na_ticker_kept():
 def test_m2_parse_backroll_and_before_2012():
     cur, chg = S.parse_m2_changes(M2_HTML)
     assert cur == ["AAA", "NEW"]
-    assert chg["date"].tolist() == [TS("2020-06-01"), TS("2012-01-13")]  # footnote stripped, newest first
+    assert chg["date"].tolist() == [TS("2020-06-01"), TS("2015-03-03"), TS("2012-01-13")]  # footnote stripped, newest first
     assert S.members_at_m2(cur, chg, TS("2021-01-01")) == {"AAA", "NEW"}
-    assert S.members_at_m2(cur, chg, TS("2019-01-01")) == {"AAA", "OLD"}  # NEW added later, OLD removed later
-    assert S.members_at_m2(cur, chg, TS("2012-01-13")) == {"AAA", "OLD"}  # change on the date is already applied
+    assert S.members_at_m2(cur, chg, TS("2019-01-01")) == {"AAA", "OLD"}  # NEW added later, OLD removed later; blank cell ignored
+    assert S.members_at_m2(cur, chg, TS("2014-01-01")) == {"AAA", "OLD", "SOLO"}  # SOLO removed in 2015
+    assert S.members_at_m2(cur, chg, TS("2012-01-13")) == {"AAA", "OLD", "SOLO"}  # change on the date is already applied
     with pytest.raises(S.SourceError):  # S&P 400 before 2012 is not covered: no guess
         S.members_at_m2(cur, chg, TS("2011-12-31"))
 
@@ -158,3 +160,14 @@ def test_classify_missing():
     assert classify_missing("A", {"A"}, set()) == "av_delisted"
     assert classify_missing("A", set(), {"A"}) == "m5_delisting_event"
     assert classify_missing("A", set(), set()) == "no_listing_evidence"
+
+
+def test_recycled_suspects_flags_series_continuing_past_av_delisting_date():
+    from apexres.pit.run import recycled_suspects
+    av = pd.DataFrame({"symbol": ["A", "B", "C", "D"], "assetType": ["Stock"] * 4,
+                       "delistingDate": [TS("2010-01-01"), TS("2010-01-01"), TS("2010-01-01"), pd.NaT]})
+    status = {"A": {"status": "ok", "first": "2015-01-01", "last": "2026-01-01"},  # new holder of the ticker
+              "B": {"status": "ok", "first": "2000-01-03", "last": "2009-12-31"},  # ends before delisting: plausible
+              "C": {"status": "no_data"}, "D": {"status": "ok", "first": "2000-01-03", "last": "2026-01-01"}}
+    assert recycled_suspects({"av_delisted": av}, status) == {"A"}
+    assert recycled_suspects({"av_delisted": None}, status) == set()

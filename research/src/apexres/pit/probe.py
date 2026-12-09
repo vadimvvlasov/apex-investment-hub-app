@@ -61,6 +61,7 @@ def coverage_at(members: set[str], status: dict[str, dict], date: pd.Timestamp) 
     c = {"members": len(members), "priced": 0, "no_data": 0, "starts_after": 0, "ends_before": 0, "unprobed": 0,
          "error": 0}
     missing: list[str] = []
+    priced: list[str] = []
     for s in sorted(members):
         rec = status.get(s)
         if rec is None:
@@ -80,7 +81,9 @@ def coverage_at(members: set[str], status: dict[str, dict], date: pd.Timestamp) 
             missing.append(s)
         else:
             c["priced"] += 1
+            priced.append(s)
     c["missing"] = missing
+    c["priced_symbols"] = priced
     c["share_priced"] = round(c["priced"] / c["members"], 4) if c["members"] else None
     return c
 
