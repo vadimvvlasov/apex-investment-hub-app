@@ -64,7 +64,7 @@ Russian rule name where needed.
 | R13 | Initial stop and trail: Stop_t = max(Stop_{t-1}, HighestClose − 4 × ATR(15)), Stop_0 = Entry − 4 × ATR(15); daily ATR; stop never lowered | `stop_method = atr15x4 / donchian20 / max_of_both`; `atr_mult = 4 / 5 / 6`; `atr_period = 15 / 14 / 20`; `trail_anchor = highest_close / highest_high / close`; `donchian_period = 20 / 10 / 55` | M-011 SOURCE-CONFIRMED (ATR stop); M-012 SOURCE-PARTIAL (ATR(5) × 2–4); D-008 OPEN | `atr_period=7`, `atr_mult=4`, `atr_method="wilder"`, `cadence="daily"`, `trail_ref="close"` | CONFLICT (C2, C5) | «Guide 2025» 7:38; «videoplayback» 8:24; индикатор Sublime Trailing Stoploss; «5 Simple Steps» [SRC-15, SRC-08] |
 | R17 | **No row in spec v2.** The trailing-anchor rule R17 is replaced by parameter `trail_anchor` (spec §5 note: "правило привязки трейлинга R17 заменено параметром `trail_anchor`") | see R13 | see R13 | `trail_ref` (see R13) | n/a (absent) | spec §5 note |
 | R18 | While stop < average entry: first-touch exit (if Low ≤ Stop, fill at min(Open, Stop)). When stop ≥ average entry: exit on close at the second stop break within 20 days | `exit_mode = hybrid / first_touch / second_break`; `second_break_window = 20 / 10 / 40` | D-009 OPEN (exit hierarchy); M-011 | `trigger="close"` (alt `intraday`), `exit_model=1` | CONFLICT (C11) | «5 Simple Steps» («tagged»); «30%» 21:18, 23:57 [SRC-08, SRC-17] |
-| R19 | Exit at next session open if daily Close < SMA50; runs in parallel with R13 and R18 | `sma_exit = SMA50 / none / SMA20 / SMA50_weekly` | M-013 SOURCE-CONFIRMED (daily SMA50 breach exit); D-009 OPEN | `sma_closes=1`, `exit_model=1` (ATR only; models 2/4 add SMA) | CONFLICT (C12, REFERENCE only; M-013 same) | Статья Sublime о скользящих средних; «5 Simple Steps» [SRC-08] |
+| R19 | Exit at next session open if daily Close < SMA50; runs in parallel with R13 and R18 | `sma_exit = SMA50 / none / SMA20 / SMA50_weekly` | M-013 SOURCE-CONFIRMED (daily SMA50 breach exit); D-009 OPEN | `sma_closes=1`, `exit_model=1` (ATR only; model 4 = ATR + SMA, model 2 = SMA only) | CONFLICT (C12, REFERENCE only; M-013 same) | Статья Sublime о скользящих средних; «5 Simple Steps» [SRC-08] |
 | R14 | Risk 1% of equity per trade (author's cap 2%) | `risk_per_trade = 1% / 0.5% / 1.5% / 2%` | M-014 SOURCE-CONFIRMED / AMBIGUOUS (0.5–2% per position); D-011 OPEN | `leg_risk=1.0` (%) | same | «5 Simple Steps»; «Guide 2025» 7:59; «30%» 24:23 (сам предпочитает около 0,5%) [SRC-08, SRC-15, SRC-17] |
 | R15 | Initial position ≤ 15% of equity. R15a: sum of all positions ≤ 100% of equity | `max_initial_position_pct = 15% / none / 10% / 20%` | D-011 OPEN (per-name caps); `tasks.md`: leverage off by default (R15a consistent) | none | refines | — |
 | R16 | OpenRisk ≤ 20% (formula in spec §6); above it new entries blocked, signals wait in queue by R26; protected positions (stop above entry) add no risk | `max_open_risk = 20% / 6% / 10% / none` | M-014 SOURCE-CONFIRMED / AMBIGUOUS; D-011 OPEN | `port_risk=20.0`, `camp_risk=2.0`, `daily_risk=4.0` | refines (20% same; protected-position exclusion new) | «5 Simple Steps»; «Guide 2025» 7:59 [SRC-08, SRC-15] |
@@ -93,6 +93,8 @@ Every item below is **PO priority: spec v2 baseline** (G1 answer 4). R0 is cited
 no baseline. REFERENCE is the research reference configuration; changing it is A0.11 work after A0.9/A0.10.
 
 ### C1 — M-008 vs R24 (CONFLICT)
+**PO priority: spec v2 baseline.**
+
 - Registry (`01` §2, M-008, SOURCE-CONFIRMED): "Daily close is above SMA20, SMA50 and SMA200 (bull profile)".
 - Spec v2 R24: "Дневной: Close > SMA50 и SMA200" (SMA20 not in the baseline; `mtf_filter = guide2025 / routine_sma20 /
   sma200_only`; refs «Guide 2025» 5:58; «Routine» 12:03).
@@ -101,12 +103,16 @@ no baseline. REFERENCE is the research reference configuration; changing it is A
   календарного года") has no M home.
 
 ### C2 — M-012 vs R13 (CONFLICT)
+**PO priority: spec v2 baseline.**
+
 - Registry (`01` §2, M-012, SOURCE-PARTIAL): "ATR(5) × 2–4 examples".
 - Spec v2 R13: baseline ATR(15) × 4; variants `atr_mult = 4 / 5 / 6`, `atr_period = 15 / 14 / 20`. The spec grid
   contains neither ATR(5) nor multipliers 2 or 3.
 - Verdict: CONFLICT (period and multiplier range). M-011 (ATR used for stops) is the same.
 
 ### C3 — M-010 vs R28 (CONFLICT)
+**PO priority: spec v2 baseline.**
+
 - Registry (`01` §2, M-010, SOURCE-CONFIRMED / PARTIAL): "Bull Flag provides tactical entry pattern" (assisted review
   pending exact geometry; D-005 OPEN lists pole, retracement, flag duration, volume contraction, pivot).
 - Spec v2 R28: Type 2 = price above ATH, a day with Low ≤ SMA20 after the last high, closes above SMA50, then a
@@ -116,6 +122,8 @@ no baseline. REFERENCE is the research reference configuration; changing it is A
   "continuation pattern" equals the registry's Bull Flag is unverified.
 
 ### C4 — M-001…M-005 vs R4 / R8 / R27 (CONFLICT at method level)
+**PO priority: spec v2 baseline.**
+
 - Registry (`01` §1, §2): "4PS is a monthly cycle: Phase 1 Proven Performance → Phase 2 Consolidation Base → Phase 3
   Breakout → Phase 4 Confirmed Trend"; M-001 "Classify 4 phases on Monthly"; M-003 "Phase 2 is sideways
   consolidation/base"; M-004 "Phase 3 is breakout from Phase 2 base"; M-005 "Phase 4 is confirmed new trend"
@@ -129,41 +137,57 @@ no baseline. REFERENCE is the research reference configuration; changing it is A
   D-004 (what confirms Phase 4) is for the PO.
 
 ### C5 — REFERENCE `atr_period` vs R13 (CONFLICT)
+**PO priority: spec v2 baseline.**
+
 - REFERENCE (`config.py:22`): `atr_period=7`. Spec v2 R13: baseline `atr_period = 15`.
 - Verdict: CONFLICT. (`atr_mult=4` equals R13.)
 
 ### C6 — REFERENCE `ath` vs R4 (CONFLICT)
+**PO priority: spec v2 baseline.**
+
 - REFERENCE (`config.py:16`): `ath=False` (ATH requirement off). Spec v2 R4: ATH break is mandatory, no variants.
 - Verdict: CONFLICT.
 
 ### C7 — REFERENCE `regime` vs R2 (CONFLICT)
+**PO priority: spec v2 baseline.**
+
 - REFERENCE (`config.py:28`): `regime="none"` (no market regime gate), `breadth_x=50`, `pyhl=False`. Spec v2 R2:
   new entries only in Bull (SPX above daily and weekly SMA200).
 - Verdict: CONFLICT. D-012 stays OPEN.
 
 ### C8 — REFERENCE `addon` vs R20 (CONFLICT)
+**PO priority: spec v2 baseline.**
+
 - REFERENCE (`config.py:26`): `addon="none"` (no add-ons; alternatives in code: `target`, `flag`). Spec v2 R20: add at
   profit ≥ 1R on a Type 2 signal; baseline confirmed by spec §0 "Подтверждено: R11 … и R20".
 - Verdict: CONFLICT.
 
 ### C9 — REFERENCE `mode` vs R32 (CONFLICT)
+**PO priority: spec v2 baseline.**
+
 - REFERENCE (`config.py:30`): `mode="split+dividend"`. Spec v2 R32: baseline `price_adjustment = split_only`
   (variant `split_div`).
 - Verdict: CONFLICT (baseline differs; both are in the spec grid). D-006 OPEN.
 
 ### C10 — REFERENCE `expiry` vs R11 (CONFLICT, REFERENCE only)
+**PO priority: spec v2 baseline.**
+
 - REFERENCE (`config.py:18`): `fill="stop"`, `expiry=10`. Spec v2 R11: `buy_stop_valid_days = 1 / 3 / 5`, baseline 1 (spec
   marks the validity period as a hypothesis). M-009 and the buy-stop mechanism itself match.
 - Verdict: CONFLICT on expiry (10 vs 1). Found while verifying; not in the original five candidates.
 
 ### C11 — REFERENCE `trigger` vs R18 (CONFLICT, REFERENCE only)
+**PO priority: spec v2 baseline.**
+
 - REFERENCE (`config.py:22`): `trigger="close"` (stop evaluated on the close; alternative `intraday`). Spec v2 R18:
   hybrid exit; first touch uses Low ≤ Stop with fill at min(Open, Stop), then close-based second break.
 - Verdict: CONFLICT. Hybrid and second-break modes have no REFERENCE counterpart. Found while verifying.
 
 ### C12 — REFERENCE `exit_model` vs R19 (CONFLICT, REFERENCE only)
-- REFERENCE (`config.py:24`): `exit_model=1`, `sma_closes=1`. In `config.py` block X, model 1 is ATR only; models 2/4
-  add SMA. Spec v2 R19: SMA50 exit in parallel with R13 and R18 (baseline `SMA50`). M-013 matches R19.
+**PO priority: spec v2 baseline.**
+
+- REFERENCE (`config.py:24`): `exit_model=1`, `sma_closes=1`. Per `runner.py:371-374`, model 1 is ATR only, model 2 is SMA
+  only, model 4 is ATR + SMA (`sma_k` is set for models 2 and 4); the spec baseline corresponds to model 4. Spec v2 R19: SMA50 exit in parallel with R13 and R18 (baseline `SMA50`). M-013 matches R19.
 - Verdict: CONFLICT (REFERENCE lacks the parallel SMA50 exit). Found while verifying.
 
 ## 3. Rules without an M/D home (APEX-PROPOSAL)
