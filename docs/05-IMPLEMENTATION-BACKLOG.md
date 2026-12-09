@@ -52,6 +52,10 @@
 Оценка бесплатных источников для survivorship-free / survivorship-reduced research-датасета (protocol §7 Option B): цены с delisted names, исторический состав S&P 500 и S&P 400 по датам, лицензии и ToS, fit и effort, decision brief для нового D-018; только публичные страницы, без аккаунтов, ключей и скачивания данных; deliverable `docs/parameter-research/option-b/README.md` (issue #16). Решение PO записывается в A0.6k (#27), snapshot и re-runs — A0.6l (#28).  
 *Acceptance:* критерии прослежены до spec refs; каждая ячейка таблицы кандидатов с URL и датой доступа или `not stated publicly`; D-018 brief с `APEX-PROPOSAL` (не решение); D-015 / D-017 не изменены, ни один threshold не принят, ни один M-xxx/D-xxx не изменён.
 
+**A0.6k — Record D-018 survivorship-free research dataset**  
+Записать решение PO с #16 (option (c), C1, free sources only; coverage probe перед любым snapshot build или re-run; fallback (a); (b) — позднее Gate 7 check) как D-018 в `06-DECISIONS-TEMPLATE.md` и строку в `00` §17; D-015 и D-017 не изменяются (issue #27, решение PO: #16, блокирует A0.6l #28).  
+*Acceptance:* D-018 записан как ACCEPTED дословно по комментарию PO; C1 vs C2 и coverage bar явно «not decided yet»; ни один threshold не принят, статусы других D-xxx/M-xxx не изменены (D-015 остаётся OPEN).
+
 **A0.7 — Record D-017 research data source & environment**  
 Записать решение PO (G1 #5, Q1) как D-017 в `06-DECISIONS-TEMPLATE.md` и строку в `00` §17; D-015 остаётся OPEN (issue #11).  
 *Acceptance:* D-017 записан как ACCEPTED со всеми обязательными caveats согласно issue #11; статусы других D-xxx/M-xxx не изменены.

@@ -1,7 +1,7 @@
 # Apex V2 — Methodology & Architecture Decisions
 
 **Canonical decision journal** (the `DECISIONS.md` referenced in `00-MASTER-SPEC.md`).
-IDs D-001…D-017 match the summary table in `00-MASTER-SPEC.md` §17; this file is the source of truth.
+IDs D-001…D-018 match the summary table in `00-MASTER-SPEC.md` §17; this file is the source of truth.
 
 Использовать этот журнал для закрытия всех AMBIGUOUS / SOURCE-PARTIAL вопросов. Не удалять старые записи: supersede новой записью. Новые решения получают следующий свободный ID (D-018+), номера не переиспользуются.
 
@@ -119,6 +119,22 @@ IDs D-001…D-017 match the summary table in `00-MASTER-SPEC.md` §17; this file
 - Alternatives considered: `protocol.md` §7 Option B — local sandbox + paid survivorship-free research dataset (vendor TBD); Option C — wait for EPIC C/D/J (production data, SMA/ATR engines, replay).
 - Impact on domain model/API/UI: none. Research data and code never enter the product (no import from `research/`, never shown as product data); no mock fallback.
 - Required golden fixtures: none (no product rule changes).
+
+### D-018 — Survivorship-free research dataset
+- Status: ACCEPTED
+- Owner: Product Owner
+- Date: 2026-12-09
+- Applies from Strategy Profile version: n/a — research-only environment; not part of any Strategy Profile.
+- Source references: PO decision comment on #16 — https://github.com/vadimvvlasov/apex-investment-hub-app/issues/16#issuecomment-7546424132 (vadimvvlasov, 2026-12-09); `docs/parameter-research/option-b/README.md` §6 (decision brief and option definitions); `docs/parameter-research/protocol.md` §7 (Option B); D-017 in this file.
+- Exact decision (PO comment, recorded verbatim): "PO decision D-018: option (c), C1, free sources only. A0.6l starts with a coverage probe (yfinance on delisted tickers + per-date coverage report), reported to PO before any snapshot build or re-run. C1 vs C2 and coverage bar decided by PO after the report. Fallback: (a). (b) remains a later Gate 7 check, not pursued now."
+  - Option (c) is a free survivorship-reduced dataset, combination C1 (S&P 500 + S&P 400 membership); C2 is S&P 500 only (definitions: `option-b/README.md` §6).
+  - Label for the new data: "survivorship-reduced, not survivorship-free"; research-only.
+  - Not decided yet (PO, after the coverage report): (1) C1 vs C2; (2) the coverage bar. D-018 sets no coverage threshold, run budget or universe threshold.
+  - Relation to other decisions: D-018 sits beside D-017, reuses its free-data sandbox and caveats (b)-(d), and neither amends nor supersedes it; D-017 stays ACCEPTED and unchanged. Caveat (a) of D-017 (survivorship bias) still applies to U0. D-015 is unaffected (none of these sources is suitable for product use) and stays OPEN.
+- Rationale: PO decision on #16; the option comparison is in `option-b/README.md` §6. No rationale beyond the PO comment is added here.
+- Alternatives considered: (a) stay on Option A / U0 — PO disposition: fallback. (b) wait for the D-015 production vendor or protocol §7 Option C — PO disposition: remains a later Gate 7 check, not pursued now.
+- Impact on domain model/API/UI: none. Research data and code never enter the product (no import from `research/`, never shown as product data); no mock fallback.
+- Required golden fixtures: none.
 
 ## ID history
 
