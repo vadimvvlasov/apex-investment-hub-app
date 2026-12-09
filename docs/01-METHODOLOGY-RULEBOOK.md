@@ -31,6 +31,11 @@
 | M-015 | Compound by adding a new risk-sized leg to winner | SOURCE-CONFIRMED | Campaign legs, gated add-on preview |
 | M-016 | Reverse rules for bear trend | SOURCE-PARTIAL | Separate short mirror profile, disabled by default |
 
+**Spec v2 baseline notes (A0.9; PO decisions on #37, https://github.com/vadimvvlasov/apex-investment-hub-app/issues/37#issuecomment-7554616871).** Rule text and statuses above are unchanged. For the research pr-0.8 baseline only (not a product default), see `06-DECISIONS-TEMPLATE.md` "Spec v2 decisions":
+- M-012 (ATR(5) × 2–4): superseded for baseline by D-008 (R13: ATR(15) × 4).
+- M-010 (Bull Flag): entry pattern for the baseline is the R28 Type 2 definition per D-005; Bull Flag geometry stays not decided.
+- M-001…M-005 (monthly 4PS phases): phase and entry rules for the baseline follow D-001…D-004 (spec v2 daily rules, C4); M-001…M-005 text kept.
+
 ## 3. Phase assessment payload
 
 ```ts
