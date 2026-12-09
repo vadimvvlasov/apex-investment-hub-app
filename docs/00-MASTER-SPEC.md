@@ -813,20 +813,20 @@ No Live-data trade-intent workflow until methodology rules, data freshness, risk
 
 | ID | Decision | Current position | Needed from product owner |
 |---|---|---|---|
-| D-001 | Exact Phase 1 definition | Assisted/manual in first release | Minimum performance, duration, drawdown? |
-| D-002 | Phase 2 base duration and range | Configurable; not hardcoded | Exact duration/width/shape rules from video/Blueprint |
-| D-003 | Monthly breakout confirmation | Phase 3 watch only | Close above base? buffer? one or multiple closes? volume? |
-| D-004 | Phase 4 confirmation | Separate from initial breakout | Exact confirmation event and whether bull flag precedes/defines it |
-| D-005 | Bull Flag criteria | Assisted review in MVP | Pole, retracement, duration, volume, pivot rules |
-| D-006 | Moving average data basis | Completed bars; adjusted close decision needed | SMA based on adjusted or unadjusted close? |
-| D-007 | Entry trigger | Above high of Phase-4-confirming breakout bar | Stop order / next bar / close / expiry / gap rule? |
-| D-008 | Initial stop | ATR model supported by source | ATR period, timeframe, multiplier, reference price |
-| D-009 | Trend exit | ATR, Daily SMA50, support are distinct options | Primary model and exception hierarchy |
-| D-010 | Add-on sizing | Separate leg, risk budgeted | Per leg 1%? per campaign cap? when previous stop moves to BE? |
-| D-011 | Portfolio/day risk caps | Store separately | Choose risk-per-leg, campaign, total and daily caps |
-| D-012 | Market regime restriction | Independent of stock phase | Is neutral/sideways hard no-entry? how bear markets handled? |
-| D-013 | Short strategy | Separate optional extension | Whether to build and validate mirrored 4PS |
-| D-014 | Fundamental filters | Optional profiles, not 4PS definition | Which fundamental rules are mandatory for Apex universe? |
+| D-001 | Exact Phase 1 definition | Assisted/manual in first release | Minimum performance, duration, drawdown? — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-001 (v2). Not decided: `p1_move` / `p1_dur`. |
+| D-002 | Phase 2 base duration and range | Configurable; not hardcoded | Exact duration/width/shape rules from video/Blueprint — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-002 (v2). Not decided: width, touches. |
+| D-003 | Monthly breakout confirmation | Phase 3 watch only | Close above base? buffer? one or multiple closes? volume? — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-003 (v2). Not decided: none. |
+| D-004 | Phase 4 confirmation | Separate from initial breakout | Exact confirmation event and whether bull flag precedes/defines it — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-004 (v2). Not decided: none. |
+| D-005 | Bull Flag criteria | Assisted review in MVP | Pole, retracement, duration, volume, pivot rules — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-005 (v2). Not decided: `pole_*` / `retr` / `flag_*`. |
+| D-006 | Moving average data basis | Completed bars; adjusted close decision needed | SMA based on adjusted or unadjusted close? — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-006 (v2). Not decided: none. |
+| D-007 | Entry trigger | Above high of Phase-4-confirming breakout bar | Stop order / next bar / close / expiry / gap rule? — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-007 (v2). Not decided: tick offset. |
+| D-008 | Initial stop | ATR model supported by source | ATR period, timeframe, multiplier, reference price — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-008 (v2). Not decided: ATR smoothing method. |
+| D-009 | Trend exit | ATR, Daily SMA50, support are distinct options | Primary model and exception hierarchy — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-009 (v2). Not decided: support-level exit. |
+| D-010 | Add-on sizing | Separate leg, risk budgeted | Per leg 1%? per campaign cap? when previous stop moves to BE? — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-010 (v2). Not decided: per-campaign cap. |
+| D-011 | Portfolio/day risk caps | Store separately | Choose risk-per-leg, campaign, total and daily caps — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-011 (v2). Not decided: daily cap, per-campaign cap. |
+| D-012 | Market regime restriction | Independent of stock phase | Is neutral/sideways hard no-entry? how bear markets handled? — ACCEPTED for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-012 (v2). Not decided: R30 (decided in #40). |
+| D-013 | Short strategy | Separate optional extension | Whether to build and validate mirrored 4PS — OPEN (deferred) for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-013 (v2). Not decided: Short scope (deferred). |
+| D-014 | Fundamental filters | Optional profiles, not 4PS definition | Which fundamental rules are mandatory for Apex universe? — OPEN (deferred) for research pr-0.8 baseline only (option A), see `06-DECISIONS-TEMPLATE.md` D-014 (v2). Not decided: fundamental rules (deferred). |
 | D-015 | Market data vendor | Abstracted provider | Markets, budget, terms, historical depth, real-time needs |
 | D-016 | Multi-user cloud | Not assumed for MVP | Single-user local-first or authenticated hosted product? |
 | D-017 | Research data source & environment | ACCEPTED — see `06-DECISIONS-TEMPLATE.md` (local `research/` uv sandbox, yfinance or similar free data; research-only) | — (decided 2026-11-30) |
