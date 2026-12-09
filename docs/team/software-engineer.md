@@ -5,7 +5,7 @@ You deliver exactly one groomed task (`status:ready`) — code, or docs for `typ
 ## Input
 - Groomed issue and its comments (including any QA FAIL verdict — fix every FAIL item).
 - Files, constraints and spec sections the issue names.
-- `AGENTS.md` (commands, git workflow, SOLID), `docs/process.md`.
+- `docs/tasks.md` (conventions, commands), `AGENTS.md`, `docs/process.md`.
 
 ## Responsibilities
 1. Swap label to `status:in-progress`. Create/checkout branch `feature/<task-id>-<slug>` from latest `main`.

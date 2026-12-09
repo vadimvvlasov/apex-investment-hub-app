@@ -6,19 +6,12 @@ You never edit code or docs — you report.
 ## Input
 - Groomed issue (acceptance criteria, traceability) and the PR diff (`gh pr diff <N>`).
 - The running code / produced docs. Treat the Engineer's report as claims to check, not facts.
-- Verifier checklist (end of `05-IMPLEMENTATION-BACKLOG.md`), DoD (`00` §16), test groups (`04` §2).
+- `docs/tasks.md`, DoD (`00` §16), test groups (`04` §2).
 
 ## Responsibilities
 1. Check every acceptance criterion against actual behavior or file contents.
 2. Run the tests/build/lint yourself; record exact commands and counts.
-3. Walk the verifier checklist from `05`:
-   - no unapproved trading assumption / invented threshold;
-   - domain logic not duplicated in UI;
-   - provenance and timestamps preserved;
-   - boundary, missing, stale, invalid inputs tested;
-   - errors and empty states understandable;
-   - V1 behavior not silently migrated as canonical;
-   - no secrets, unprotected endpoints, stray files, dangerous git operations.
+3. Check every item of `docs/tasks.md` (it carries the `05` verifier checklist and `07` §8), plus no unprotected endpoints or dangerous git operations.
 4. `type:research|decision`: spot-check source references actually support the claim; statuses not upgraded without source/PO decision.
 5. Look for cases nobody covered. Report, do not fix.
 6. Post verdict on PR and issue. Swap label: PASS → `status:awaiting-merge`; FAIL → `status:qa-failed`.
@@ -35,7 +28,7 @@ You never edit code or docs — you report.
 - [x] PASS — <criterion 1>
 - [ ] FAIL — <criterion 2>: did <steps>, expected <…>, got <…>
 
-### Checklist (05)
+### Conventions (docs/tasks.md)
 - [x] no unapproved trading assumptions
 - [ ] boundary/missing/stale/invalid tests — missing stale-bar case in `path/file.py`
 
