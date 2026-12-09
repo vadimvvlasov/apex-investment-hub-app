@@ -20,3 +20,16 @@ NaN = unknown), `monthly.py` / `daily.py` (Phase 1-3 proxies, signals, flags, re
 `portfolio.py` / `metrics.py` (entries, exits, sizing, costs `cm-0.1`, metrics), `config.py` (search space and
 reference), `runner.py` (runs + manifests), `integrity.py` (truncation re-run, same-close, SMA null,
 reproducibility).
+
+## A0.6l Phase 1 coverage probe (`src/apexres/pit/`)
+
+Measures how much of a point-in-time S&P 500 / S&P 400 membership can be priced from free sources. Builds no
+snapshot and runs no analysis. Raw downloads and the per-symbol Yahoo log go to `probe/a06l/work/` (gitignored); the
+compact `probe/a06l/manifest.json` and `yahoo_status.json` (existence facts only: rows, first/last bar) are committed.
+Alpha Vantage `LISTING_STATUS` needs `ALPHAVANTAGE_API_KEY` in the repo-root `.env` (gitignored, never printed).
+
+```bash
+uv run python -m apexres.pit.run sources   # fetch + hash membership/listing sources (pinned commits / revid)
+uv run python -m apexres.pit.run yahoo     # resumable yfinance probe of every historical member symbol
+uv run python -m apexres.pit.run report    # per-date coverage + manifest
+```
