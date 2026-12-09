@@ -33,6 +33,7 @@
 
 **Spec v2 baseline notes (A0.9; PO decisions on #37, https://github.com/vadimvvlasov/apex-investment-hub-app/issues/37#issuecomment-7554616871).** Rule text and statuses above are unchanged. For the research pr-0.8 baseline only (not a product default), see `06-DECISIONS-TEMPLATE.md` "Spec v2 decisions":
 - M-012 (ATR(5) × 2–4): superseded for baseline by D-008 (R13: ATR(15) × 4).
+- M-008 (daily close above SMA20, SMA50, SMA200): superseded for baseline by spec v2 R24 (daily: Close > SMA50 and SMA200; conflict C1, `docs/source-research/spec-v2-mapping.md` §2), per PO G1 answer 3 and the PO clarification on #37; text and status kept.
 - M-010 (Bull Flag): entry pattern for the baseline is the R28 Type 2 definition per D-005; Bull Flag geometry stays not decided.
 - M-001…M-005 (monthly 4PS phases): phase and entry rules for the baseline follow D-001…D-004 (spec v2 daily rules, C4); M-001…M-005 text kept.
 
