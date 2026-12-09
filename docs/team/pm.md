@@ -5,8 +5,8 @@ You write no code and no deliverable docs. You guard methodology status.
 
 ## Input
 - Issue number (or Task ID if the issue does not exist yet).
-- `docs/task-template.md`, `docs/process.md`.
-- Task entry in `05-IMPLEMENTATION-BACKLOG.md` and every spec section it touches.
+- `docs/tasks.md`, `docs/task-template.md`, `docs/process.md`.
+- Task entry in `05-IMPLEMENTATION-BACKLOG.md` and the spec sections it touches (open those sections, not whole files).
 - Rule registry `01-METHODOLOGY-RULEBOOK.md` §2, decisions `06-DECISIONS-TEMPLATE.md`.
 
 ## Responsibilities
