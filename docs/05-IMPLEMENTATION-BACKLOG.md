@@ -60,6 +60,22 @@
 Записать решение PO (G1 #5, Q1) как D-017 в `06-DECISIONS-TEMPLATE.md` и строку в `00` §17; D-015 остаётся OPEN (issue #11).  
 *Acceptance:* D-017 записан как ACCEPTED со всеми обязательными caveats согласно issue #11; статусы других D-xxx/M-xxx не изменены.
 
+**A0.8 — Import PO strategy spec v2 and map it to the registry**  
+Импортировать спецификацию стратегии PO v2 (`docs/source-research/sources/po-strategy-spec-v2.md`, R0–R35) как источник SRC-30 и сопоставить каждое правило R с реестром (M-001…M-016, D-001…D-014) и с ключами `REFERENCE` в `research/src/apexres/config.py`; deliverable `docs/source-research/spec-v2-mapping.md` (issue #34). Приоритет spec v2 (PO G1): каждый CONFLICT помечается «PO priority: spec v2 baseline»; статусы меняются только решениями PO в A0.9.  
+*Acceptance:* строка SRC-30 в `docs/source-research/README.md` §1 с sha256; по строке на каждое правило R0–R35 (R17 отсутствует в spec, R15a — подстрока R15); раздел CONFLICT с цитатами обоих текстов; `APEX-PROPOSAL` для правил без M/D-дома; таблица data gaps; spec v2 везде помечен как PO proposal; ни один M-xxx/D-xxx не изменён, ни один threshold не принят.
+
+**A0.9 — Record D-001…D-014 from spec v2** (type:decision)  
+PM пишет по одному decision brief на каждый D-xxx с цитатой сопоставленных R-правил (baseline и варианты). Остановка на PO комментариях `Decision D-00X: …`. После них Engineer записывает решения в `06-DECISIONS-TEMPLATE.md` (supersede, не удалять), обновляет статусы в `01` §2 и `00` §17 только так, как сказано в комментариях. CONFLICT из A0.8 разрешаются комментарием PO; правило R0 spec v2: при расхождении источников автора все его варианты остаются в сетке backtest, baseline = вариант, который автор называет предпочтительным, иначе самый поздний по дате. Заменяет #18 (A0.6h), который закрыт как superseded.  
+*Acceptance:* каждый D-001…D-014 имеет PO-комментарий и запись в `06`; статусы меняются только по этим комментариям; ничего не придумано сверх комментариев PO.
+
+**A0.10 — Parameter research protocol pr-0.8 for spec v2** (type:research)  
+Новый `docs/parameter-research/protocol-pr-0.8.md`: baseline = все baseline spec v2; вариация по одному параметру spec v2 вокруг baseline (без полного перебора); приоритетные блоки (источники автора противоречат): `stop_method`, `entry_signal`, `entry_execution` (+ `buy_stop_valid_days`), `add_condition`, `risk_per_trade`, `routine`. Метрики по spec v2 §10 (CAGR, MaxDD, MAR, Sharpe, win rate, avg win/loss в R, срок удержания, стопы с продолжением тренда, убытки на earnings-гэпах, загрузка, сделок в год) против S&P 500 TR и equal-weight buy-and-hold. Данные по D-017/D-018 (метка survivorship-reduced), development window и hold-out ровно как в текущих протоколах; hold-out 2018+ закрыт, пока PO не откроет. Указать run budget и multiple-testing disclosure. Остановка на PO approval (G1).  
+*Acceptance:* протокол утверждён PO до запуска A0.11; ни один threshold не принят, ни один M-xxx/D-xxx не изменён.
+
+**A0.11 — Implement spec v2 rules in research/ and run pr-0.8** (type:code)  
+Расширить `research/src/apexres` (`config.py`, `daily.py`, `sim.py`, `portfolio.py`) правилами и ключами spec v2; переиспользовать engine, integrity checks, manifests; synthetic-data тесты на каждое новое правило (normal, boundary, missing, stale, invalid — `04` §2), включая: ATH vs stale ATH, CLV boundary 0.75, consolidation_days 125/126, retest window и invalidation, buy-stop fill = max(Open, trigger) и expiry, gap skip at 1 × ATR(15), hybrid exit (first touch пока стоп ≥ avg entry, затем второй пробой в течение 20 дней), SMA50 close exit, regime tightening 4 → 2 ATR, OpenRisk ≤ 20 % без защищённых позиций, add at ≥ 1R, лимит 25 % на add, earnings blackout 13 vs 14 дней. Зависит от #33 (A0.6m) merged (оба меняют `research/src/apexres`). Запуск только после approval pr-0.8. Результаты в `docs/parameter-research/results/a0.11/` с README, только evidence.  
+*Acceptance:* тесты зелёные (`cd research && uv run pytest && uv run ruff check src tests`); результаты помечены как evidence only; hold-out 2018+ не открыт; ни один M-xxx/D-xxx не изменён.
+
 ## EPIC B — Product & Architecture Foundation
 
 **B1.1 — Create V2 workspace and CI** — новая ветка/repository; V1 history preserved.  
