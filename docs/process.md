@@ -53,6 +53,9 @@ All go through the same lifecycle; QA verifies docs-only tasks too.
 ## 5. Rules
 
 - Never move past G1/G2 without explicit PO action (label or comment by the human).
+  Delegated G1: when the PO answers the G1 questions in the orchestrator session, the orchestrator
+  posts the answers on the issue (marked "posted by orchestrator on PO instruction"), sets `status:ready`
+  and closes issues the PO declares superseded. G2 (merge) and `Decision D-00X` comments stay with the PO.
 - Never skip grooming or QA.
 - Engineer never closes issues; QA never edits files; nobody pushes to `main`.
 - Spec conflict or unapproved trading assumption → comment on the issue, `status:blocked`, stop. Never guess methodology.

@@ -7,7 +7,7 @@ Agents stop and wait at every PO gate.
 
 | Gate | When | PO action |
 |---|---|---|
-| G1 — groom approval | issue has `status:groomed` | review criteria, scope, methodology refs → set `status:ready`, or comment changes and set `status:needs-grooming` |
+| G1 — groom approval | issue has `status:groomed` | review criteria, scope, methodology refs → set `status:ready`, or comment changes and set `status:needs-grooming`. May be delegated: PO answers in the orchestrator session, orchestrator posts them and sets the label (`process.md` §5) |
 | Decision | `type:decision` issue with PM decision brief | comment exact decision per D-xxx (`Decision D-00X: …`). Only after this may the Engineer record it as `ACCEPTED` |
 | Blocked | `status:blocked` | resolve: answer question, supply source (e.g. video transcript), split task, or drop |
 | G2 — merge | `status:awaiting-merge` + QA PASS | review PR diff, merge (closes issue) |
