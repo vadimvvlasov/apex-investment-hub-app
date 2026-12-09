@@ -830,6 +830,7 @@ No Live-data trade-intent workflow until methodology rules, data freshness, risk
 | D-015 | Market data vendor | Abstracted provider | Markets, budget, terms, historical depth, real-time needs |
 | D-016 | Multi-user cloud | Not assumed for MVP | Single-user local-first or authenticated hosted product? |
 | D-017 | Research data source & environment | ACCEPTED — see `06-DECISIONS-TEMPLATE.md` (local `research/` uv sandbox, yfinance or similar free data; research-only) | — (decided 2026-11-30) |
+| D-018 | Survivorship-free research dataset | ACCEPTED — see `06-DECISIONS-TEMPLATE.md` (option (c), C1, free sources only; research-only; coverage probe first) | C1 vs C2 and coverage bar: PO, after the A0.6l coverage report (decided 2026-12-09) |
 
 Summary only. The canonical journal is `06-DECISIONS-TEMPLATE.md` (the `DECISIONS.md` referred to in this document); IDs here and there are identical.
 
